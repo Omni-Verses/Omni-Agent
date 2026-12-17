@@ -1,0 +1,142 @@
+"""Omni-Agent: a tool-using agent that perceives files of any modality and cross-checks its answers.
+
+    from omni_agent import Agent
+    r = Agent(preset="omni", model="gpt-5.5").ask("How many tone bursts are in this recording?", ["tones.wav"])
+    print(r.answer, r.stats, r.run_dir)
+"""
+from __future__ import annotations
+
+import json
+import os
+import secrets
+import shutil
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+__version__ = "0.1.0"
+__all__ = ["Agent", "Result", "build", "__version__"]
+
+MAX_LISTED_FILES = 60
+
+
+@dataclass
+class Result:
+    answer: str
+    status: str
+    stats: dict = field(default_factory=dict)
+    run_dir: Path | None = None
+    error: str | None = None
+
+    def __str__(self) -> str:
+        return self.answer
+
+
+def build(*args, **kwargs):
+    """Build and start a kernel from a preset; see ``omni_agent.app.build``."""
+    from .app import build as _build
+    return _build(*args, **kwargs)
+
+
+def new_run_dir(runs_dir: str | Path, label: str) -> Path:
+    root = Path(runs_dir)
+    root.mkdir(parents=True, exist_ok=True)
+    while True:
+        d = root / f"{time.strftime('%Y%m%d-%H%M%S')}-{label}-{secrets.token_hex(2)}"
+        try:
+            d.mkdir()
+            return d
+        except FileExistsError:
+            continue
+
+
+def stage_inputs(run_dir: Path, files) -> list[str]:
+    """Copy files and directories into ``run_dir/inputs`` and return the paths the agent is told about."""
+    inputs = Path(run_dir) / "inputs"
+    inputs.mkdir(parents=True, exist_ok=True)
+    for f in files:
+        src = Path(f).expanduser()
+        if not src.exists():
+            raise FileNotFoundError(f"input not found: {f}")
+        dst, n = inputs / src.name, 2
+        while dst.exists():
+            dst = inputs / f"{src.stem}_{n}{src.suffix}"
+            n += 1
+        (shutil.copytree if src.is_dir() else shutil.copy2)(src, dst)
+    listed = sorted(f"inputs/{p.relative_to(inputs)}" for p in inputs.rglob("*") if p.is_file())
+    if len(listed) > MAX_LISTED_FILES:
+        listed = sorted({str(Path(f).parent) + "/" for f in listed})
+    return listed
+
+
+def _children_stats(run_dir: Path) -> dict | None:
+    f = run_dir / "replicas.json"
+    if not f.is_file():
+        return None
+    recs = json.loads(f.read_text(encoding="utf-8"))
+    out = {"runs": len(recs), "tokens_in": 0, "tokens_out": 0}
+    for r in recs:
+        st = r.get("stats") or {}
+        out["tokens_in"] += int(st.get("tokens_in", 0))
+        out["tokens_out"] += int(st.get("tokens_out", 0))
+    return out
+
+
+class Agent:
+    """A configured agent. Each ``ask`` runs one task in a fresh run directory.
+
+    preset: ``tools``, ``sense``, ``omni`` (default) or a path to a preset YAML file.
+    model: model name for the llm plugin (default: ``$OMNI_AGENT_MODEL``, then the preset's model).
+    lang: ``en`` (default) or ``zh``; the language of every prompt and tool text the model sees.
+    python / experts_python: interpreters for the tool and perception workers / the perception experts.
+    overrides: ``{plugin_id: {key: value}}`` applied over the preset.
+    plugins: ``{plugin_id: class or instance}`` added to or replacing the built-in plugins.
+    """
+
+    def __init__(self, preset: str | Path = "omni", model: str | None = None, lang: str | None = None, *,
+                 provider: str | None = None, base_url: str | None = None, api_key: str | None = None,
+                 api: str | None = None, python: str | None = None, experts_python: str | None = None,
+                 max_steps: int | None = None, runs_dir: str | Path = "runs", overrides: dict | None = None,
+                 plugins: dict | None = None):
+        self.preset = preset
+        self.lang = lang
+        self.runs_dir = Path(runs_dir)
+        self.plugins = plugins
+        ov: dict[str, dict] = {}
+
+        def put(pid: str, **kw):
+            kw = {k: v for k, v in kw.items() if v is not None}
+            if kw:
+                ov.setdefault(pid, {}).update(kw)
+
+        put("llm", model=model or os.environ.get("OMNI_AGENT_MODEL"), provider=provider, base_url=base_url,
+            api_key=api_key, api=api)
+        for pid in ("base_tools", "cards", "perceive"):
+            put(pid, python=python)
+        put("experts", python=experts_python)
+        put("loop", max_steps=max_steps)
+        for pid, kv in (overrides or {}).items():
+            ov.setdefault(pid, {}).update(kv)
+        self.overrides = ov
+
+    def ask(self, question: str, files=(), run_dir: str | Path | None = None) -> Result:
+        from .app import build as _build
+        label = Path(str(self.preset)).stem
+        run_dir = Path(run_dir) if run_dir else new_run_dir(self.runs_dir, label)
+        rel = stage_inputs(run_dir, [files] if isinstance(files, (str, Path)) else files)
+        k = _build(self.preset, run_dir, self.overrides, extra_plugins=self.plugins, lang=self.lang)
+        meta = {"preset": str(self.preset), "lang": k.meta.get("lang"), "model": k.configs.get("llm", {}).get("model"),
+                "plugins": list(k.plugins)}
+        try:
+            r = k.get("loop").run_turn(question, rel)
+        finally:
+            k.shutdown()
+        stats = dict(r.stats)
+        children = _children_stats(run_dir)
+        if children:
+            stats["children"] = children
+        f = run_dir / "result.json"
+        saved = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+        f.write_text(json.dumps({**saved, **meta, "stats": stats}, ensure_ascii=False, indent=1, default=str),
+                     encoding="utf-8")
+        return Result(answer=r.answer, status=r.status, stats=stats, run_dir=run_dir, error=r.error)

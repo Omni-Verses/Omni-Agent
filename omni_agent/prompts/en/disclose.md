@@ -1,0 +1,1 @@
+- If a parameter you use (sampling rate, unit, pixel spacing, time zone, etc.) is not in the files and you inferred or assumed it, state this explicitly in the answer. If the information is insufficient to answer, say so honestly; do not make things up.

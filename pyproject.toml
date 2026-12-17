@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-agent"
+version = "0.1.0"
+description = "An agent harness that lets LLMs perceive and analyse files of any modality (signals, audio, video, 3D, medical volumes, images, documents)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Omni-Verses" }]
+requires-python = ">=3.10"
+dependencies = [
+  "openai>=1.40",
+  "pyyaml>=6",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "pillow>=10",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+perception = [
+  "av>=12",
+  "librosa>=0.10",
+  "soundfile>=0.12",
+  "pandas>=2",
+  "h5py>=3.9",
+  "nibabel>=5",
+  "pydicom>=2.4",
+  "trimesh>=4",
+  "laspy>=2.5",
+  "tifffile>=2023.7",
+  "pymupdf>=1.23",
+  "pyedflib>=0.1.36",
+  "obspy>=1.4",
+  "astropy>=5.3",
+  "netCDF4>=1.6",
+]
+experts = [
+  "torch>=2.2",
+  "transformers>=4.40",
+  "speechbrain>=1.0",
+  "ultralytics>=8.1",
+  "lap>=0.5",
+  "webrtcvad-wheels>=2.0.14",
+  "pytesseract>=0.3.10",
+  "opencv-python-headless>=4.8",
+  "scikit-learn>=1.3",
+  "librosa>=0.10",
+  "av>=12",
+]
+mcp = ["mcp>=2.0"]
+dev = ["pytest>=7", "ruff>=0.6"]
+
+[project.scripts]
+omni-agent = "omni_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Omni-Verses/Omni-Agent"
+
+[tool.setuptools.packages.find]
+include = ["omni_agent*"]
+
+[tool.setuptools.package-data]
+omni_agent = ["presets/*.yaml", "prompts/en/*.md", "prompts/zh/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+extend-exclude = ["runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "E731", "B008", "B905"]

@@ -1,0 +1,4 @@
+Sense perception experts (content-level perception; the results are model outputs, can be wrong, and must be checked):
+- audio_events: which sounds occur, in what order, how many times, and when they start; diarize: how many people speak, who starts speaking when, and for how long; transcribe: what is said; listen: listen to a segment directly and answer a specific question.
+- track: how many objects of a class (people, cars, balls, animals, etc.) appear in a video, when they appear, and whether they cross a line; ocr: text and digits in an image or a video frame.
+- Usage: first get candidate answers and time ranges from the experts, then confirm with look on the corresponding frames or regions, listen to the corresponding segments, or measure with run_python before drawing a conclusion. When experts disagree with each other or with what you see, the direct evidence prevails.

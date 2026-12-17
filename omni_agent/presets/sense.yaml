@@ -1,0 +1,13 @@
+# Tools + Sense: format cards, the series engine, the perception adapter (look / listen / transcribe)
+# and the perception experts (audio_events / diarize / ocr / track).
+extends: tools
+plugins:
+  - id: cards
+  - id: engine
+  - id: perceive
+  - id: experts
+    config: {timeout_s: 600}
+  - id: loop
+    config:
+      system_prompt: [system, disclose, sense_engine, sense_perceive, sense_experts]
+      max_steps: 40

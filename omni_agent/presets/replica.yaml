@@ -1,0 +1,7 @@
+# Replica agent launched by Mind: the same Sense agent with a smaller step budget.
+extends: sense
+plugins:
+  - id: loop
+    config:
+      system_prompt: [system, disclose, sense_engine, sense_perceive, sense_experts]
+      max_steps: 30

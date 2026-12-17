@@ -1,0 +1,11 @@
+# Sense + Mind: two independent replicas re-solve the task in the background; on disagreement an
+# adjudicator verifies against the files and its verdict goes back to the main agent once.
+extends: sense
+plugins:
+  - id: mind
+    config: {replicas: 2, replica_preset: replica, judge_preset: judge}
+  - id: loop
+    config:
+      system_prompt: [system, disclose, sense_engine, sense_perceive, sense_experts]
+      max_steps: 40
+      max_continue: 3

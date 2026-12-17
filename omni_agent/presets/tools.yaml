@@ -1,0 +1,22 @@
+# Tool-using agent with no perception layer: general tools (run_python, list_files, read_text, view_image)
+# and a prompt that asks the model to disclose what it could not determine.
+lang: en
+plugins:
+  - id: session
+  - id: llm
+    config: {provider: openai, model: gpt-5.5, api: auto}
+  - id: tools
+    config: {parallel: 10}
+  - id: base_tools
+    config: {run_python_timeout_s: 120, network: false}
+  - id: retry
+    config: {max_retries: 4, base_s: 3}
+  - id: spill
+    config: {max_chars: 8000}
+  - id: sandbox
+  - id: image_window
+    config: {keep_last: 3}
+  - id: loop
+    config:
+      system_prompt: [system, disclose]
+      max_steps: 40

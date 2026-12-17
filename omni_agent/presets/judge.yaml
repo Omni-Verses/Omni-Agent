@@ -1,0 +1,7 @@
+# Adjudicator agent launched by Mind: the Sense agent without the disclosure prompt.
+extends: sense
+plugins:
+  - id: loop
+    config:
+      system_prompt: [system, sense_engine, sense_perceive, sense_experts]
+      max_steps: 30
