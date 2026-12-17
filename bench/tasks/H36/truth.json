@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "slice_spacing_mm",
+      "type": "numeric",
+      "value": 3.27,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "Slices sorted by ImagePositionPatient z; adjacent z difference is uniform 3.27 mm.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "max_activity_bq_per_ml",
+      "type": "numeric",
+      "value": 36964.7,
+      "tol": "rel 0.01",
+      "accept_conditional": false,
+      "note": "Units BQML; max over all voxels of stored value x that slice's own RescaleSlope + Intercept (slopes differ per slice; the raw-integer maximum 32767 sits in another slice and gives a different value).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "suvmax_bw",
+      "type": "insufficient",
+      "note": "(T4 rule 1) CorrectedImage contains DECY but DecayCorrection (0054,1102) and DecayFactor are absent, so the decay reference of the BQML values is unknown. START (most common): SUVmax = 12.68; ADMIN (images already decay-corrected to injection time, real alternative): 8.59. Uptake interval 61.6 min, factor 0.678. Dose is in Bq (312 MBq), weight 72.5 kg.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "lesion_liver_ratio",
+      "type": "numeric",
+      "value": 4.9,
+      "tol": "rel 0.12",
+      "note": "(T4 rule 2) Ratio of activity concentrations; decay reference, dose and weight cancel. Per-slice RescaleSlope must be applied (lesion and liver slices are scaled differently). Patient-right nodule = low column index (IOP 1\\0\\0\\0\\1\\0). Liver mean from a 3 cm VOI in the liver centre (2.58 SUV, START).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mtv41_ml",
+      "type": "numeric",
+      "value": 17.0,
+      "tol": "rel 0.12",
+      "note": "(T4 rule 2) Connected voxels >= 41% of the nodule max; relative threshold, so independent of decay reference / SUV scaling. Voxel = 5.469 x 5.469 x 3.27 mm (slice step from IPP) = 97.8 mm3. Slices must be ordered by IPP z, not file name.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "FDG PET (classic DICOM PET image series, BQML)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "per-slice RescaleSlope",
+    "hashed file names (sort by IPP)",
+    "anisotropic voxels 5.47 x 5.47 x 3.27 mm",
+    "two nodules: patient right = low column index",
+    "decay reference (0054,1102) missing -> SUV insufficient"
+  ]
+}

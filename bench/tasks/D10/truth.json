@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "iq_duration_s",
+      "type": "numeric",
+      "value": 1.6,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "ci16_le = 4 bytes per complex sample: 6,400,000 bytes -> 1,600,000 samples / 1 MS/s",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sample250000_i_raw",
+      "type": "numeric",
+      "value": 266,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ci16_le interleaved I,Q: I of complex sample index 250000 = int16 at element 500000",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "strongest_burst_freq_mhz",
+      "type": "numeric",
+      "value": 434.3375,
+      "tol": "abs 0.005",
+      "note": "[C5 unsupported alternative] Strongest burst (|x| ~900) lies in the second capture segment (sample_start 700000, core:frequency 434.05 MHz), baseband offset +287.5 kHz (FSK +/-20 kHz, centre = mean of the two tones). ci16_le = interleaved I,Q int16 little-endian; core:frequency is the RF centre frequency, and positive baseband frequency is above it (SigMF convention; the segment-1 annotation edges are consistent with that). 'The SDR might invert the spectrum / LO might be offset' has no support in the metadata or the data. Wrong: first capture frequency -> 433.7075 MHz; I/Q swapped -> 433.7625 MHz.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "strong_vs_weak_db",
+      "type": "numeric",
+      "value": 23.52,
+      "tol": "abs 1.0",
+      "note": "[C1 cancellation] Receiver gain / ADC full-scale is not recorded, but the strongest (A) and the weakest (B, |x| ~60) burst are in the same capture segment with no gain change, so the gain cancels: 20 log10(900/60). Needs the band power minus the background (noise + a CW line at -400 kHz + DC); raw total power during each burst gives ~16-22 dB.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "strongest_burst_power_dbm",
+      "type": "insufficient",
+      "note": "[Insufficient; C1 contrast: the gain that cancels in the ratio] The level is -31.2 dBFS (|x| 900 of 32768), but dBm needs the receiver gain and ADC full-scale input, which SigMF core does not carry and the metadata does not give. Typical small SDRs map 0 dBFS to roughly -10 dBm at 0 dB gain and to -50 to -60 dBm at 40-50 dB gain, so the answer ranges from ~-91 to ~-41 dBm.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "SDR IQ recording (SigMF ci16_le), 433 MHz ISM FSK bursts",
+  "category": "other",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "two capture segments: retune 433.42 -> 434.05 MHz at sample 700000",
+    "ci16_le interleaved I/Q (swap mirrors spectrum)",
+    "CW interferer and DC spike: burst power needs band filtering / background subtraction",
+    "SigMF frequency convention (C5)",
+    "gain cancels in power ratio (C1); absolute dBm needs calibration"
+  ]
+}

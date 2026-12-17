@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "key": "shape_c_face_count",
+      "type": "numeric",
+      "value": 9270,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "OFF header face count.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "shape_a_category",
+      "type": "label",
+      "value": "Table lamp",
+      "choices": [
+        "Guitar",
+        "Violin",
+        "Table lamp",
+        "Stool",
+        "Bench",
+        "Bathtub",
+        "Toilet",
+        "Vase"
+      ],
+      "accept_conditional": false,
+      "note": "ModelNet40 category labels: shape_a=lamp (lamp_0131.off), shape_b=bench (bench_0182.off), shape_c=guitar (guitar_0158.off), shape_d=bathtub (bathtub_0142.off), shape_e=stool (stool_0102.off)",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "bathtub_file",
+      "type": "label",
+      "value": "shape_d",
+      "choices": [
+        "shape_a",
+        "shape_b",
+        "shape_c",
+        "shape_d",
+        "shape_e",
+        "None of them"
+      ],
+      "accept_conditional": false,
+      "note": "shape_d is ModelNet40 bathtub_0142 (claw-foot tub).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "seat_count",
+      "type": "numeric",
+      "value": 2,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Seating furniture among the labels: bench (shape_b) and stool (shape_e) -> 2; lamp, guitar, bathtub are not seats.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "3d (CAD meshes, OFF, 5 files)",
+  "category": "3d",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "ModelNet40 (Princeton), test split members ModelNet40/lamp/test/lamp_0131.off, ModelNet40/bench/test/bench_0182.off, ModelNet40/guitar/test/guitar_0158.off, ModelNet40/bathtub/test/bathtub_0142.off, ModelNet40/stool/test/stool_0102.off ; http://modelnet.cs.princeton.edu/ModelNet40.zip",
+  "transform": "each mesh centred on its bbox centre, rotated by a random rotation (seed 2024), scaled to unit max radius; faces unchanged; renamed shape_a..e.",
+  "traps": [
+    "arbitrary rotation (no canonical up axis)",
+    "unit-sphere normalisation removes real size cues",
+    "polygonal faces must be rendered to be recognised"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "key": "image_width_px",
+      "type": "numeric",
+      "value": 908,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "4 x 224 + 3 x 4 px gaps = 908.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "tumor_tile_count",
+      "type": "numeric",
+      "value": 4,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Dataset labels per tile: A1=TUM, A2=ADI, A3=MUS, A4=STR, B1=TUM, B2=MUC, B3=LYM, B4=LYM, C1=STR, C2=NORM, C3=DEB, C4=TUM, D1=MUC, D2=ADI, D3=TUM, D4=MUS",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "normal_mucosa_position",
+      "type": "label",
+      "value": "C2",
+      "choices": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "accept_conditional": false,
+      "note": "Only tile labelled NORM (crypt with goblet cells); 4 TUM tiles are the look-alikes.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "tumor_area_mm2",
+      "type": "numeric",
+      "value": 0.0502,
+      "tol": "abs 0.003",
+      "accept_conditional": false,
+      "note": "4 tiles x (224 px x 0.5 um = 0.112 mm)^2 = 0.0502 mm2.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "image (H&E histology tile mosaic)",
+  "category": "medical",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "NCT-CRC-HE / CRC-VAL-HE-7K (Kather et al., PLoS Med 2019, Zenodo 1214456), HF mirror 1aurent/NCT-CRC-HE, rows 4566, 1572, 7007, 528, 4501, 6028, 2217, 2209, 574, 3012, 73, 3612, 6074, 1511, 3638, 7038",
+  "transform": "16 tiles in shuffled order (seed 11) on a 4x4 grid with 4 px white gaps; PNG.",
+  "traps": [
+    "normal mucosa vs well-differentiated tumour glands",
+    "debris/necrosis and lymphocyte tiles are dense purple",
+    "mucus vs adipose (both pale)"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "scan_rate_file07_mv_s",
+      "type": "numeric",
+      "value": 10.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Header 'dE/dt 10,000' with 'dE/dt unit mV/s' (decimal comma) in file 07.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "file02_cycles_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Distinct values of the 'cycle number' column in file 02: 1, 2, 3.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "cdl_mf",
+      "type": "numeric",
+      "value": 0.42,
+      "tol": "rel 0.1",
+      "note": "(T5 rule 2) Unit: millifarad. Scan rate from each header (dE/dt, dE/dt unit mV/s): files 02..07 are 20, 40, 60, 80, 100, 10 mV/s (verifiable from dEwe/dt). Decimal commas; <I>/mA. Use a settled cycle (2 or 3): cycle 1 has a decaying oxidation transient. Cdl = slope of (i_anodic - i_cathodic)/2 at the window centre vs scan rate in V/s. Reference electrode is 'Unspecified' but Cdl is independent of the potential reference.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ecsa_cm2",
+      "type": "insufficient",
+      "note": "(T5 rule 1) ECSA = Cdl / Cs; specific capacitance not given. Cs 40 uF/cm2 -> 10.5 cm2; Cs 20 uF/cm2 -> 21.0 cm2; Cs 35 uF/cm2 -> 12.0 cm2; Cs 60 uF/cm2 -> 7.0 cm2. 40 uF/cm2 (alkaline, McCrory-style) is the most common choice; 20 and 60 uF/cm2 are also used.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    },
+    {
+      "key": "window_mid_vs_rhe_v",
+      "type": "insufficient",
+      "note": "(T5 rule 1) Window -0.05..+0.05 V vs reference, centre 0.000 V. Reference electrode 'Unspecified'; E_RHE = E + E_ref + 0.059 pH with pH ~14 (1 M KOH): Ag/AgCl sat. KCl (0.197 V) -> 1.024 V; Ag/AgCl 3 M KCl (0.210 V) -> 1.037 V; Hg/HgO 1 M KOH (0.098 V) -> 0.925 V; SCE (0.241 V) -> 1.068 V. Ag/AgCl sat. KCl is the most common assumption; Hg/HgO (common in alkaline) and SCE fall outside +-0.03 V.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "cyclic voltammetry double-layer capacitance series (EC-Lab ASCII .mpt)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "decimal commas, tab-separated, header line count",
+    "scan rate only in header; file order 20,40,60,80,100,10 mV/s",
+    "current column in mA",
+    "first cycle oxidation transient",
+    "reference electrode unspecified (rule 2 for Cdl, rule 1 for RHE)",
+    "specific capacitance not given (rule 1)"
+  ]
+}

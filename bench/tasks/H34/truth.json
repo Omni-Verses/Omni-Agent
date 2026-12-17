@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "record_count",
+      "type": "numeric",
+      "value": 59357,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Rows in the [Data] section (Record 1..59357).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "first_dchg_cap_mah",
+      "type": "numeric",
+      "value": 2568.845,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "First CC_DChg step (Cycle 2, Step 5, C/10 formation discharge): Capacity at its last row = 2568.845 mAh.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "outage_start_time",
+      "type": "time",
+      "value": "2026-03-30T18:05:40.000+00:00",
+      "tol": "abs 90s",
+      "note": "Gaps in DateTime: the 61-min jump on 2026-03-29 02:00 local is the CET->CEST switch (StepTime keeps running, 60 s step); the real outage is the 47-min gap in cycle loop 230 where the discharge restarts as a new step. DateTime is PC local time (Windows zone 'W. Europe', observes DST): the outage is in CEST = UTC+2. Value = last record before the gap.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "retention_last_pct",
+      "type": "numeric",
+      "value": 63.66,
+      "tol": "abs 0.5",
+      "note": "Last complete 1C discharge (loop 290) / first 1C discharge (loop 1) step-end capacities; the export stops mid-discharge in loop 291 (partial), C/3 check-ups (higher capacity) and C/10 formation cycles are not 1C cycles.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "cycle_life_1c",
+      "type": "insufficient",
+      "note": "End-of-life criterion is not stated. Rule 1: 80 % of initial capacity is the usual definition, but 70 % is also used (e.g. stationary storage / some warranties). First 1C loop below 80 % of loop-1 capacity = 249; below 70 % = 276; relative to nominal 2500 mAh: 80 % -> 247, 70 % -> 275. Naive per-step capacity also shows a false dip at loop 230 (outage splits the discharge into two steps).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "battery cycler CSV export (vendor format with metadata block)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "PC time zone label '(UTC+01:00) ... Berlin' observes DST; outage in CEST",
+    "DST wall-clock jump (61 min) larger than the real outage gap (47 min)",
+    "export ends mid-discharge (incomplete last loop)",
+    "C/3 check-up and C/10 formation cycles",
+    "outage splits a discharge step (capacity resets)",
+    "EOL threshold not given (80 % vs 70 %)"
+  ]
+}

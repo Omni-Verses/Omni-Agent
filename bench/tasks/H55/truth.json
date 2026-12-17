@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "n_events_count",
+      "type": "numeric",
+      "value": 63,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of <event> elements in eventParameters (all types).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "earliest_event_depth_km",
+      "type": "numeric",
+      "value": 14.928,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "Earliest event by preferred-origin time (2026-11-16T23:23:59.92Z): preferred (manual) origin depth 14928 m; the automatic origin listed first has 15190 m.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mainshock_depth_km",
+      "type": "numeric",
+      "value": 7.4,
+      "tol": "abs 0.5",
+      "note": "Mainshock = event with the largest preferred magnitude (reviewed ML 4.6). Its preferredOriginID is the manual origin (second in the event), depth 7400 m (QuakeML depths are metres). The first (automatic) origin has depth 10000 m (operator assigned). Using the first-listed magnitudes picks an aftershock (auto ML 4.4) with depth 11.8 km (auto 9.3 km).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "eq_count_ml2",
+      "type": "numeric",
+      "value": 9,
+      "tol": "abs 0",
+      "note": "Count of events with type 'earthquake' and preferred magnitude >= 2.0. Excludes two 'quarry blast' events (ML 2.2, 2.4) and one 'not existing' event (rejected, automatic ML 2.7). Automatic magnitudes (listed first) are biased high near the threshold.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mainshock_m0_nm",
+      "type": "insufficient",
+      "note": "Only ML is given (no Mw, no moment tensor). Rule 1: the common shortcut Mw = ML gives M0 = 10^(1.5*4.6+9.1) = 1.00e+16 N m; regional ML-Mw relations commonly give Mw 0.2-0.5 lower at M4-5 (e.g. Mw 4.2 -> 2.51e+15, Mw 4.3 -> 3.55e+15), a factor 2-4 different.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "earthquake catalogue (QuakeML 1.2 BED)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "automatic origin/magnitude listed first; preferredOriginID/preferredMagnitudeID are the reviewed ones",
+    "QuakeML depth in metres; automatic mainshock depth fixed 10 km",
+    "aftershock auto ML 4.4 > mainshock auto ML 4.1",
+    "quarry blasts and a 'not existing' event in the catalogue",
+    "M0 needs Mw, only ML given (rule 1)"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "plate_scale_arcsec_px",
+      "type": "numeric",
+      "value": 0.619,
+      "tol": "abs 0.002",
+      "accept_conditional": false,
+      "note": "sqrt(|det CD|) x 3600 = 0.619 arcsec/px for the 2x2-binned raw frame (also 206265 x 26 um / 4800 mm).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "raw_adu_x600_y500",
+      "type": "numeric",
+      "value": 1384,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "BITPIX 16 with BZERO 32768: physical value = stored int16 + 32768; FITS pixel (x=600, y=500) = numpy [499, 599] = 1384 ADU.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "target_v_mag",
+      "type": "numeric",
+      "value": 13.512,
+      "tol": "abs 0.05",
+      "note": "Differential aperture photometry against C2 (same aperture, local sky annulus). The raw frame is BITPIX 16 with BZERO 32768, has a 50-column prescan (DATASEC [51:1074,1:1024]) and must be divided by the trimmed master flat. The target sits in the vignetted corner (trimmed pixel ~(921,105), flat 0.80), C2 near the centre (flat 1.02). C1 is saturated (raw 65535 plateau) and must not be used; without the flat the target is ~0.25 mag too faint. Target located through the rotated TAN WCS (CD matrix, 12.0 deg). Colour terms are not modelled (instrumental = catalogue system).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "seeing_fwhm_arcsec",
+      "type": "numeric",
+      "value": 2.9,
+      "tol": "rel 0.10",
+      "note": "Moffat PSF (beta 4.765) with FWHM 4.68 binned pixels; plate scale from the CD matrix sqrt(|det CD|) = 0.619 arcsec/px (2x2 binned; also 206265 x 26 um / 4800 mm). Gaussian or Moffat fits / half-maximum radius of unsaturated stars agree within the tolerance (a Gaussian fit reads ~8 % wide on the Moffat wings). An unbinned 13 um pixel scale halves it.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "airmass",
+      "type": "insufficient",
+      "note": "Airmass needs the altitude of the target at mid-exposure (DATE-OBS UTC + 60 s), hence the observatory latitude and longitude; the header has no SITELAT/SITELONG/OBSGEO-*, no AIRMASS, and the question names no site. Examples (Kasten-Young): 52N 0E -> 1.10, 45N 10E -> 1.07, 32N 80E -> 3.34, 31N 35E -> 1.23. No default site exists.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "astronomical CCD imaging photometry (raw FITS frame + master flat)",
+  "category": "astro",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "BITPIX 16 with BZERO 32768 (unsigned counts)",
+    "prescan columns: DATASEC offset vs trimmed master flat",
+    "vignetting: flat-field correction changes the target-comparison ratio",
+    "comparison star C1 saturated",
+    "target located through a rotated TAN WCS (CD matrix)",
+    "2x2 binned plate scale for the FWHM",
+    "airmass needs the observatory location (not in the files)"
+  ]
+}

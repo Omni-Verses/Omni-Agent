@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 25.0,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "25/1; recomputed in verify()."
+    },
+    {
+      "key": "cam02_liftoff_timecode",
+      "type": "time",
+      "value": "12:19:55.1",
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "ISO 8601 UTC time of day, tol in seconds. CAM 02 shot spans ~184-292 s. Template tracking of the nose cone vs. the static water tower: nose rel. dy 0 until f4690, -1 px at f4691, -2 at f4694, -6 at f4700, -46 at f4727 -> first motion 187.6-187.7 s. Time code read at f4700 (188.00 s) = 316 12:19:55.390 and at 192.00 s = 12:19:59.361 (runs in real time). Cross-check: CAM 07 shot (time code 12:19:54.425 at 76.00 s) lifts off at 76.70 s -> 12:19:55.1. verify() re-tracks both shots."
+    },
+    {
+      "key": "first_shot_liftoff_s",
+      "type": "numeric",
+      "value": 2.96,
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium",
+      "note": "First shot (0-71 s, distant beach camera, no time code). Ignition flash visible from ~2 s; nose motion relative to the water tower (hand-held camera, both tracked): rel dy 0/-1 px up to 3.00 s, -3 at 3.04 s, -8 at 3.40 s, -25 at 3.96 s -> liftoff ~2.95 s."
+    },
+    {
+      "key": "first_shot_frame0_timecode",
+      "type": "time",
+      "value": "12:19:52.1",
+      "tol": "abs 1.5",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard",
+      "note": "Same physical liftoff instant in both shots: time code at liftoff (item 2) minus first-shot liftoff video time (item 3)."
+    }
+  ],
+  "modality": "video (multi-camera launch replay, burned-in time code)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, Public domain, NASA, via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Launch_Replays_of_Antares_Rocket_with_Cygnus_OA-8_from_Wallops.webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/e/ea/Launch_Replays_of_Antares_Rocket_with_Cygnus_OA-8_from_Wallops.webm ; transform: Original 1080p VP9 file stream-copied, audio (commentary) dropped, metadata stripped.",
+  "traps": [
+    "several shots show the same liftoff; question targets CAM 02",
+    "camera starts tilting ~2 s after liftoff (motion of rocket vs camera)",
+    "time code includes a day-of-year prefix (316)"
+  ]
+}

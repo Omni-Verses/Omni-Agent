@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "packets_count",
+      "type": "numeric",
+      "value": 772,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "records in the big-endian nanosecond pcap (magic a1b23c4d)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_packet_time_utc",
+      "type": "time",
+      "value": "2026-03-14T12:06:40.218735Z",
+      "tol": "abs 0.001 s",
+      "accept_conditional": false,
+      "note": "first record header: ts_sec 0x69B54F50, sub-second field 218734503 ns (nanosecond magic), rounded to microseconds",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "client_stream_bytes",
+      "type": "numeric",
+      "value": 612957,
+      "tol": "abs 0",
+      "note": "= highest client seq end minus ISN+1 (SYN/FIN excluded); retransmitted segments carry duplicate bytes and must not be added",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "syn_to_fin_s",
+      "type": "numeric",
+      "value": 13.235854,
+      "tol": "abs 0.005",
+      "note": "big-endian pcap with nanosecond magic a1b23c4d: sub-second field is ns",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "file_size_bytes",
+      "type": "insufficient",
+      "note": "Payload is TLS (38 application-data records, 612579 record bytes, plus a short encrypted Finished). Plaintext length needs the cipher overhead (TLS1.2-GCM 24 B/record -> 611667; TLS1.3-GCM 17 B/record -> 611933) and the HTTP request headers / multipart framing / compression are unknown. Stream length is 612957.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "pcap (classic, big-endian, ns)",
+  "category": "network",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "big-endian + nanosecond magic a1b23c4d",
+    "802.1Q VLAN tag",
+    "about 30% of the data segments were retransmitted",
+    "the payload is TLS-encrypted"
+  ]
+}

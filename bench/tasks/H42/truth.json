@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "n_hourly_steps_count",
+      "type": "numeric",
+      "value": 97,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "4 files x 25 steps, each file's own 'hours since <day>' units; hour 24 of a day equals hour 0 of the next file (3 duplicates): 97 distinct times 2026-11-03T00 .. 2026-11-07T00.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "hs_node_m",
+      "type": "numeric",
+      "value": 1.6945,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "File 20261104, time index 12 (12:00 UTC), latitude 46.00 (descending axis), longitude 340.00 (0-360 axis); hs unpacked with that file's scale_factor/add_offset.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "hs_max_m",
+      "type": "numeric",
+      "value": 8.36,
+      "tol": "abs 0.25",
+      "note": "Buoy at 45.63N, 17.71W -> longitude 342.29 on the 0-360 grid; latitude axis is descending. hs is int16 packed with scale_factor/add_offset that differ per daily file (ERA5-style per-file packing); each file must be unpacked with its own attributes. Truth: bilinear interpolation of the hourly fields at the buoy; nearest grid node gives the same within 0.1 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "hs_max_time",
+      "type": "time",
+      "value": "2026-11-05T06:00:00+00:00",
+      "tol": "abs 3600s",
+      "note": "Each file has its own time units ('hours since <that day> 00:00:00'); 25 steps per file, hour 24 duplicates the next file's hour 0. Rule 2: the time variable has no calendar attribute (CF default standard). All data lie within 2026-11-03..07, i.e. inside the reference month of every file, so standard, gregorian, proleptic_gregorian, julian, noleap/365_day and 360_day all decode to the same date-time labels; time units carry no zone -> UTC by CF.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mean_wave_dir_from_deg",
+      "type": "insufficient",
+      "note": "mwd has units 'degree' and long_name 'mean wave direction' but no standard_name (sea_surface_wave_from_direction vs ..._to_direction) and no convention attribute; the source is a fictional model, so the convention cannot be looked up. Rule 1: nautical 'coming from' (ERA5/WAVEWATCH-style, most common) -> 242.7 deg; oceanographic 'going to' (real, used for currents and by some wave-model post-processing chains) -> coming from 62.7 deg. The storm moves north (perpendicular to both readings), so the field evolution does not resolve it.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "regional wave model hindcast (daily NetCDF files, packed int16)",
+  "category": "weather",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "per-file scale_factor/add_offset",
+    "per-file time units (hours since that day)",
+    "latitude descending, longitude 0-360",
+    "duplicate time at day boundaries",
+    "calendar attribute missing (rule 2)",
+    "wave direction from/to convention unstated (rule 1)"
+  ]
+}

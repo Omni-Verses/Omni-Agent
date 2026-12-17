@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "n_slice_positions_count",
+      "type": "numeric",
+      "value": 9,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "distinct ImagePositionPatient over the 180 files",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "pixel_spacing_mm",
+      "type": "numeric",
+      "value": 1.9,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "PixelSpacing (0028,0030) 1.9 x 1.9 mm, identical in all files",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "lvef_pct",
+      "type": "numeric",
+      "value": 51.7,
+      "tol": "abs 4",
+      "note": "[class 2 standard reading] LV blood-pool volume per phase by Simpson's discs over the SAX stack (area x slice spacing), EDV/ESV = max/min over the 20 phases (here phases 0 and 6). EDV 144.2 mL, ESV 69.6 mL. The RV is a separate bright region next to the septum and must be excluded. Ratio: independent of pixel size and slice spacing.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cardiac_output_l_min",
+      "type": "numeric",
+      "value": 5.22,
+      "tol": "rel 0.10",
+      "note": "[class 4 pinned by data] No HeartRate (0018,1088) or NominalInterval. Protocol 'sax_cine_retro_bh', CardiacNumberOfImages 20 with TriggerTime evenly spaced by 42.86 ms from 0, and the volume curve returns to EDV at the last phase: retrospective gating covering one RR -> RR = 20 x 42.86 = 857 ms, HR 70.0/min. (Taking the last TriggerTime as RR gives -5 %, still within tolerance.) Slice spacing must be measured along the IOP normal: IPP steps 8.0 mm (|dz| only 5.3 mm -> CO x0.66). SV 74.6 mL -> CO 5.22 L/min.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "edv_index_ml_m2",
+      "type": "insufficient",
+      "note": "BSA needs height; PatientWeight 74.0 kg is present but PatientSize is absent. EDV 144.2 mL with Mosteller BSA: 160 cm -> 79.5, 170 cm -> 77.1, 178 cm -> 75.4, 185 cm -> 73.9, 195 cm -> 72.0 mL/m^2. A default 170-175 cm looks right but is not in the data (DuBois vs Mosteller differ only ~1-2 %).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "cardiac cine MRI short-axis stack (classic MR DICOM, 9 slices x 20 phases)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "double-oblique stack: slice spacing along IOP normal, not z",
+    "RV blood pool adjacent to LV",
+    "no HeartRate tag: retrospective gating, RR = N x trigger spacing",
+    "PatientSize absent (weight present) -> BSA index insufficient"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "key": "vehicle",
+      "type": "label",
+      "value": "white van",
+      "choices": [
+        "white van",
+        "red car",
+        "bus",
+        "white car",
+        "motorcycle"
+      ],
+      "accept_conditional": false,
+      "note": "Frames viewed at 4 fps: a white panel van (Sprinter-type) on the road to the left turns right across the red bicycle crossing in front of the rider (t about 3-6 s).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "signal_colour",
+      "type": "label",
+      "value": "green light",
+      "choices": [
+        "red light",
+        "yellow light",
+        "green light",
+        "light off"
+      ],
+      "accept_conditional": false,
+      "note": "Frames at 1.0-2.5 s: the signal heads for the straight-ahead direction at the crossing show green (a red head at the far left belongs to another approach).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "van_motion",
+      "type": "label",
+      "value": "crossing from left to right",
+      "choices": [
+        "crossing from left to right",
+        "crossing from right to left",
+        "coming head-on",
+        "moving away in the same direction"
+      ],
+      "accept_conditional": false,
+      "note": "Van first alongside on the left, then its side fills the frame and its rear lights move off to the right (t about 3-6 s).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "who_yields",
+      "type": "label",
+      "value": "van",
+      "choices": [
+        "van",
+        "cyclist"
+      ],
+      "accept_conditional": false,
+      "note": "Turning vehicle must yield to the rider going straight on the bicycle crossing with a green signal; the source description states the van driver forced the right of way.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "video",
+  "category": "video",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Wikimedia Commons, File:Wymuszenie pierwszeństwa.webm (Rowerowesygnaly, CC BY-SA 4.0), https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Wymuszenie_pierwsze%C5%84stwa.webm/Wymuszenie_pierwsze%C5%84stwa.webm.480p.vp9.webm",
+  "traps": [
+    "There is a red light in the upper left of the frame that belongs to another direction.",
+    "The van is initially traveling in the same direction as the cyclist, then turns right and crosses."
+  ]
+}

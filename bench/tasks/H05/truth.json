@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "key": "fnirs_fs_hz",
+      "type": "numeric",
+      "value": 10.0,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "nirs/data1/time step 100 with metaDataTags/TimeUnit = ms -> 0.1 s -> 10 Hz",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "stimuli_count",
+      "type": "numeric",
+      "value": 10,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "rows of nirs/stim1/data (name 'tap')",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "max_hbo_channel",
+      "type": "label",
+      "value": "S2-D2",
+      "choices": [
+        "S1-D1",
+        "S2-D1",
+        "S2-D2",
+        "S3-D2",
+        "S3-D3"
+      ],
+      "note": "probe/wavelengths=[850,760]: wavelengthIndex 1 is 850 nm. Ranking holds for any common DPF pair / extinction table.",
+      "accept_conditional": false,
+      "tol": null,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "drop850_pct",
+      "type": "numeric",
+      "value": 1.714,
+      "tol": "abs 0.25",
+      "note": "mean over blocks of 100*(1 - mean I[5,20)s / mean I[-5,0)s); time and stim are in ms (metaDataTags/TimeUnit).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "dhbo_um",
+      "type": "insufficient",
+      "note": "MBLL needs DPF (age-dependent, subject age not in file) and partial-volume correction; d = 30.0 mm from probe. DPF 6/6 -> 0.50 uM; 5/5 -> 0.60; 7.25/6.38 (Duncan adult 760/850) -> 0.48; ppf 0.1 (old MNE default) -> 30.2 uM.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "fnirs_snirf",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "wavelengths stored as [850, 760]",
+    "TimeUnit = ms for time and stim",
+    "absolute dHbO needs DPF"
+  ]
+}

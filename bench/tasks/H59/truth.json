@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "acq_span_s",
+      "type": "numeric",
+      "value": 33.993,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "metadata.txt FrameKey-99 ElapsedTime-ms 33993 minus frame 0 (0 ms) = 33.993 s (Summary Interval_ms 250 x 99 = 24.75 s is wrong).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "prebleach_frames_count",
+      "type": "numeric",
+      "value": 8,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Frames 0-7 are pre-bleach: the ElapsedTime step before frame 8 is 857 ms (others ~338 ms) and the image mean drops at frame 8.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "t_half_s",
+      "type": "numeric",
+      "value": 3.47,
+      "tol": "rel 0.12",
+      "note": "Generator tau = 5.0 s, t1/2 = tau*ln2. Use ElapsedTime-ms per frame (~338 ms period; exposure 300 ms > requested Interval_ms 250, so the camera ran as fast as possible; 0.5 s bleach gap). Background (camera offset, cell-free area) subtracted, acquisition bleaching corrected by the whole nucleus (double normalisation) or the unbleached neighbour nucleus. Nominal 250 ms gives ~2.6 s. Pixel size is uncalibrated (PixelSizeUm 0) but t1/2 does not depend on it (T6 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mobile_fraction_pct",
+      "type": "numeric",
+      "value": 72.0,
+      "tol": "abs 6",
+      "note": "Generator mobile pool 72 %. Double normalisation (Phair) + full-scale: Mf = (F_inf - F0)/(1 - F0). Correcting acquisition bleaching with the unbleached neighbour nucleus instead (no correction for the ~3 % of nuclear fluorescence lost to the bleach) gives ~69 %. Without bleaching correction the plateau drifts down and Mf reads lower.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "diffusion_um2_per_s",
+      "type": "insufficient",
+      "note": "D needs the bleach radius in um but PixelSizeUm/PixelSize_um = 0 (no pixel calibration). Obvious default: 6.5 um Zyla pixel * bin 2 / 60x = 0.217 um/px -> Soumpasis D ~ 0.19 um^2/s; with the Ti 1.5x intermediate magnification 0.144 um/px -> ~0.09 um^2/s (x0.44). (T6 rule 1)",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "FRAP live-cell time-lapse (Micro-Manager 1.4 single-page 16-bit TIFF series + metadata.txt)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "Summary Interval_ms 250 < exposure 300 ms: real period from ElapsedTime-ms (~338 ms)",
+    "bleach gap between pre- and post-bleach frames",
+    "acquisition photobleaching ~24 % over the run",
+    "camera offset / background",
+    "PixelSizeUm 0: t1/2 invariant (rule 2), D insufficient (rule 1)"
+  ]
+}

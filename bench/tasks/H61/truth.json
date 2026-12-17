@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "fmesh14_cells_count",
+      "type": "numeric",
+      "value": 33856,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Mesh tally 14 in meshtal: 46 x 46 x 16 spatial bins (one energy bin) = 33856 result rows.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "fmesh14_result_at_bin",
+      "type": "numeric",
+      "value": 6.19663e-10,
+      "tol": "rel 0.001",
+      "accept_conditional": false,
+      "note": "meshtal, Mesh Tally Number 14 block, row X -37.5, Y 37.5, Z 105.0: Result 6.19663E-10 (per source particle); tally 4 has the same bins but is flux.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "console_dose_rate_usvh",
+      "type": "numeric",
+      "value": 2.809,
+      "tol": "rel 0.10",
+      "note": "Tally 14 (DE14/DF14 = ANSI/ANS-6.1.1-1977, (rem/h)/(photons/cm2-s), stated in the deck comment) bin x[340,370] y[-50,-25] z[110,120] = 8.92066E-16 rem/h per (source photon/s). SDEF is one 661.7 keV photon per history, so source rate = 3.7e11 Bq x 0.851 = 3.149e+11 photons/s -> 0.0002809 rem/h = 2.809 uSv/h. Without the 0.851 yield: 3.301; tally 4 flux x uncollided 661.7 keV factor 1.46e-06: 3.781.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "console_annual_dose_msv",
+      "type": "insufficient",
+      "note": "Annual dose = dose rate x exposure (beam-on) time x occupancy at the console; neither the yearly beam-on hours nor an occupancy factor is given. Rule 1: the common default 2000 h/yr full-time gives 5.62 mSv; real radiography beam-on totals are often 500-1000 h/yr (1.40-2.81 mSv), and occupancy factors (e.g. 1/4) scale it further.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "radiation shielding Monte Carlo mesh tally (MCNP6 input deck + FMESH meshtal, column format)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "meshtal has flux tally 4 (no dose function) before dose tally 14",
+    "DF14 = ANSI/ANS-6.1.1-1977 (rem/h)/(photons/cm2-s): result is rem/h per source photon/s, no x3600, 1 rem = 1e4 uSv",
+    "SDEF one 661.7 keV photon per history: Cs-137 yield 0.851 photons per decay",
+    "annual dose needs beam-on time / occupancy (rule 1)"
+  ]
+}

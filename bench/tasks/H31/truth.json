@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "epoch_count",
+      "type": "numeric",
+      "value": 241,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of epoch records ('>' lines) in QX070224.26O (02:00-04:00 GPST at 30 s).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "g09_c2w_first_m",
+      "type": "numeric",
+      "value": 20803397.755,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "GPS obs types C1C L1C D1C S1C C2W L2W S2W: C2W is the 5th 16-character field of the G09 line in the first epoch.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "marker_ellh_m",
+      "type": "numeric",
+      "value": 1512.384,
+      "tol": "abs 0.8",
+      "note": "Dual-frequency (C1C/C2W iono-free) SPP with broadcast ephemeris (Sagnac, relativistic clock term, any standard tropo model), exclude G24 (SV health 63), average epochs -> ellipsoidal height of the antenna; subtract ANTENNA: DELTA H = 1.825 m. APPROX POSITION XYZ is stale. Rule 2: antenna PCO is not given (no ANTEX, fictional antenna type); realistic vertical PCO 0-0.2 m (simulation used 0.092 m) and WGS84 vs GRS80/CGCS2000 ellipsoid (<1 mm) all stay within tol.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "stec_g01_max_tecu",
+      "type": "numeric",
+      "value": 50.0,
+      "tol": "rel 0.15",
+      "note": "Absolute STEC needs the receiver P1-P2 DCB, which is not in the files but is estimable from the data: geometry-free L1C/L2W leveled to C2W-C1C per arc, satellite TGD (nav) removed, receiver DCB from a single-station least-squares fit (thin-shell mapping 300-450 km, linear or quadratic VTEC in time and IPP offsets, masks 12.5-30 deg; checked in verify). Max over epochs with both codes (L2 blank below 12.5 deg). Simulation receiver DCB 7.4 ns. Wrong: raw C2W-C1C with no bias removed ~ 63; TGD removed but receiver DCB = 0 ~ 74 TECU (all-epoch noise-free values).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "GNSS (RINEX 3.04 obs + nav)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "per-system SYS / # / OBS TYPES with different order; blank L2 fields at low elevation",
+    "stale APPROX POSITION XYZ (~40 m height, ~1.6 km horizontal)",
+    "ANTENNA: DELTA H 1.825 m (marker vs ARP)",
+    "G24 SV health 63 with ramping clock error",
+    "receiver DCB not in files (estimate it; 0 is wrong)"
+  ]
+}

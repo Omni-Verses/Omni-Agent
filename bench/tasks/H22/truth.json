@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "acq_time_s",
+      "type": "numeric",
+      "value": 2.04472,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "AQ = (TD/2) / SW_h = 16384 complex points / 8012.82 Hz = 2.0447 s (TD counts real + imaginary).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "fid_pt100_real",
+      "type": "numeric",
+      "value": 14047567,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "fid is int32 big-endian (BYTORDA=1, DTYPA=0), interleaved re/im: complex point 100 real part = word 200.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "doublet_shift_ppm",
+      "type": "numeric",
+      "value": 8.012,
+      "tol": "abs 0.01",
+      "note": "Axis from procs SF/OFFSET (SR=-98.13 Hz); TMS lands at 0.00 and CHCl3 at 7.26 only with correct orientation and referencing.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "j_hz",
+      "type": "numeric",
+      "value": 8.72,
+      "tol": "abs 0.3",
+      "note": "line splitting in Hz; frequency axis from SW_h and the complex point count TD/2.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "conc_mm",
+      "type": "insufficient",
+      "note": "Needs the TMS concentration in the CDCl3, not stated anywhere (acqus SOLVENT only says CDCl3). Commercial CDCl3 contains 0.03, 0.05 or 1 % v/v TMS: 0.03% -> 13.7 mM, 0.05% -> 22.8 mM, 1% -> 455.4 mM (OCH3/3 vs TMS/12 per-proton ratio = 6.2).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "1H NMR (Bruker raw FID directory)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "BYTORDA=1 big-endian int32 (DTYPA=0)",
+    "digital filter GRPDLY",
+    "spectrum orientation (reverse after fftshift(fft)); mirrored spectrum: doublet at 5.80, lowest-field multiplet 8.38 quartet",
+    "procs SF with SR=-98.13 Hz; acqus-only axis is 0.196 ppm low (7.816)",
+    "TMS content of CDCl3 not given"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "record_span_s",
+      "type": "numeric",
+      "value": 0.59979,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "Two sampling segments (1440 samples at 4800 Hz, then 360 at 1200 Hz); last minus first .dat timestamp 59979 x timemult 10 us = 0.59979 s.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ub_first_sample_v",
+      "type": "numeric",
+      "value": -75.141,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "BINARY record 1 (uint32 n, uint32 t, 7 x int16 analog, 2 digital words): UB raw -16698 x a 0.0045 + b 0 = -75.141 V (PS = S, secondary).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "fault_current_ka",
+      "type": "numeric",
+      "value": 10.7,
+      "tol": "rel 0.05",
+      "note": "Faulted phase B. IB steady fault RMS = (a*x+b) secondary amps x primary/secondary (PS='S', 2000/1). Secondary value 5.35 A; peak instead of RMS gives 15.13 kA.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "fault_duration_ms",
+      "type": "numeric",
+      "value": 90.2,
+      "tol": "abs 4",
+      "note": "Inception (IB departs from load waveform, 4800 Hz segment) to last current zero of IB (1200 Hz segment). Time axis from nrates/samp (or timestamps x timemult 10 us). Single-rate 4800 Hz axis gives ~66 ms.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "fault_distance_km",
+      "type": "insufficient",
+      "note": "Needs line positive-sequence reactance per km and zero-sequence compensation k0, neither in the record. Apparent reactance (primary): uncompensated V_B/I_B = 7.18 ohm, with the true k0 = 4.17 ohm. x1=0.4 ohm/km -> 18.0 km (uncomp) / 10.4 km (comp); x1=0.31 ohm/km -> 23.2 km (uncomp) / 13.4 km (comp); x1=0.28 ohm/km -> 25.6 km (uncomp) / 14.9 km (comp). Simulation truth 13.8 km on a 0.302 ohm/km line.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "power-system fault record (IEEE C37.111 COMTRADE, BINARY)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "current channels PS='S' (secondary A), CT 2000/1",
+    "BINARY record layout with 2 digital words",
+    "two sampling rates (4800 Hz then 1200 Hz), fault clears in the slow segment",
+    "timemult=10 (timestamps in 10 us)",
+    "fault distance needs line impedance/k0"
+  ]
+}

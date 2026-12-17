@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "raster_width_px",
+      "type": "numeric",
+      "value": 360,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ImageWidth of each *_sub.TIF (360 x 360)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "b4_sr_at_e443415_n4416495",
+      "type": "numeric",
+      "value": 0.13558,
+      "tol": "abs 0.002",
+      "accept_conditional": false,
+      "note": "Pixel containing the point from GeoTIFF tiepoint (438000, 4421010) and 30 m scale -> row 150, col 180; DN 12203 x 2.75e-5 - 0.2 (MTL LEVEL2_SURFACE_REFLECTANCE_PARAMETERS); TOA 2e-5/-0.1 gives 0.144",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "pivotA_ndvi_mean",
+      "type": "numeric",
+      "value": 0.785,
+      "tol": "abs 0.03",
+      "note": "[C5 unsupported alternative] SR = DN x 2.75e-5 - 0.2 from LEVEL2_SURFACE_REFLECTANCE_PARAMETERS. The MTL also carries LEVEL1_RADIOMETRIC_RESCALING REFLECTANCE_MULT/ADD (2e-5 / -0.1, TOA for Level-1 DN), which a flat key parse picks up last. Mask: QA_PIXEL bits 1 (dilated cloud), 3 (cloud), 4 (cloud shadow); 42 % of the pivot is masked. Truth = mean of per-pixel NDVI over clear pixels whose centre lies within 400 m of the given centre (GeoTIFF tiepoint = UL pixel corner). The QA_PIXEL bit layout is not written in any input file, but it is the published Collection 2 standard, the QA values are the standard codes (21824 clear, 22280 cloud, 23888 shadow, 22018 dilated; note the C2 Clear bit 6 is still set on shadow pixels, so 'clear bit only' keeps the shadow) and the flagged pixels are where the bright / dark pixels are; 'the file does not prove the bit layout' has no supporting convention or data cue.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pivotB_green_area_ha",
+      "type": "numeric",
+      "value": 72.3,
+      "tol": "rel 0.06",
+      "note": "[C3 invariance] 'Still green' has no stated NDVI threshold, but green crop (NDVI ~0.81) and harvested stubble / soil (~0.19) are separated by a sharp edge: thresholds 0.35-0.60 on proper SR NDVI all give the area within 6 % (checked in verify). Truth = sub-pixel green-sector coverage x 900 m2 (72.3 ha, a 230-degree sector of the 600 m pivot); the whole pivot is 113.1 ha. No clouds over pivot B.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "Landsat-9 C2 Level-2 surface reflectance subset (GeoTIFF bands + QA_PIXEL + MTL)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "MTL holds Level-2 SR and Level-1 TOA REFLECTANCE_MULT/ADD with the same keys (last one wins in a flat parse)",
+    "QA_PIXEL cloud / dilated-cloud / shadow bits over the target pivot; C2 Clear bit 6 stays set on shadow pixels",
+    "fill DN 0 / QA 1 corner",
+    "QA bit layout not in files: C2 standard (C5)",
+    "green-area threshold unstated but insensitive (C3)"
+  ]
+}

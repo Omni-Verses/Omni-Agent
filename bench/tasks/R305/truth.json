@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "pixel_size_um",
+      "type": "numeric",
+      "value": 0.25,
+      "tol": "rel 0.01",
+      "accept_conditional": false,
+      "note": "TIFF XResolution=40000, ResolutionUnit=3 (cm) → 1/40000 cm = 0.25 µm.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "nuclei_count",
+      "type": "numeric",
+      "value": 53,
+      "tol": "rel 0.2",
+      "accept_conditional": false,
+      "note": "MoNuSeg manually outlined instance annotations for individual nuclei; count the number of instances whose centroids fall inside the crop box. A few lightly stained, out-of-focus nuclei were not annotated, so the tolerance is relaxed to 20%.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "field_area_mm2",
+      "type": "numeric",
+      "value": 0.015625,
+      "tol": "rel 0.02",
+      "accept_conditional": false,
+      "note": "500×500 pixels × (0.25 µm)² = 0.015625 mm².",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_nucleus_area_um2",
+      "type": "numeric",
+      "value": 27.3,
+      "tol": "rel 0.3",
+      "accept_conditional": false,
+      "note": "Mean pixel area of the 49 annotated nuclei that lie completely inside the image × 0.0625 µm²/pixel.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "Histopathology TIFF (H&E, RGB)",
+  "category": "medical",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "MoNuSeg 2018 test set (Hugging Face RationAI/MoNuSeg), https://huggingface.co/datasets/RationAI/MoNuSeg/resolve/main/data/test-00000-of-00001.parquet",
+  "traps": [
+    "The resolution unit is cm, not inches.",
+    "Cell nuclei need to be distinguished from darkly stained background granules."
+  ]
+}

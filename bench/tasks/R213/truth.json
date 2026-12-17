@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "total_payable",
+      "type": "numeric",
+      "value": 27.1,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "SROIE key 'total' = 27.10; equals 12.60 + 13.68 + 0.82.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "line_count",
+      "type": "numeric",
+      "value": 8,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Visual count of item rows (3 zero-rated + 5 at 6 %), matches OCR box file.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "net_sale_units",
+      "type": "numeric",
+      "value": 16,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "2+3+0+2+10+1+8-10 (last row is negative: returned buns); each row satisfies Iss-Exc-D = Sale.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "total_if_no_return",
+      "type": "numeric",
+      "value": 36.0,
+      "tol": "abs 0.02",
+      "accept_conditional": false,
+      "note": "6 % group excl. GST becomes 13.68 + 8.40 = 22.08; GST 6 % = 1.32; plus 0 % group 12.60 -> 36.00.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "scanned receipt (JPEG)",
+  "category": "document",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "ICDAR 2019 SROIE via https://github.com/zzzDavid/ICDAR-2019-SROIE (data/img/333.jpg, key/333.json, box/333.csv)",
+  "traps": [
+    "Return lines have negative quantities and amounts",
+    "The 0% and 6% groups are taxed separately"
+  ]
+}

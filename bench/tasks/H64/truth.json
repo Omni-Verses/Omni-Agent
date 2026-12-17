@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "last_time_utc",
+      "type": "time",
+      "value": "2024-12-22T06:00:00+00:00",
+      "tol": "abs 60 s",
+      "accept_conditional": false,
+      "note": "TDEF 25 LINEAR 06Z21DEC2024 1HR -> last step 2024-12-22 06:00 UTC (ISO 8601).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "t2_station_1800utc_c",
+      "type": "numeric",
+      "value": -5.053,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "Big-endian, per time 13 2-D records (tc x3, rh x3, t2, ...); node i=37, j=28; OPTIONS yrev -> stored row 31; time index 12; t2 267.097 K = -5.05 C (ignoring yrev gives -5.69).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "station_total_precip_mm",
+      "type": "numeric",
+      "value": 25.44,
+      "tol": "rel 0.08",
+      "note": "Grid node i=37, j=28 (stored row 31 because of OPTIONS yrev). rainc+rainnc accumulate from model start; file starts at forecast hour 6 with 4.03 mm already accumulated: total = 29.47 - 4.03 = 25.44 mm. rainnc only: 21.50; last value only: 29.47.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_hourly_end_bjt",
+      "type": "time",
+      "value": "2024-12-22T01:00:00+08:00",
+      "tol": "abs 3600s",
+      "note": "Hourly totals = differences of rainc+rainnc; max 2.96 mm in the hour ending 2024-12-21 17:00 UTC (TDEF is model time, UTC) = 2024-12-22 01:00 BJT. Tolerance 1 h accepts start-of-hour labelling.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "snow_depth_cm",
+      "type": "insufficient",
+      "note": "Snow water equivalent from snownc = 19.02 mm (no snow depth variable in the file). Depth needs the snow-to-liquid ratio. Rule 1: 10:1 (common rule) -> 19.0 cm; cold dry snow (t2 about -5 to -6 C during the snowfall here) is often 15:1-20:1 -> 28.5-38.0 cm; wet snow 7:1 -> 13.3 cm; compaction/melt not modelled.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "NWP model output in GrADS format (WRF post-processed .ctl + big-endian binary), winter storm",
+  "category": "weather",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "OPTIONS yrev: rows stored north->south, YDEF describes south->north",
+    "big_endian direct-access binary",
+    "3-level variables before the 2-D precipitation in each time block",
+    "rainc + rainnc accumulated from model start, file starts at forecast hour 6 (spin-up already accumulated)",
+    "TDEF model time is UTC; question in Beijing time",
+    "snow depth needs snow-to-liquid ratio (rule 1)"
+  ]
+}

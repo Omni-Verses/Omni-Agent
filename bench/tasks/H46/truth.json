@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "key": "n_bscans_count",
+      "type": "numeric",
+      "value": 25,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Heidelberg .vol file header (HSF-OCT-103): NumBScans int32 at byte 16.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "axial_pixel_um",
+      "type": "numeric",
+      "value": 3.871,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "File header ScaleZ (double at byte 40) = 0.003871 mm per axial pixel.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cst_um",
+      "type": "numeric",
+      "value": 243.1,
+      "tol": "abs 10",
+      "note": "Mean ILM-BM thickness over valid A-scans within 0.5 mm of the foveal centre. Segmentation per B-scan at OffSeg=256: line 0 ILM, line 1 BM, line 2 RNFL (Heidelberg order; also BM is the deepest line). Thickness = (BM-ILM) px * ScaleZ (0.003871 mm). Exclude FLT_MAX A-scans (dropout in B-scan 13, through the subfield). Fovea = thickness minimum, ~0.55 mm from the scan centre; positions from per-B-scan StartX/StartY/EndX/EndY (A-scan step 0.0235 mm, B-scan step 0.25 mm). Interpolated disc mean and data-estimated centre agree within tolerance.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "thickening_quadrant",
+      "type": "label",
+      "value": "superotemporal",
+      "choices": [
+        "superotemporal",
+        "inferotemporal",
+        "superonasal",
+        "inferonasal"
+      ],
+      "note": "ScanPosition OS -> nasal is to the left on the SLO (the optic disc is visible there), temporal to the right. B-scans are vertical (StartX == EndX), StartY > EndY so A-scan index runs inferior -> superior; B-scan index runs left -> right. Thickness maximum is +1.7 mm right (temporal), 1.5 mm up (superior) of the fovea. OD assumption -> superonasal; horizontal-B-scan assumption -> inferotemporal.",
+      "accept_conditional": false,
+      "tol": null,
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "macular OCT volume (Heidelberg-style .vol raw export, SLO + B-scans + segmentation)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "vertical B-scans running inferior->superior (StartY > EndY)",
+    "ScanPosition OS: nasal = left on SLO",
+    "segmentation line order ILM, BM, RNFL (last line is not BM)",
+    "FLT_MAX invalid segmentation A-scans in the subfield",
+    "ScaleZ vs ScaleX vs B-scan Distance (anisotropic)",
+    "fovea off the scan centre"
+  ]
+}

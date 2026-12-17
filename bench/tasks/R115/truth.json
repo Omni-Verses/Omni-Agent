@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 16000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "WAV header.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "subtitle_delay_s",
+      "type": "numeric",
+      "value": 1.3,
+      "tol": "abs 0.15",
+      "accept_conditional": false,
+      "note": "Construction: every cue = VAD speech extent (peak-35 dB, 10 ms hop) + 1.30 s.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mismatched_cue_index",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Construction: audio sentence 3 is arctic_a0121 'They ate dinner at the fifth, and rested for two hours.' but cue 3 text is arctic_a0122 'Two years ago I gave up civilization for this.'. Other cues match their CMU ARCTIC prompts.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cue4_corrected_start_s",
+      "type": "time",
+      "value": 14.72,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "VAD onset of the 4th sentence (= cue 4 start - 1.30 s). Seconds from audio start.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "audio+text",
+  "category": "combo",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "CMU ARCTIC speaker clb, arctic_a0001/a0003/a0121/a0210 (+ a0122 text), http://festvox.org/cmu_arctic/cmu_arctic/cmu_us_clb_arctic/wav/arctic_a0001.wav (and siblings); joined by build_r1.py",
+  "traps": [
+    "The mismatched subtitle and the actual sentence both contain two; comparing only individual words will lead to a wrong judgment",
+    "The offset is that the subtitles are later than the speech, so the answer should be positive"
+  ]
+}

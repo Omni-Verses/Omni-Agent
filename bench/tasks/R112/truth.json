@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "key": "fps_hz",
+      "type": "numeric",
+      "value": 29.97,
+      "tol": "abs 0.02",
+      "accept_conditional": false,
+      "note": "ffprobe r_frame_rate 30000/1001.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "tick_count",
+      "type": "numeric",
+      "value": 19,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Peak envelope (2 ms) above 0.3 x max with 0.2 s refractory: 19 ticks between 0.31 and 11.51 s, all of similar amplitude; spectrogram inspected.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "tempo_bpm",
+      "type": "numeric",
+      "value": 96.5,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "60 / mean tick interval; the source description says the metronome is set to 96.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "long_interval_end_side",
+      "type": "label",
+      "value": "right side",
+      "choices": [
+        "left side",
+        "right side"
+      ],
+      "accept_conditional": false,
+      "note": "Intervals alternate 0.643 / 0.601 s. Pendulum weight tracked in video (gold pixels differing from the temporal median, crop around the metronome); at every tick that ends a long interval the weight is on the right of the swing centre, about 0.12 s before the right extreme.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "video+audio",
+  "category": "combo",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Wikimedia Commons, File:Metronome.webm (Daniel Eriksson, CC BY 4.0), https://upload.wikimedia.org/wikipedia/commons/e/eb/Metronome.webm",
+  "traps": [
+    "The frame rate is 29.97, not 30",
+    "The metronome is not level, so the left and right half-periods are unequal (about 0.64 s and 0.60 s)",
+    "The tick sound occurs about 0.1 s before the pendulum reaches the farthest end"
+  ]
+}

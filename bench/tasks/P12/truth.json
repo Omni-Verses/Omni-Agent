@@ -1,0 +1,57 @@
+{
+  "items": [
+    {
+      "key": "n_cadences_count",
+      "type": "numeric",
+      "value": 4398,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "rows of the LIGHTCURVE binary table (NAXIS2)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "cadence_min",
+      "type": "numeric",
+      "value": 29.424,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "median diff of TIME (days, BJD-2454833) x 1440",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "period_d",
+      "type": "numeric",
+      "value": 2.4706,
+      "tol": "abs 0.002",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "depth_pct",
+      "type": "numeric",
+      "value": 1.41,
+      "tol": "abs 0.15",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "astro",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": "Kepler KIC 11446443 (TrES-2b), quarter file 2010265121752; period from NASA Exoplanet Archive, depth computed from PDCSAP",
+  "traps": [
+    "Need to use quality flags and PDCSAP",
+    "Time is BJD-2454833"
+  ]
+}

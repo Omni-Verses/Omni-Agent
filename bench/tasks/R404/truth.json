@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "depth_step_m",
+      "type": "numeric",
+      "value": 0.1524,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "STEP in ~Well block (0.1524 m = 0.5 ft).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "den_top_m",
+      "type": "numeric",
+      "value": 3550.21,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Shallowest depth where DEN != NULL (-999.25).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "gr_max_depth_m",
+      "type": "numeric",
+      "value": 4309.31,
+      "tol": "abs 2.0",
+      "accept_conditional": false,
+      "note": "Depth of the GR maximum (a sharp hot spike, visually distinct on a log plot).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "density_porosity_3900_4000_pct",
+      "type": "numeric",
+      "value": 4.01,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Mean of (2.65 - DEN)/(2.65 - 1.0) over samples 3900 <= depth <= 4000 m (all DEN valid there).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "well log (LAS 2.0 ASCII, 7 curves)",
+  "category": "geo",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Equinor Volve data village, well 15/9-19 SR composite LAS, as redistributed in andymcdgeo/Petrophysics-Python-Series: https://raw.githubusercontent.com/andymcdgeo/Petrophysics-Python-Series/master/Data/15-9-19_SR_COMP.LAS . Transform: renamed to well_log.las, content unchanged.",
+  "traps": [
+    "NULL value -999.25 must be excluded",
+    "The neutron curve unit is %, not a decimal"
+  ]
+}

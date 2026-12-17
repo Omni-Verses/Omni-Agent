@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 25.0,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "25/1 after CFR re-encode; recomputed in verify()."
+    },
+    {
+      "key": "shakes_after_timer_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium",
+      "note": "Frames every 1 s from 40 s: dye added and first shake 40-44 s (before the stopwatch starts at ~47.3 s; stopwatch placed 45-47 s); solution colourless by ~62 s; shakes at 63-76 s, 85-95 s and 122-128 s, each followed by blue colour; no handling 129-152 s."
+    },
+    {
+      "key": "fast_forward_start_s",
+      "type": "numeric",
+      "value": 53.4,
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Stopwatch read every 3 frames (0.12 s): 53.00 s 0:05.68, 53.12 s 0:05.78, 53.24 s 0:05.88, 53.36 s 0:05.98 (about real time), then 53.48 s 0:06.38, 53.72 s 0:07.19, 53.96 s 0:08.08, 54.20 s 0:09.08 (about 0.5 s per 0.12 s). Back to real time after ~60.2 s (59.96 s 0:32.08; 60.56 s 0:33.48; 61.04 s 0:33.98). Read manually; not recomputable without OCR."
+    },
+    {
+      "key": "fast_forward_factor_x",
+      "type": "numeric",
+      "value": 4.0,
+      "tol": "rel 0.1",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard",
+      "note": "(0:32.08 - 0:06.38) / (59.96 - 53.48) = 25.70 / 6.48 = 3.97; coarse check with 2 s sampling: 0:08.28 (54 s), 0:16.28 (56 s), 0:24.28 (58 s), 0:32.28 (60 s) = 8 s per 2 s."
+    }
+  ],
+  "modality": "video (static camera, chemistry demonstration, LCD stopwatch)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, CC BY 3.0, ScienceCOLA (YouTube) via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Blue_bottle_(chemical_reaction).webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/9/96/Blue_bottle_%28chemical_reaction%29.webm ; transform: Original 480x360 VP8 file re-encoded to H.264 (CRF 18, constant 25 fps), audio dropped, metadata stripped.",
+  "traps": [
+    "the fast-forward segment shows a static scene, only the stopwatch reveals it",
+    "the first shake (40-44 s) happens before the stopwatch starts",
+    "LCD digits are small at 480x360"
+  ]
+}

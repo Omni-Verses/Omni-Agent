@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "key": "n_points_count",
+      "type": "numeric",
+      "value": 116500,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PLY header 'element vertex 116500'",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "vertex0_x_raw",
+      "type": "numeric",
+      "value": 3233.269,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "first vertex of the binary_little_endian float32 body, x component, raw file value",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "box_height_m",
+      "type": "numeric",
+      "value": 0.75,
+      "tol": "abs 0.03",
+      "accept_conditional": true,
+      "note": "Millimeters can be inferred from the scene scale to rule out other units; a conditional answer giving 0.75 m also counts as correct",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "3d",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": null,
+  "traps": [
+    "The coordinate unit is millimeters, but the file does not declare it",
+    "There is also a cylinder in the scene with a height of 0.45 m"
+  ]
+}

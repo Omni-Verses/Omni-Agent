@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "key": "n_users_count",
+      "type": "numeric",
+      "value": 60,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of distinct user ids",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "n_sessions",
+      "type": "numeric",
+      "value": 115,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "conversion_pct",
+      "type": "numeric",
+      "value": 23.48,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "network",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev"
+}

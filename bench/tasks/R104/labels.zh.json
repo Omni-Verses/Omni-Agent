@@ -1,0 +1,21 @@
+{
+  "vehicle_type": {
+    "value": "救护车",
+    "choices": [
+      "救护车",
+      "警车",
+      "消防车",
+      "公交车",
+      "出租车"
+    ]
+  },
+  "siren_mode": {
+    "value": "yelp",
+    "choices": [
+      "wail",
+      "yelp",
+      "hi-lo",
+      "连续长鸣"
+    ]
+  }
+}

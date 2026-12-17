@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "key": "epsg_code",
+      "type": "numeric",
+      "value": 32618,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "GeoKeyDirectory ProjectedCSTypeGeoKey (3072).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "white_blobs_label",
+      "type": "label",
+      "value": "clouds",
+      "choices": [
+        "clouds",
+        "snow",
+        "salt ponds",
+        "white beaches",
+        "urban buildings"
+      ],
+      "accept_conditional": false,
+      "note": "Visual check: white puffs with dark offset shadows over land and sea = cumulus clouds.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "valid_area_km2",
+      "type": "numeric",
+      "value": 34490.0,
+      "tol": "rel 0.02",
+      "accept_conditional": false,
+      "note": "Pixels where not all 3 bands equal GDAL_NODATA (0), x pixel size (300.038 x 300.042 m). Counting a pixel invalid if any band is 0 gives 34426 km2 (within tolerance).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "center_lat_deg",
+      "type": "numeric",
+      "value": 24.562,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Image centre from tiepoint + pixel scale (PixelIsArea), UTM zone 18N inverse (WGS84). Longitude -77.758.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "multiband satellite image (GeoTIFF)",
+  "category": "image",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "rasterio test data RGB.byte.tif (Landsat 7 ETM+ subset) https://github.com/rasterio/rasterio/raw/main/tests/data/RGB.byte.tif",
+  "traps": [
+    "The black borders around the image are no-data areas",
+    "The pixels are not strictly square",
+    "Need to convert from UTM back to latitude and longitude"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "pneumothorax_image": {
+    "value": "B",
+    "choices": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "都没有"
+    ]
+  },
+  "nodule_image": {
+    "value": "D",
+    "choices": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "都没有"
+    ]
+  }
+}

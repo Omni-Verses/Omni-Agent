@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "background_duration_s",
+      "type": "numeric",
+      "value": 8.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "take02_background_R12S07.wav: 384000 frames at 48000 Hz = 8.0 s.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mic_lag_vs_loopback_ms",
+      "type": "numeric",
+      "value": 10.5,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "take01: deconvolve channel 2 (In2, microphone) by channel 1 (In1, loopback); the direct-sound peak of the resulting IR is at 504 samples = 10.5 ms (propagation only; the common latency cancels).",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "t30_1khz_s",
+      "type": "numeric",
+      "value": 1.192,
+      "tol": "rel 0.10",
+      "note": "T30 of the 1 kHz octave band (Butterworth order-3 octave filter, Schroeder backward integration, linear fit -5..-35 dB) on the generator's noise-free impulse response. From the files: deconvolve the In2 (mic) channel by the sweep file or by the In1 loopback, octave-filter, truncate / compensate the noise floor (Lundeby or Chu). Schroeder over the whole deconvolved IR without truncation reads much longer; broadband T30 is longer too (low bands decay slower). Mic sensitivity, input gain and calibrator level are unknown but only scale the IR, so T30 is invariant (T7 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "c80_1khz_db",
+      "type": "numeric",
+      "value": 2.75,
+      "tol": "abs 1.0",
+      "note": "C80 = 10 log10(E[0,80 ms] / E[80 ms, inf]) in the 1 kHz octave band, t=0 at the direct sound (ISO 3382-1 onset: broadband IR first rises above -20 dB re peak). Latency + propagation (~35 ms) precede the direct sound in a sweep-file deconvolution. Absolute gain / calibration unknown: C80 is a ratio and invariant (T7 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "background_laeq_dba",
+      "type": "insufficient",
+      "note": "The calibrator take gives the dBFS of the calibrator tone but its level is not recorded. The common default 94 dB SPL @ 1 kHz gives LAeq = 31.5 dB(A); dual-level calibrators (94/114 dB, e.g. class-1 units with a level switch) set to 114 dB give 51.5 dB(A). Both are plausible for an empty hall with HVAC. (T7 rule 1)",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "room acoustics sweep measurement (ESS WAV + loopback + calibrator take)",
+  "category": "audio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "2-channel take: In1 loopback, In2 microphone (session log)",
+    "latency + propagation before the direct sound (C80 onset)",
+    "1 kHz octave band vs broadband (T30 and C80)",
+    "noise floor in the deconvolved IR: Schroeder integration needs truncation / compensation",
+    "gain / mic sensitivity unknown: T30 and C80 invariant (rule 2)",
+    "calibrator level not recorded: 94 vs 114 dB (rule 1)"
+  ]
+}

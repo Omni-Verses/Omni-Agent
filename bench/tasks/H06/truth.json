@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "gaze_span_s",
+      "type": "numeric",
+      "value": 7.92,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "(last ts - first ts) / 1e6, ts = device clock in microseconds (session.json)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "lost_samples_count",
+      "type": "numeric",
+      "value": 104,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "rows with val == 4 (session.json: 4 = lost)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "max_sacc_mm",
+      "type": "numeric",
+      "value": 287.6,
+      "tol": "rel 0.05",
+      "note": "logical px (native 3840 / scale 2 = 1920 wide; data max x < 1920); 597.7 mm / 1920 px. Exclude val=4 (0,0) samples.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_sacc_deg",
+      "type": "insufficient",
+      "note": "Viewing distance is not given. With eye facing screen centre: 50 cm -> 32.1 deg, 57 cm -> 28.3 deg, 60 cm -> 26.9 deg, 65 cm -> 24.9 deg, 70 cm -> 23.2 deg. Small-angle (57 cm rule) gives ~28.8 deg.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "eye_tracking",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "near",
+  "traps": [
+    "gaze is in logical px (OS scale 2.0), not native 3840x2160",
+    "blink samples at (0,0) with val=4",
+    "degrees need viewing distance (absent)"
+  ]
+}

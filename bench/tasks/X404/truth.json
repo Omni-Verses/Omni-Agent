@@ -1,0 +1,75 @@
+{
+  "items": [
+    {
+      "key": "recording_duration_s",
+      "type": "numeric",
+      "value": 240.0,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "Number of samples in living_room.flac / sampling rate",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "recording_start_hub_time",
+      "type": "time",
+      "value": "2026-05-19T14:02:11.3",
+      "tol": "abs 1.0 s",
+      "accept_conditional": false,
+      "note": "ISO 8601 time (hub clock). Construction: hub time = L0 + 1.004 × recording time + U(±0.04 s), L0 = 14:02:11.30",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mislabeled_event_id",
+      "type": "label",
+      "value": "E05",
+      "choices": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "accept_conditional": false,
+      "note": "E05 corresponds to 63.1 s in the recording, where the actual sound is ESC-50 can_opening (opening a can), but the hub labels it as glass_break; the real glass breaking is at 168.9 s (another glass_break entry is correct). The laughter at 95.0 s in the recording was not logged by the hub.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "hub_clock_fast_s_per_h",
+      "type": "numeric",
+      "value": 14.4,
+      "tol": "abs 4",
+      "accept_conditional": false,
+      "note": "Construction: the hub clock is 0.4% faster than the recording, i.e. fast by 14.4 s per hour; linear fitting after matching events is required (onset localization error about ±0.05 s, so tolerance ±4)",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio+text-log",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "ESC-50 environmental sound clips (CC BY-NC 3.0): https://github.com/karolpiczak/ESC-50/raw/master/audio/<file>.wav ; clips: dog:2-114280-A-0.wav, door_wood_knock:2-114254-A-30.wav, coughing:2-108017-A-24.wav, keyboard_typing:2-104168-A-32.wav, can_opening:2-130245-A-34.wav, clock_alarm:2-102435-A-37.wav, laughing:2-109759-A-26.wav, toilet_flush:2-64332-A-18.wav, sneezing:2-109505-A-21.wav, cat:2-110010-A-5.wav, door_wood_creaks:2-123712-A-33.wav, glass_breaking:2-106881-A-39.wav, pouring_water:2-102414-A-17.wav, crying_baby:2-107351-A-20.wav, dog:1-100032-A-0.wav, vacuum_cleaner:2-106072-A-36.wav",
+  "traps": [
+    "There are 2 glass_break entries and 2 dog_bark entries in the log",
+    "The laughter in the recording is not included in the log",
+    "The speaker clock gains 0.24 s per minute, accumulating about 1 s over 4 minutes"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "small_pivot_quadrant": {
+    "value": "左下",
+    "choices": [
+      "左上",
+      "右上",
+      "左下",
+      "右下"
+    ]
+  }
+}

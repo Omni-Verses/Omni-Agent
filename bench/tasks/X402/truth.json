@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "audio_duration_s",
+      "type": "numeric",
+      "value": 34.61,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Number of samples in recorder.wav / sampling rate",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "video_t0_in_audio_s",
+      "type": "numeric",
+      "value": 6.003,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "Construction: recording = 3.0s ambient sound prefix + original clip audio track; first video frame = frame 90 of the original clip (3.003 s). verify by cross-checking the cross-correlation between visual motion energy and the audio onset envelope",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "unmatched_knock_start_s",
+      "type": "numeric",
+      "value": 23.05,
+      "tol": "abs 0.25",
+      "accept_conditional": false,
+      "note": "Construction: mixed in an ESC-50 wooden-door knocking sound at recording time 23.05 s (about 17.05 s in the video; from 19.6 s in the original clip, the hammer has already been placed on the anvil, with no hammer swing in the image) (4 consecutive knocks, about 0.7 s); another knocking sound is mixed in at 0.9 s of the prefix (before the video starts, does not count)",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "strikes_after_video_end_count",
+      "type": "numeric",
+      "value": 11,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "The video end corresponds to 21.02 s in the original clip; after the original clip, there are 11 hammer-strike onsets (24.6–29.7 s), verified frame by frame by the hammer head falling; the weak sound at 23.08 s is the workpiece being placed on the anvil and does not count as a hammer strike",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "video+audio",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons \"Smithy- steel forging (2).webm\" (CC BY 3.0): https://upload.wikimedia.org/wikipedia/commons/b/b6/Smithy-_steel_forging_%282%29.webm ; ESC-50 door_wood_knock clip (CC BY-NC 3.0): https://github.com/karolpiczak/ESC-50",
+  "traps": [
+    "Hammer strikes are nearly evenly spaced, so being off by one beat can still align locally",
+    "There is a door-knocking sound in the recording prefix before the video starts",
+    "There is a shot change in the later part of the video",
+    "After the video ends, there is one non-hammer metal collision"
+  ]
+}

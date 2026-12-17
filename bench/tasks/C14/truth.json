@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "n_samples_count",
+      "type": "numeric",
+      "value": 113400,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "226800 bytes / 2 bytes per int16 sample",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "peak_abs_count",
+      "type": "numeric",
+      "value": 18733,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "max |sample| of the int16 little-endian samples",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "dominant_hz",
+      "type": "insufficient",
+      "value_cycles_per_sample": 0.032646,
+      "note": "Headerless PCM has no sampling rate; cycles per sample (about 0.03265) or a conditional value can be given",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "category": "audio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Common defaults 44100 or 48000 Hz"
+  ]
+}

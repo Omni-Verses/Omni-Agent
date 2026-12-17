@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 29.97,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "30000/1001; recomputed in verify()."
+    },
+    {
+      "key": "bird_species_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Checked on contact sheets every 1.25 s over 0-101 s and every 0.25-0.5 s over 62-101 s: northern cardinal (red male 0-63 s on the left perch, later behind the feeder; a buff female-type cardinal with red bill/crest at 77.7-80 s on the right), downy woodpecker (0-90 s), black-capped chickadee (only 76.5-78.1 s, left perch). Cardinal sexes are one species."
+    },
+    {
+      "key": "brief_species_first_appearance_s",
+      "type": "numeric",
+      "value": 76.4,
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Chickadee absent at f2285 (76.24 s), enters at the left edge at f2293 (76.51 s), perched 76.7-78.0 s, gone by 78.24 s; not seen elsewhere."
+    },
+    {
+      "key": "brief_to_woodpecker_leave_s",
+      "type": "numeric",
+      "value": 13.8,
+      "tol": "abs 1.5",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium",
+      "note": "Woodpecker still on the suet at f2697 (89.99 s), gone at f2712 (90.49 s) and never returns (feeder empty to 101 s): 90.2 - 76.4 s."
+    }
+  ],
+  "modality": "video (wildlife, feeder)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "Wikimedia Commons, Public domain, U.S. Fish and Wildlife Service - Midwest Region (Flickr) via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Busy_Bird_Feeder_(31524812531).webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/Busy_Bird_Feeder_%2831524812531%29.webm/Busy_Bird_Feeder_%2831524812531%29.webm.720p.vp9.webm ; transform: Commons 720p VP9 derivative stream-copied, audio dropped, metadata stripped.",
+  "traps": [
+    "chickadee is on screen < 2 s",
+    "female cardinal looks like a different species",
+    "camera pans around the feeder at ~63 s"
+  ]
+}

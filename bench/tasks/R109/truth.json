@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 16000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "WAV header.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "sentence_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Constructed from 3 utterances separated by 1.2/1.5 s pauses; energy VAD (peak-35 dB, 10 ms hop, gaps < 0.5 s merged) finds 3 segments.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "circumference_miles",
+      "type": "numeric",
+      "value": 140,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "CMU ARCTIC prompt arctic_a0276: 'Oolong Atoll was one hundred and forty miles in circumference.'",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "speed_kmh",
+      "type": "numeric",
+      "value": 24.14,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "arctic_a0416: 'The added weight had a velocity of fifteen miles per hour.' -> 15 mph x 1.609344.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "audio",
+  "category": "audio",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "CMU ARCTIC speaker slt, arctic_a0276/a0371/a0416, http://festvox.org/cmu_arctic/cmu_arctic/cmu_us_slt_arctic/wav/arctic_a0276.wav (and siblings); joined by build_r1.py",
+  "traps": [
+    "The numbers are read aloud as English words (one hundred and forty)",
+    "mph to km/h conversion"
+  ]
+}

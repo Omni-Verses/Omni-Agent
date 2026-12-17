@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "data_frame_count",
+      "type": "numeric",
+      "value": 1000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Frames walked by SYNC 0xAA + FRAMESIZE: 1 header frame, 1 CFG-2 frame, 1000 data frames (type bits 000).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "qx7_first_freq_hz",
+      "type": "numeric",
+      "value": 50.008,
+      "tol": "abs 0.0005",
+      "accept_conditional": false,
+      "note": "First data frame, second PMU block (SUB_QX7, FORMAT 0x0001: int FREQ): FREQ int16 = +8 mHz deviation from FNOM 50 Hz -> 50.008 Hz. Offsets require the first PMU block size (float FREQ/DFREQ).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "freq_nadir_hz",
+      "type": "numeric",
+      "value": 49.819,
+      "tol": "abs 0.002",
+      "note": "SUB_QX7 FREQ int16 = mHz deviation from FNOM (bit0=1 -> 50 Hz); min over frames whose STAT bits15-14 == 00 (0x0804 frames are valid, 0x8000 are test mode).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "nadir_time",
+      "type": "time",
+      "value": "2026-04-22T13:07:46.700+00:00",
+      "tol": "abs 0.1s",
+      "note": "SOC + (FRACSEC & 0xFFFFFF)/TIME_BASE, TIME_BASE=1e6; top byte 0x05 is time quality.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "p_tie_max_mw",
+      "type": "insufficient",
+      "note": "P_TIE_07 is an int16 analog (max raw 16557); ANUNIT=0x000003E8 is 'user-defined scaling' in C37.118.2 with no unit. Readings: raw*1000*1e-5 (PHUNIT analogy) = 165.6 MW; raw*1000 as W = 16.6 MW; raw*1000 as kW = 16557 MW; raw as MW = 16557 MW.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "power-grid PMU (IEEE C37.118.2 binary)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "first PMU block uses float FREQ/DFREQ -> 8 bytes, target PMU int",
+    "FREQ int = mHz deviation from FNOM=50 Hz",
+    "STAT 0x8000 test-mode frames with fake dip; valid event frames have STAT 0x0804",
+    "FRACSEC top byte time-quality flags must be masked",
+    "analog ANUNIT scaling user-defined, no unit"
+  ]
+}

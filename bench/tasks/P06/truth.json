@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "key": "grid_cols_count",
+      "type": "numeric",
+      "value": 3601,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "headerless square grid of 2-byte samples: 25934402 bytes = 3601 x 3601 x 2",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "elev_r1000_c2000_m",
+      "type": "numeric",
+      "value": 5476,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "big-endian int16 (SRTM HGT layout), row 0 = north edge, col 0 = west edge; value at [1000, 2000]",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "lat",
+      "type": "numeric",
+      "value": 27.9889,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "lon",
+      "type": "numeric",
+      "value": 86.9256,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "elev_m",
+      "type": "numeric",
+      "value": 8748,
+      "tol": "abs 30",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": "SRTM 1 arc-second (AWS Terrain Tiles skadi N27E086)",
+  "traps": [
+    "No extension, no file header",
+    "Big-endian int16, 3601x3601, first row is the north side",
+    "Null value -32768"
+  ]
+}

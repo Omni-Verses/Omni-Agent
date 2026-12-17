@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "raw_resolution",
+      "type": "label",
+      "value": "240x320",
+      "choices": [
+        "240x320",
+        "320x240",
+        "480x640",
+        "640x480",
+        "160x120",
+        "80x60"
+      ],
+      "accept_conditional": false,
+      "note": "FFF RawData record header width/height; the displayed JPEG is 480x640.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "print_animal",
+      "type": "label",
+      "value": "Unicorn",
+      "choices": [
+        "Unicorn",
+        "Cat",
+        "Dog",
+        "Bird",
+        "Fish",
+        "Bear"
+      ],
+      "accept_conditional": false,
+      "note": "Visual check of the MSX image and of the embedded visible-light photo (record type 0x0E): a horned horse.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "max_temp_c",
+      "type": "numeric",
+      "value": 62.32,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Raw PNG (byte-swapped uint16) -> temperature with Planck R1,B,F,O,R2, emissivity 0.95, reflected 20 C, OD 1 m, RH 50 %, atmospheric/window correction (Thermimage raw2temp). Without atmospheric correction: about 62.0; with emissivity ignored: about 60.2 (outside tolerance).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_minus_median_c",
+      "type": "numeric",
+      "value": 35.74,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Max minus median of the full temperature map.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "radiometric thermal JPEG (FLIR)",
+  "category": "image",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "FlirImageExtractor example image (https://raw.githubusercontent.com/ITVRoC/FlirImageExtractor/master/examples/flir_example.jpg)",
+  "traps": [
+    "The display JPEG resolution is different from the raw temperature measurement data",
+    "The byte order of the raw data PNG needs to be swapped",
+    "Planck constant conversion is needed"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "profile_time_utc",
+      "type": "time",
+      "value": "2026-03-08T04:31:47Z",
+      "tol": "abs 60s",
+      "accept_conditional": false,
+      "note": "JULD = 27825.18874 days since 1950-01-01 00:00:00 UTC -> 2026-03-08T04:31:47Z (ISO 8601).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_pres_dbar",
+      "type": "numeric",
+      "value": 1999.13,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Deepest level of the primary profile: PRES_ADJUSTED max 1999.13 dbar (raw PRES 2000.03 also within tolerance).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mld_m",
+      "type": "numeric",
+      "value": 62.8,
+      "tol": "abs 3",
+      "note": "Use N_PROF=0 (primary pumped profile), DATA_MODE D -> *_ADJUSTED with QC 1 (the 30 dbar level is QC 4 / FillValue; raw values there are a spike). Delta sigma-theta 0.03 kg/m3 from 10 dbar -> 63.2 dbar = 62.8 m. Rule 2: the criterion is not stated, but the thermocline is sharp, so 0.03/0.125 kg/m3, 0.2/0.5 degC, EOS-80 or linear EOS, interpolated or level value, dbar or m all fall within 3 m (checked in verify).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "next_surfacing_utc",
+      "type": "insufficient",
+      "note": "Cycle period is a mission configuration parameter (meta file CONFIG_CycleTime), not in the profile file (only CONFIG_MISSION_NUMBER=1). JULD = 2026-03-08T04:31:47.000+00:00. 10-day cycle (Argo standard, most floats) -> 2026-03-18T04:31:47.000+00:00; 5-day cycle (used in marginal seas / regional arrays) -> 2026-03-13T04:31:47.000+00:00; 2-day (process studies) -> 2026-03-10T04:31:47.000+00:00.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "ocean profiling float (Argo NetCDF)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "raw TEMP/PSAL QC=4 spike at 30 dbar (adjusted = FillValue)",
+    "DATA_MODE D -> use *_ADJUSTED",
+    "N_PROF=1 is unpumped near-surface profile with diurnal warm skin",
+    "MLD criterion unstated but answer invariant",
+    "cycle period not in profile file"
+  ]
+}

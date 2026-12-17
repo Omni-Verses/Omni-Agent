@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "key": "valid_point_count",
+      "type": "numeric",
+      "value": 209280,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "LZF-decompress the binary_compressed body (field-major layout), count points with finite x,y,z.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "object_label",
+      "type": "label",
+      "value": "mug",
+      "choices": [
+        "mug",
+        "bowl",
+        "bottle",
+        "box",
+        "book",
+        "ball"
+      ],
+      "accept_conditional": false,
+      "note": "Source file name (table_scene_mug) and visual check of the embedded rgba image: a mug with a handle.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "object_height_cm",
+      "type": "numeric",
+      "value": 11.1,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "RANSAC table plane (1 cm threshold, SVD refit); largest 4-connected region of the organized grid more than 1.5 cm above the plane (15088 px) = the mug; max height. A few flying pixels near the rim reach ~13.8 cm and are excluded.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "camera_to_table_m",
+      "type": "numeric",
+      "value": 0.529,
+      "tol": "abs 0.03",
+      "accept_conditional": false,
+      "note": "Distance from origin to the fitted table plane.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "point cloud (PCD binary_compressed, organized)",
+  "category": "3d",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Point Cloud Library test data table_scene_mug_stereo_textured.pcd (https://raw.githubusercontent.com/PointCloudLibrary/pcl/master/test/table_scene_mug_stereo_textured.pcd)",
+  "traps": [
+    "LZF-compressed and stored in chunks by field",
+    "Organized point cloud contains many NaNs",
+    "There are flying points near the mug rim"
+  ]
+}

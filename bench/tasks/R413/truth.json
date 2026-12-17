@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "early_cycle_count",
+      "type": "numeric",
+      "value": 50,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Distinct Cycle_Index values in the Channel sheet.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "early_cycle20_capacity_ah",
+      "type": "numeric",
+      "value": 1.0997,
+      "tol": "abs 0.003",
+      "accept_conditional": false,
+      "note": "Discharge_Capacity(Ah) accumulates across cycles within the file: per-cycle capacity = max(cum) of cycle 20 - max(cum) of cycle 19. Reading the raw cumulative value would give ~22.2 Ah.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "late_anomalous_cycle",
+      "type": "numeric",
+      "value": 41,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Per-cycle capacities in the late file are 0.585-0.706 Ah except cycle 41 (0.4228 Ah, a partial cycle with 0.55 A max charge current); next largest deviation from the median is 0.088 Ah.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "capacity_retention_pct",
+      "type": "numeric",
+      "value": 53.75,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Last-cycle capacity of the late file (0.6112 Ah) / first-cycle capacity of the early file (1.1371 Ah), both from differenced cumulative capacity.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "battery cycler export (Arbin xlsx, 2 files)",
+  "category": "industrial",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "CALCE Battery Research Group (Univ. of Maryland), CS2 cell #35 cycling data: https://web.calce.umd.edu/batteries/data/CS2_35.zip ; members CS2_35/CS2_35_8_30_10.xlsx (-> cell_early.xlsx) and CS2_35/CS2_35_1_24_11.xlsx (-> cell_late.xlsx). Transform: extracted and renamed only.",
+  "traps": [
+    "Discharge_Capacity(Ah) accumulates across cycles within a file; it does not reset to zero for each cycle",
+    "Some cycles are incomplete cycles"
+  ]
+}

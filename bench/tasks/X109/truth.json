@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "key": "bit_depth_bits",
+      "type": "numeric",
+      "value": 24,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe bits_per_raw_sample / codec pcm_s24le",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "instrument",
+      "type": "label",
+      "value": "Oboe",
+      "choices": [
+        "Flute",
+        "Clarinet",
+        "Oboe",
+        "Saxophone",
+        "Bassoon",
+        "Trumpet",
+        "French horn",
+        "Violin"
+      ],
+      "accept_conditional": false,
+      "note": "University of Iowa MIS Oboe single-note samples; the filename is the label",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "note_count",
+      "type": "numeric",
+      "value": 12,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Construction: 12 single notes arranged in sequence (including one repeated A5 played twice in a row); 90 ms silence between notes; verify by counting energy valleys",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "range_semitones",
+      "type": "numeric",
+      "value": 9,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Highest note B5(83) − lowest note D5(74); verify each note's pitch with pyin",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "audio (wav 24-bit, solo instrument)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "University of Iowa Musical Instrument Samples, Oboe ff single notes (http://theremin.music.uiowa.edu/MIS.html)",
+  "traps": [
+    "Two identical notes occur consecutively",
+    "Oboe is easily confused with Clarinet and Saxophone"
+  ]
+}

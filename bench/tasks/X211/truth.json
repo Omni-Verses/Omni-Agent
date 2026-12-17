@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 25.0,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "25/1 after CFR re-encode; recomputed in verify()."
+    },
+    {
+      "key": "last_flask_dark_s",
+      "type": "numeric",
+      "value": 117.8,
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Mean grey level inside each flask (16x24 px box) after the hands leave the table: flask with 10 cm3 (farthest) stays ~157 until 117.6 s and drops to ~45 by 118.0 s, ~26 afterwards. Order of darkening 30/25/20/15/10 cm3 = 83.7/87.6/92.1/100.6/117.8 s (sustained-dark onsets; verify() recomputes)."
+    },
+    {
+      "key": "written_time_15cm3_s",
+      "type": "numeric",
+      "value": 35,
+      "tol": "abs 0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium",
+      "note": "Handwriting on the 4th tile, written at ~102-104 s and visible to the end (perspective, small): 'Time 4: 35s'. Other tiles: 18 s, 22 s, 26 s, 52 s."
+    },
+    {
+      "key": "mixing_start_s",
+      "type": "numeric",
+      "value": 65.8,
+      "tol": "abs 1.5",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard",
+      "note": "Darkening time minus written time for each flask: 65.7, 65.6, 66.1, 65.6, 65.8 s; mean as truth. Consistent with several hands pouring at ~64-68 s."
+    }
+  ],
+  "modality": "video (static camera, chemistry demonstration)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, CC BY 3.0, Michael Bell (YouTube) via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Iodine_Clock_Reaction.ogv ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/1/11/Iodine_Clock_Reaction.ogv ; transform: Original 720p Theora file re-encoded to H.264 (CRF 20, constant 25 fps), audio dropped, metadata stripped.",
+  "traps": [
+    "hands occlude flasks while pouring (false dark readings 64-75 s)",
+    "written times are relative, not video time",
+    "the farthest tile's handwriting is small and foreshortened"
+  ]
+}

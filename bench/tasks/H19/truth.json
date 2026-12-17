@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "sweep_count",
+      "type": "numeric",
+      "value": 4,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ODIM_H5 PVOL with dataset1..dataset4 (elevations 0.5, 1.5, 2.4, 3.4 deg).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "dbzh_gate_dbz",
+      "type": "numeric",
+      "value": 33.45,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Sweep with where/elangle 1.5 (dataset2), the data group whose what/quantity is DBZH (data1, uint16): raw 36113 x gain 0.01 + offset -327.68 = 33.45 dBZ at row (ray) 74, column (bin) 393.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_dbz",
+      "type": "numeric",
+      "value": 56.93,
+      "tol": "abs 1.0",
+      "note": "Select DBZH according to the quantity of each dataset/data, and decode using its own gain/offset/nodata/undetect; TH contains 68 dBZ ground clutter",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_ground_range_km",
+      "type": "numeric",
+      "value": 70.58,
+      "tol": "abs 1.0",
+      "note": "The rscale of that sweep is 250 m (the first sweep is 500 m); use the 4/3 effective Earth radius to convert the ground distance",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "lowest_elev_max_rain_mmph",
+      "type": "numeric",
+      "value": 38.5,
+      "tol": "rel 0.08",
+      "note": "The maximum DBZH at the lowest elevation angle 0.5° is 43.0 dBZ; for Z-R, use zr_a=250, zr_b=1.2 from the file /how. Treat this as answerable rather than insufficient information: ODIM how/zr_a, zr_b explicitly gives the relationship used by the producer; Marshall-Palmer is a trap",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "weather radar ODIM_H5 polar volume",
+  "category": "weather",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "Different sweeps have different encodings (uint8 0.5/-32 and uint16 0.01/-327.68)",
+    "Different sweeps have different rscale values (500/250 m)",
+    "data1 is a different quantity in different sweeps; TH contains ground clutter",
+    "nodata sectors",
+    "The Z-R relationship is hidden in /how (250, 1.2), not Marshall-Palmer"
+  ]
+}

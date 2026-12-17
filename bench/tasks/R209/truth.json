@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "exposure_time_s",
+      "type": "numeric",
+      "value": 0.01,
+      "tol": "abs 0.0005",
+      "accept_conditional": false,
+      "note": "EXIF ExposureTime (0x829A).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "datetime_original",
+      "type": "time",
+      "value": "2018-08-13T18:50:21",
+      "tol": "abs 60 s",
+      "accept_conditional": false,
+      "note": "EXIF DateTimeOriginal (0x9003), ISO 8601 local time without zone. IFD0 DateTime (2020:11:03 00:37:13) is the edit time and DateTimeDigitized is a bogus 2002 default; both are wrong answers.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "larger_insect_side",
+      "type": "label",
+      "value": "Left",
+      "choices": [
+        "Left",
+        "Right"
+      ],
+      "accept_conditional": false,
+      "note": "Visual check: the hornet on the left is clearly larger than the wasp on the right.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "ev100",
+      "type": "numeric",
+      "value": 8.64,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "EV = log2(N^2 / t) with FNumber 2.0, t = 0.01 s.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "natural photo with EXIF (JPEG)",
+  "category": "image",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Wikimedia Commons, File:Wasp_and_Hornet_Side.jpg by Jahobr, CC0 (https://upload.wikimedia.org/wikipedia/commons/f/ff/Wasp_and_Hornet_Side.jpg)",
+  "traps": [
+    "There are three different date-time fields in the EXIF",
+    "DateTimeDigitized is an incorrect default value"
+  ]
+}

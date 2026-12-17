@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "key": "lesion_count",
+      "type": "numeric",
+      "value": 4,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of 'Measurement Group' containers under Imaging Measurements in the TID 1500 SR tree (L1-L4).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "l1_short_axis_mm",
+      "type": "numeric",
+      "value": 16.0,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Short Axis NUM item of the group with Tracking Identifier L1: NumericValue 1.6 with UCUM unit cm -> 16.0 mm.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sum_long_axis_mm",
+      "type": "numeric",
+      "value": 85.5,
+      "tol": "abs 0.5",
+      "note": "Long Axis NUM items carry UCUM units cm (L1, L3) or mm (L2, L4); convert before summing",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "largest_lesion",
+      "type": "label",
+      "value": "L3",
+      "choices": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "note": "by raw NumericValue without units L2 looks largest",
+      "accept_conditional": false,
+      "tol": null,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "largest_volume_ml",
+      "type": "insufficient",
+      "note": "L3 has only long (30.0 mm) and short (20.0 mm) axes; no third dimension or Volume item. Ellipsoid with third axis = short axis gives 6.28 mL; third axis = long axis gives 9.42 mL. The only Volume item belongs to L2 (1529 mm3 = 1.529 mL).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "DICOM SR (TID 1500)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "Long diameter units mix cm and mm (UCUM)",
+    "By raw value, the largest is L2",
+    "The largest lesion has no volume item; L2 has a volume (mm3)"
+  ]
+}

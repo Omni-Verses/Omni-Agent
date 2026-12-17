@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "beam_hv_kv",
+      "type": "numeric",
+      "value": 15.0,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "TIFF tag 34682 (FEI/Thermo metadata) [Beam] HV=15000 (V, SI units) -> 15 kV",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "grey_r100_c200",
+      "type": "numeric",
+      "value": 183,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "8-bit grey value at array row 100, column 200 (0-based, row 0 = top)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "second_phase_volume_pct",
+      "type": "numeric",
+      "value": 18.02,
+      "tol": "abs 2",
+      "note": "[class 2 standard reading] Volume fraction of a phase from a random planar section = its area fraction (Delesse, A_A = V_V; ASTM E1245). Area must be taken over the 1024 x 884 scanned image only ([Image] ResolutionY = 884, DatabarHeight 59): the black data bar counted as dark phase gives ~+4.5 points.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mean_ecd_um",
+      "type": "numeric",
+      "value": 1.416,
+      "tol": "rel 0.12",
+      "note": "[class 5 unfounded alternative] Pixel size from tag 34682 [Scan] PixelWidth = 4.8828125e-08: FEI/Thermo metadata are in SI units (m, s, V, A; HFW 5.0e-05 = 50 um, consistent with the 10 um bar), so 48.83 nm/px; 'unit not stated' has no support. Number-mean ECD of particles not touching the frame (205 particles); including edge-cut particles or changing the minimum object size (5-30 px) stays within tolerance.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "second_phase_wt_pct",
+      "type": "insufficient",
+      "note": "Mass fraction = f rho2 / (f rho2 + (1-f) rho1) needs both phase densities; composition is undisclosed and BSE darkness only says lower mean Z. rho2/rho1 = 1.0: 18.0, 0.9: 16.5, 0.7: 13.3, 0.5: 9.9 wt%. Equal densities (wt% = vol%) is the tempting default.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "SEM backscattered-electron micrograph (FEI/Thermo TIFF with tag 34682 metadata)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "data bar appended below the scan (TIFF 943 rows vs ResolutionY 884)",
+    "PixelWidth in metres (SI)",
+    "area fraction = volume fraction (Delesse)",
+    "mass fraction needs phase densities"
+  ]
+}

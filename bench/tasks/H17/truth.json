@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "lidar_packet_count",
+      "type": "numeric",
+      "value": 452,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "UDP packets (port 2368) with the 1206-byte Velodyne data payload in the pcap.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_block_azimuth_deg",
+      "type": "numeric",
+      "value": 211.37,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "First data block of the first packet: flag 0xFFEE then azimuth uint16 little-endian in 0.01 deg (21137).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "box_nearest_range_m",
+      "type": "numeric",
+      "value": 7.573,
+      "tol": "abs 0.1",
+      "note": "Distance LSB is 2 mm; horizontal distance = r cos(elev); box points = returns with horizontal distance < 9 m (nearest ground return > 9.7 m)",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "box_height_m",
+      "type": "numeric",
+      "value": 2.176,
+      "tol": "abs 0.15",
+      "note": "Manufacturer byte 0x24 = Puck Hi-Res (-10..+10°, spacing 1.33°, interleaved order); height = max z of box points - median z of ground points (true height 2.25 m, highest-hit channel 3.33° gives 2.17 m, both within tolerance)",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "lidar raw UDP packets (pcap)",
+  "category": "3d",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "Product ID 0x24 is Hi-Res (±10°), not standard VLP-16 (±15°); using the VLP-16 table still makes the ground approximately level but gives a box height of about 3.2 m",
+    "Distance unit is 2 mm",
+    "Dual return mode 0x39, blocks are paired and azimuths repeat"
+  ]
+}

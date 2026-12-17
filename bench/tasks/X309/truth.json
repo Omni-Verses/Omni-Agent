@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "tile_size_px",
+      "type": "numeric",
+      "value": 224,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Panel 680 px = 3x224 + 2x4 px gaps.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "eosinophil_position",
+      "type": "label",
+      "value": "B3",
+      "choices": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "accept_conditional": false,
+      "note": "Dataset labels per tile (A1..C3): A1=lymphocyte, A2=neutrophil, A3=erythroblast, B1=monocyte, B2=platelet, B3=eosinophil, C1=neutrophil, C2=basophil, C3=lymphocyte",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "lymphocyte_count",
+      "type": "numeric",
+      "value": 2,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Lymphocytes at A1 and C3 by dataset label; A3 is an erythroblast (round dense nucleus, a common look-alike) and B1 is a monocyte.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "granulocyte_pct_of_wbc",
+      "type": "numeric",
+      "value": 57.1,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "WBC tiles = 7 (2 neutrophils, 2 lymphocytes, 1 monocyte, 1 eosinophil, 1 basophil); granulocytes = 4 -> 57.1 %. Requires classifying all tiles.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "image (microscopy panel)",
+  "category": "medical",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "BloodMNIST (MedMNIST+, 224 px) derived from the PBC dataset (Acevedo et al., Data in Brief 2020); HF danjacobellis/bloodmnist_224 test rows 19, 11, 56, 10, 31, 5, 12, 1, 15",
+  "transform": "9 single-cell 224x224 tiles placed on a 3x3 grid with 4 px white gaps; PNG.",
+  "traps": [
+    "erythroblast vs lymphocyte look-alike",
+    "platelet tile is not a white cell",
+    "basophil vs eosinophil granules"
+  ]
+}

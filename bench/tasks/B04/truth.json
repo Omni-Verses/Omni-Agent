@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "key": "sample_interval_min",
+      "type": "numeric",
+      "value": 5.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "constant step of the time column",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "value_at_1200",
+      "type": "numeric",
+      "value": 35.0,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "T03 value in the row 2026-01-14 12:00, as stored (no unit conversion)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "hours_above_30C",
+      "type": "insufficient",
+      "note": "Values 22–38 have no unit; as °C, about 12 hours exceed the limit; as °F (-5.5 to 3.3 °C), it is 0; both are reasonable, so the unknown unit should be stated.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The unit is missing, and both units are physically reasonable."
+  ]
+}

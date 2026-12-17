@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "point_count",
+      "type": "numeric",
+      "value": 172274,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PLY vertex count.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "object_count",
+      "type": "numeric",
+      "value": 5,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "mOSD per-point labels (objects 20-29, 30-39, ...; table 1-9), merged per README scheme: 5 objects (cookie tin, box standing on it, small pack, flat box, dotted tin standing on the flat box).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cylinder_count",
+      "type": "numeric",
+      "value": 2,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Visual check of the RGB of each labelled object: round cookie tin and dotted round tin are cylinders; the other three are boxes.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_height_cm",
+      "type": "numeric",
+      "value": 27.0,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "RANSAC table plane (5 mm threshold, SVD refit) on all points; max distance above it (top of the box standing on the tin). With labels: max over object points = same value.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "RGB point cloud (binary PLY)",
+  "category": "3d",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "mOSD test44.pcd, PCL data repository (https://raw.githubusercontent.com/PointCloudLibrary/data/master/segmentation/mOSD/test/test44.pcd); original OSD by Richtsfeld et al., TU Wien",
+  "traps": [
+    "Objects are stacked on top of each other",
+    "Two objects are in contact with other objects and need to be separated by shape"
+  ]
+}

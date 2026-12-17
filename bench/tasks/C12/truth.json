@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "eeg_fs_hz",
+      "type": "numeric",
+      "value": 160.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "SamplingFrequency in sub-01_task-rest_eeg.json inside the zip",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "eeg_duration_s",
+      "type": "numeric",
+      "value": 60.0,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "npy array (4 channels per channels.tsv, 9600 samples) / 160 Hz",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "alpha_peak_hz",
+      "type": "numeric",
+      "value": 10.37,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The sampling rate is in the sidecar JSON, the channel order is in channels.tsv, and the array shape is (channels, samples)."
+  ]
+}

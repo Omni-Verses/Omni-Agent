@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "analog_rate_hz",
+      "type": "numeric",
+      "value": 1000.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "C3D parameter ANALOG:RATE = 1000 (header: 5 analog samples per 200 Hz point frame).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sacr_y_frame1_mm",
+      "type": "numeric",
+      "value": 1012.198,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Float storage (POINT:SCALE -0.1, Intel processor 84), data block 4: frame 1, point 0 (SACR per POINT:LABELS), Y = 1012.198 mm (coordinates already in mm, no rescaling).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sacr_rise_cm",
+      "type": "numeric",
+      "value": 39.6,
+      "tol": "abs 1.5",
+      "note": "Float storage (POINT:SCALE<0, coordinates already mm, do not multiply by |scale|). Vertical axis is Y (Y_SCREEN +Y, SACR Y ~1 m). Frames 60-119 have residual -1 and zero coordinates (occluded) inside the quiet-stance window; exclude them from the baseline.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "peak_vgrf_bw",
+      "type": "numeric",
+      "value": 2.73,
+      "tol": "rel 0.05",
+      "note": "Fz1 = 4th analog channel; 5 analog samples per point frame, stored sample-major; V = (stored - OFFSET) x SCALE x GEN_SCALE. Zero load = flight-phase level (amplifier offset ~0.117 V); BW = quiet-stance level. Peak (landing) / BW. Rule 2: N/V sensitivity and sign of the amplifier output are not in the file, but the ratio uses the same channel, so any gain or polarity gives the same value.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "body_mass_kg",
+      "type": "insufficient",
+      "note": "Quiet-stance load is 0.7102 V above zero-load; force plate sensitivity (N/V) is not in the file (no FORCE_PLATFORM group / CAL_MATRIX, UNITS V). 250 N/V -> 18.1 kg, 312.5 N/V -> 22.6 kg, 500 N/V -> 36.2 kg, 625 N/V -> 45.2 kg, 1000 N/V -> 72.4 kg, 1250 N/V -> 90.5 kg, 2000 N/V -> 144.8 kg. Simulation truth 72.4 kg at 1000 N/V.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "motion capture (C3D binary)",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "Y-up lab frame",
+    "float storage with negative POINT:SCALE (do not rescale)",
+    "occluded SACR frames (residual -1, zeros) in baseline window",
+    "analog 5 samples/frame interleaved, Fz is channel 4, ANALOG:OFFSET",
+    "Fz zero-load offset (use flight phase)",
+    "force sensitivity missing"
+  ]
+}

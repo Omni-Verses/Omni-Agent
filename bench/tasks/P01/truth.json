@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "key": "n_samples_count",
+      "type": "numeric",
+      "value": 108000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "data rows of ecg.csv (header ecg_mV excluded); sampling rate is deliberately absent",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_hr_bpm",
+      "type": "insufficient",
+      "value": null,
+      "tol": null,
+      "accept_conditional": false,
+      "note": "The file has no sampling rate; MIT-BIH 208 may be recognized (360 Hz → 103.6), but memory is not evidence",
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pvc_count",
+      "type": "numeric",
+      "value": 168,
+      "tol": "rel 0.25",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": "MIT-BIH Arrhythmia Database record 208, MLII, first 300 s; reference annotations",
+  "traps": [
+    "The sampling rate is not given (360 Hz); reading it as 250 or 500 Hz will make the heart rate wrong by more than 30%"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "items": [
+    {
+      "key": "voxel_z_um",
+      "type": "numeric",
+      "value": 5.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "DataSetInfo/Image (ExtMax2 - ExtMin2) / Z = (1710 - 1210) / 100 (Imaris char-array attributes)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "n_z_slices_count",
+      "type": "numeric",
+      "value": 100,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "DataSetInfo/Image Z = ResolutionLevel 0 ImageSizeZ = 100 (HDF5 array padded to 112)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "organoid_volume_mm3",
+      "type": "numeric",
+      "value": 0.02136,
+      "tol": "rel 0.08",
+      "note": "[class 3 invariance] Voxel = (ExtMax-ExtMin)/X|Y|Z from DataSetInfo/Image (char-array attributes): 2.5 x 2.5 x 5.0 um. Volume = everything inside the outer surface (Calcein rim + PI core, holes filled): 683468 voxels. No segmentation threshold is given, but the organoid surface is steep (PSF ~1 voxel): Otsu and 30-60 % of the rim/background step all land within +-5 %; the extent convention (/N vs /(N-1)) changes it by 2 %. Wrong: extent/Data.shape (padded 112x256x256) -> x0.55; isotropic 2.5 um -> x0.5; ResolutionLevel 1 with level-0 voxels -> x0.125; Calcein-only mask without hole filling misses the PI core (-19 %).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "necrotic_core_pct",
+      "type": "numeric",
+      "value": 16.53,
+      "tol": "abs 3",
+      "note": "Core = the connected PI-positive centre (Channel 0 is PI per DataSetInfo/Channel 0/Name; the question lists Calcein first). Ratio of volumes, independent of voxel size. Wrong: treating Channel 0 as Calcein (~77 %); counting all PI+ voxels including the ~600 scattered dead cells in the rim (~+5 points).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "live_cell_count",
+      "type": "insufficient",
+      "note": "There is no nuclear channel and 2.5x5 um voxels do not resolve single cells; the count needs a mean cell volume. Viable volume 16.42e6 um^3 -> 700 um^3: 23,456, 1000 um^3: 16,420, 1500 um^3: 10,946, 2200 um^3: 7,463 cells (common default ~1000 um^3, i.e. 12.4 um diameter, looks right but is not in the data).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "light-sheet microscopy of a tumour organoid (Imaris 5.5 .ims / HDF5)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "Imaris char-array attributes; voxel from ExtMin/ExtMax and X/Y/Z, anisotropic 2.5x2.5x5 um",
+    "Data arrays padded to chunk multiples (shape != ImageSize)",
+    "ResolutionLevel 1 pyramid level",
+    "Channel 0 = PI, Channel 1 = Calcein (reverse of question order)",
+    "necrotic core dark in Calcein (fill holes)",
+    "scattered dead cells outside the core",
+    "segmentation threshold unstated (answer invariant)",
+    "cell count needs mean cell volume"
+  ]
+}

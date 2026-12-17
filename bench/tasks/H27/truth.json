@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "key": "trace_count",
+      "type": "numeric",
+      "value": 600,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Binary header: 1500 samples (format 1, IBM float), 1 extended textual header -> traces start at byte 6800; (file size - 6800) / (240 + 1500 x 4) = 600.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_trace_s500_amp",
+      "type": "numeric",
+      "value": -11.4689,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "First trace in file order (CDP 3600), sample index 500, 4-byte IBM float big-endian -> -11.469.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "strongest_twt_ms",
+      "type": "numeric",
+      "value": 1483.1,
+      "tol": "abs 6",
+      "note": "Find the trace whose header CDP (bytes 21-24) is 3150 (file order is descending, trace index 450). Data start at byte 6800 (1 extended textual header). Time = delay 2500 x time scalar -10 (divide) = 250 ms + 2 ms x sample. Strongest event is the negative bright spot (sampled peak at 1484 ms). Rule 2: impulse polarity code is 0 (unspecified), but the time of the largest-|amplitude| event of a zero-phase wavelet is the same under either polarity convention.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "line_length_km",
+      "type": "insufficient",
+      "note": "Coordinate scalar -100, coordinate-units code 1 = 'length (meters or feet)', binary-header measurement system 0, textual header only says 'local survey grid'. Endpoint distance = 14975.0 grid units. Meters (most common): 14.975 km; feet (US practice): 4.564 km; US survey feet: 4.564 km. Ignoring the scalar gives 1497.5 km.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "reflection seismic (SEG-Y rev2, IBM float)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "1 extended textual header -> traces start at 6800",
+    "delay recording time with time scalar -10",
+    "descending CDP order (trace index != CDP)",
+    "IBM float, big endian",
+    "coordinate units meters-or-feet unspecified",
+    "polarity unspecified (answer invariant)"
+  ]
+}

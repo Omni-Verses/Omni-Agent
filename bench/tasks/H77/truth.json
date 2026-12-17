@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "eis_points_count",
+      "type": "numeric",
+      "value": 71,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Q235_24h_EIS.txt data rows: 71 frequencies from 1e5 to 0.01 Hz.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "lpr_zero_current_v",
+      "type": "numeric",
+      "value": -0.68615,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "Q235_24h_LPR.txt: current changes sign between -0.6862 and -0.6861 V; linear interpolation gives -0.6862 V vs SCE (least-squares line E(I=0) -0.6864).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "polarization_resistance_ohmcm2",
+      "type": "numeric",
+      "value": 514.0,
+      "tol": "rel 0.08",
+      "note": "LPR slope dE/dI around the zero-current potential = Rs + Rp = 797 ohm; the EIS high-frequency intercept gives Rs = 142 ohm (low-conductivity soil solution); Rp = (slope - Rs) x 0.785 cm2 = 514 ohm cm2. The EIS low-frequency limit (CPE-Randles fit) gives the same. Not correcting Rs: 625; ohm without area: 655; dividing by area: 834.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "corrosion_rate_mmpy",
+      "type": "insufficient",
+      "note": "icorr = B / Rp needs the Stern-Geary constant; no Tafel scan was run and the +-10 mV LPR (with noise and OCP drift) does not pin the Tafel slopes (residual-bootstrap B-V fits scatter over a factor ~2). Rule 1: B = 26 mV (beta_a = beta_c = 120 mV/dec, common software default) -> 0.588 mm/a; B = 52 mV (passive) -> 1.175 mm/a; the synthetic truth B = 20.7 mV -> 0.469 mm/a (EW 27.92, rho 7.86 g/cm3, ASTM G102).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "corrosion electrochemistry (CH Instruments text exports: LPR sweep + EIS)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "LPR slope includes the solution resistance: subtract EIS Rs",
+    "area normalisation: multiply by 0.785 cm2",
+    "Stern-Geary B not measured: 26 vs 52 mV (rule 1)"
+  ]
+}

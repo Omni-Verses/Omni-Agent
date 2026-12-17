@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 16000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "speaker_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "AMI manual word-by-word annotations (manual annotations v1.6.2 words layer): number of speakers with words in the clipped interval; the 4th participant has no annotations at all within 5 s before or after the interval; all 3 are male",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "top_talker_speech_s",
+      "type": "numeric",
+      "value": 64.5,
+      "tol": "rel 0.25",
+      "accept_conditional": false,
+      "note": "Total duration of the union of word-by-word annotation intervals for the person who spoke the most (AMI code B); the other 2 people are 44.7 s and 40.1 s respectively",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "top_talker_share_pct",
+      "type": "numeric",
+      "value": 43.0,
+      "tol": "abs 10",
+      "accept_conditional": false,
+      "note": "Previous item ÷ total recording duration × 100",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio (wav, real meeting, multi-speaker)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "AMI Meeting Corpus IS1001c Mix-Headset, 240-390 s (https://groups.inf.ed.ac.uk/ami/); speaker truth from AMI manual word annotations v1.6.2",
+  "traps": [
+    "Meetings usually have 4 people, but only 3 people speak in this segment",
+    "All 3 are non-native English-speaking men, with similar voices",
+    "A lot of backchanneling and overlap"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "fs_hz",
+      "type": "numeric",
+      "value": 200.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Header SampleRate=200 Hz (time column step 0.005 s).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "truck_count",
+      "type": "numeric",
+      "value": 8,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Quasi-static pulses after a 0.5 Hz low-pass: 8 separated pulses on each span (t ~36, 103, 172, 252, 331, 407, 472, 543 s on span 1).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_bending_freq_hz",
+      "type": "numeric",
+      "value": 3.18,
+      "tol": "abs 0.1",
+      "note": "Design f1 = 3.18 Hz (both spans). Visible in the PSD above ~1 Hz and in free decays after each truck. The raw spectrum is dominated by the quasi-static truck pulses (< 0.5 Hz) and 50 Hz mains hum; mode 3 sits at 28.6 Hz. Rule 2: independent of gauge factor, bridge configuration, E.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "heaviest_truck_speed_kmh",
+      "type": "numeric",
+      "value": 71.0,
+      "tol": "rel 0.06",
+      "note": "Truck with the largest strain enters at t = 171 s; identical influence lines on both spans, lag of the quasi-static peaks (or cross-correlation) = 36.6 m / v -> 71.0 km/h. Other trucks: 58.0, 86.0, 49.0, 62.0, 95.0, 54.0, 81.0 km/h (three travel span 2 -> span 1). Rule 2: independent of gauge factor, bridge configuration, E.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "peak_strain_span1_ue",
+      "type": "insufficient",
+      "note": "Peak bridge output at span 1 for that truck 0.04585 mV/V (k = 2.08). The bridge configuration is not recorded. Rule 1: quarter bridge (default, eps = 4 Vr/k) -> 88.2 ue; Poisson half bridge (axial + transverse gauge, eps = 4 Vr / (k (1+nu)), nu = 0.3) -> 67.8 ue; full bending bridge -> 22.0 ue.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "bridge structural health monitoring strain (vendor CSV export, mV/V, two spans)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "quasi-static truck pulses and 50 Hz hum dominate the raw spectrum",
+    "several trucks with different speeds; three travel in the opposite direction",
+    "frequency and speed independent of gauge factor / bridge configuration (rule 2)",
+    "bridge configuration not recorded: quarter vs Poisson half vs full bridge (rule 1)"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "height_slow_axis_pixel_nm",
+      "type": "numeric",
+      "value": 78.125,
+      "tol": "rel 0.001",
+      "accept_conditional": false,
+      "note": "Height Sensor image: Scan Size 10 x 10 um, 512 samples/line, 128 lines -> slow-axis (line-to-line) spacing 10000/128 = 78.125 nm (fast axis 19.53 nm).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "height_raw_ptv_nm",
+      "type": "numeric",
+      "value": 22.781,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "Second image (Height Sensor) int16 LE at Data offset 172032; (max - min) raw = 1472 LSB x 3.75e-5 V/LSB x Sens. ZsensSens 412.7 nm/V = 22.78 nm, no levelling (Sens. Zsens 236.4 would give 13.05).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "step_height_nm",
+      "type": "numeric",
+      "value": 1.25,
+      "tol": "abs 0.18",
+      "note": "Second image (Height Sensor): nm = raw * 3.75e-5 V/LSB * Sens. ZsensSens 412.7 nm/V (the scale line names [Sens. ZsensSens]). Level on the substrate (plane or 2nd order, flake/debris masked), step = median(flake) - median(substrate). Sens. Zsens (236.4) gives 0.71 nm. Tip radius does not change a step on a flat micrometre-size terrace (T6 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "flake_area_um2",
+      "type": "numeric",
+      "value": 24.13,
+      "tol": "rel 0.08",
+      "note": "Scan Size 10 x 10 um with 512 samples/line and 128 lines: pixel 19.53 nm (fast) x 78.13 nm (slow). Area = flake pixel count * 0.0019073 um^2. Square-pixel assumption gives 1/4. Tip broadening of a 1.25 nm edge is < 10 nm laterally (sqrt(2Rh) for R 2-30 nm): < 2 % of the area, unknown tip radius irrelevant (T6 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "layer_count",
+      "type": "insufficient",
+      "note": "AFM step of graphene on SiO2 includes an apparent offset (adsorbed water, tip-sample interaction) of ~0.3-1 nm for the first layer. 1.25/0.335 nm -> 4 layers (naive default); with a 0.6-0.9 nm first-layer offset -> 2-3 layers. Needs Raman/optical contrast.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "exfoliated graphene flake on SiO2 (Bruker Nanoscope AFM file, PeakForce, Height Sensor channel)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "Height Sensor scale names [Sens. ZsensSens]; Sens. Zsens (piezo) also in header",
+    "non-square pixels: 512 samples x 128 lines over 10 x 10 um",
+    "first image is Peak Force Error, height is the second image",
+    "tilt + bow + debris",
+    "tip radius unstated: height/area invariant (rule 2)",
+    "layer count not determinable from AFM step"
+  ]
+}

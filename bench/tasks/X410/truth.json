@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "audio_duration_s",
+      "type": "numeric",
+      "value": 40.34,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Number of samples in room_recorder.wav/16000",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "video_t0_in_audio_s",
+      "type": "numeric",
+      "value": 6.35,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Construction: video frame 0 = audio 6.35 s; each speech segment is taken from the corresponding clip’s own audio track (original CREMA-D clips are audio-video synchronized). verify rechecks each segment using cross-correlation between mouth-region motion and the audio energy envelope (median lag per segment ≤0.2 s); gaps between segments ≥1.4 s",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mismatched_voice_speaker",
+      "type": "label",
+      "value": "4th person",
+      "choices": [
+        "1st person",
+        "2nd person",
+        "3rd person",
+        "4th person",
+        "5th person",
+        "6th person"
+      ],
+      "accept_conditional": false,
+      "note": "The 4th person to appear is female (CREMA-D 1007, F), and the voice during her time segment is replaced by male actor 1014 saying the same sentence (aligned by speech onset); the other 5 segments have matched audio and video sources",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "post_video_speaker",
+      "type": "label",
+      "value": "2nd person",
+      "choices": [
+        "1st person",
+        "2nd person",
+        "3rd person",
+        "4th person",
+        "5th person",
+        "6th person",
+        "not someone who appeared in the video"
+      ],
+      "accept_conditional": false,
+      "note": "The sentence 1.8 s after the video ends is from actor 1002 (the 2nd person to appear, young female, fundamental frequency about 235 Hz, the only high-pitched voice throughout) saying another sentence; the sentence before the video starts is from 1004 (female, fundamental frequency about 175 Hz), who is not on screen",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "video+speech-audio",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "CREMA-D (ODbL), neutral clips 1001_DFA, 1002_IEO, 1005_TIE, 1007_IOM, 1011_IWW, 1006_TAI, 1014_IOM, 1004_MTI, 1002_ITH from https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/master/VideoFlash/<id>_NEU_XX.flv",
+  "traps": [
+    "There is a sentence at the beginning of the audio spoken by someone who is not on screen",
+    "The replaced sentence has the same content and is aligned at the onset; it can only be detected from voice characteristics (gender/timbre)",
+    "Each segment in the video is separated by a freeze frame"
+  ]
+}

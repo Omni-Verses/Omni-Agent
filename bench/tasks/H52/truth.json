@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "inline_spacing_m",
+      "type": "numeric",
+      "value": 62.5,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "|AXIS_U| = |(4330.127, 2500, 0)| = 5000 m over AXIS_N 81 nodes -> 5000/80 = 62.5 m.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "vint_i40_j24_elev_m1200_mps",
+      "type": "numeric",
+      "value": 2208.5,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Vint file big-endian float32, inline fastest; elevation -1200 m = AXIS_O z -4200 + k/168 x 4200 -> k = 120; value at (i=40, j=24, k=120).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "top_salt_depth_m",
+      "type": "numeric",
+      "value": 2501.7,
+      "tol": "abs 40",
+      "note": "Well A maps to local (u,v) = (2250.0, 875.0) m through the inverse of the rotated AXIS_U/AXIS_V (30 deg), i.e. node (36,14). AXIS_O z = -4200, AXIS_W = (0,0,4200), ZPOSITIVE Elevation: slab k=0 is the deepest (z=-4200), dz = 25 m; u fastest, big-endian IEEE float32, PROPERTY 2 = Vint. Salt (4480 m/s) top at z = -2501.7 m (simulated surface); the first salt node lies within 25 m below it.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "top_salt_twt_ms",
+      "type": "numeric",
+      "value": 2308.7,
+      "tol": "abs 30",
+      "note": "TWT = 2 x water depth / v_water + 2 x integral dz / Vint from the seabed (first valid node, ~161 m) to top salt. Water cells are PROP_NO_DATA_VALUE. Truth uses v_water = 1500 m/s and the simulated surfaces. Rule 2: water velocity is not given, but any realistic value 1470-1540 m/s changes TWT by < 7 ms; node quantisation of top salt adds < 18 ms.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "salt_mass_kg",
+      "type": "numeric",
+      "value": 14280000000000.0,
+      "tol": "rel 0.07",
+      "note": "Salt volume = number of salt nodes x 97656 m3 (node spacing |axis|/(N-1): 62.5 x 62.5 x 25 m) ~ 6.61 km3 (simulated half-paraboloid); mass with rock-salt density 2.16 g/cm3. Rule 2: density not in the file, but halite / rock salt 2.10-2.20 g/cm3 (the 4480 m/s velocity pins it as salt) keeps the mass within tolerance.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "salt-dome depth velocity model (GOCAD Voxet, rotated axes)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "rotated AXIS_U/AXIS_V: E/N must be mapped through the inverse axis matrix",
+    "AXIS_O z=-4200 with AXIS_W up: first slab deepest",
+    "water column is PROP_NO_DATA_VALUE: water velocity not given (rule 2)",
+    "salt density not given (rule 2)",
+    "big-endian float32, PROPERTY 1 is Delta not Vint"
+  ]
+}

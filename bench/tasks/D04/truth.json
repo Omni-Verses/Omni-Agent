@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "n_points_count",
+      "type": "numeric",
+      "value": 4501,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "data rows of HX-17.xy (comment lines excluded), 20-110 deg in 0.02 deg steps",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "strongest_point_2theta_deg",
+      "type": "numeric",
+      "value": 36.72,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "2theta of the maximum-intensity data point (9542 counts)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "c_over_a_ratio",
+      "type": "numeric",
+      "value": 1.5934,
+      "tol": "abs 0.004",
+      "note": "[class 1 cancellation] The anode/wavelength is not recorded (Kalpha2 already stripped, so the doublet cannot identify it). Indexing the hexagonal pattern ((100) 2theta 32.14, (002) 35.03, (101) 36.73 strongest, (102), (110), (103) ...) gives 1/d^2 values up to the common factor lambda^2: c/a = sqrt(3) d(002)/d(100)... is a ratio of sin(theta) values, identical for any lambda. Wrong: ideal 1.633; taking the two strongest peaks as (100)/(002).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "a_angstrom",
+      "type": "insufficient",
+      "note": "a = lambda / (sqrt(3) sin theta_100) needs the wavelength, which is not in the file. Cu Ka1: 3.213 A, Co Ka1 (true): 3.731 A, Fe Ka1: 4.038 A, Cr Ka1: 4.775 A, Mo Ka1: 1.479 A. Cu (most common lab tube) gives a plausible 3.213 A; Mo gives 1.48 A (implausibly small, excluded by data), but Cu/Co/Fe/Cr all give physically reasonable cells.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "powder X-ray diffraction (two-column .xy export, Kalpha2 stripped)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "hexagonal indexing: (101) strongest, (100)/(002) first two",
+    "wavelength not recorded: c/a cancels, a insufficient (Cu default plausible, true Co)"
+  ]
+}

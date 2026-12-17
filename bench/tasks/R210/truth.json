@@ -1,0 +1,86 @@
+{
+  "items": [
+    {
+      "key": "defect_free_tiles",
+      "type": "label",
+      "value": "B,D",
+      "choices": [
+        "None",
+        "A",
+        "B",
+        "C",
+        "D",
+        "A,B",
+        "A,C",
+        "A,D",
+        "B,C",
+        "B,D",
+        "C,D",
+        "A,B,C",
+        "A,B,D",
+        "A,C,D",
+        "B,C,D",
+        "A,B,C,D"
+      ],
+      "accept_conditional": false,
+      "note": "Dataset folders: B and D come from MT_Free (empty masks); A from MT_Crack, C from MT_Blowhole.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "tile_c_defect_type",
+      "type": "label",
+      "value": "Pore",
+      "choices": [
+        "Pore",
+        "Crack",
+        "Chipped edge",
+        "Wear",
+        "Surface unevenness"
+      ],
+      "accept_conditional": false,
+      "note": "Dataset class MT_Blowhole.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "tile_c_defect_quadrant",
+      "type": "label",
+      "value": "Upper right",
+      "choices": [
+        "Upper left",
+        "Upper right",
+        "Lower left",
+        "Lower right"
+      ],
+      "accept_conditional": false,
+      "note": "Centroid of the GT mask (x=75/117, y=93/281).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "tile_a_defect_vertical_span_pct",
+      "type": "numeric",
+      "value": 96.2,
+      "tol": "abs 8",
+      "accept_conditional": false,
+      "note": "GT crack mask rows 0..253 of 264 -> (max-min+1)/height x100.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "industrial inspection images (4 x JPEG)",
+  "category": "industrial",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Magnetic-tile-defect-datasets (https://github.com/abin24/Magnetic-tile-defect-datasets.), MT_Crack/exp1_num_249594, MT_Free/exp1_num_106151, MT_Blowhole/exp1_num_36290, MT_Free/exp0_num_743",
+  "traps": [
+    "The 2 defect-free images also have light and dark streaks",
+    "The pore is very small"
+  ]
+}

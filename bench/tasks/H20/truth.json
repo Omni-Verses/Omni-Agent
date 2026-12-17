@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "log_duration_s",
+      "type": "numeric",
+      "value": 95.9916,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "Last minus first candump timestamp (1789452820.1099 - 1789452724.1183 s).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "last_pack_soc_pct",
+      "type": "numeric",
+      "value": 76.0,
+      "tol": "abs 0.25",
+      "accept_conditional": false,
+      "note": "Last 0x2F0 (BO_ 752 BMS_Pack) frame on can1: PackSOC = byte 4 (start bit 32, 8 bit Intel) 0x98 x 0.5 = 76.0 %.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_speed_kmh",
+      "type": "numeric",
+      "value": 96.84,
+      "tol": "abs 0.5",
+      "note": "Use only 0x3A2 on can1 (PT-CAN, logger.ini); 0x3A2 on can0 is a chassis frame.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_discharge_power_kw",
+      "type": "numeric",
+      "value": 81.35,
+      "tol": "rel 0.03",
+      "note": "PackVoltage x PackCurrent from the same 0x2F0 frame; PackCurrent is a signed 14-bit value, positive means charging (CM_), so discharge power = V x (-I); this can be verified from the data: the current is negative when vehicle speed increases.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_motor_temp_c",
+      "type": "insufficient",
+      "note": "The DBC does not have a motor temperature signal; CM_ says the motor temperature is in 0x4A0, defined by an unavailable vendor DBC. The 3rd byte of 0x4A0 rises slowly, with max raw=117; using the common offset -40 gives 77 °C, offset -50 gives 67 °C, and no offset gives 117 °C.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "CAN bus (candump + DBC)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "The 2 buses are mixed in one log; the DBC only corresponds to can1.",
+    "Frames with the same ID on can0 decode to about 140 km/h.",
+    "VehSpeed is Motorola byte order.",
+    "PackCurrent is signed and positive means charging.",
+    "The motor temperature message is not in the DBC."
+  ]
+}

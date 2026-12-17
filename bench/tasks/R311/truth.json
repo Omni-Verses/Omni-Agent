@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "emg_sample_rate_hz",
+      "type": "numeric",
+      "value": 1.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "The channels in the EDF have different sampling rates: EEG/EOG 100 Hz, Resp/EMG/Temp/Event 1 Hz (each data record is 30 s, and EMG has 30 samples per record).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_rem_clock_time",
+      "type": "time",
+      "value": "02:12:30",
+      "tol": "abs 30",
+      "accept_conditional": false,
+      "note": "The hypnogram is EDF+ TAL annotations. The onset of the first 'Sleep stage R' is 6570 s relative to the start of the file; start time 00:23:00 → 02:12:30 (ISO time, next day).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "rem_total_min",
+      "type": "numeric",
+      "value": 62.5,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Sum the durations of all 'Sleep stage R' annotations / 60.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "n3_total_min",
+      "type": "numeric",
+      "value": 110.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "R&K stage 3 and stage 4 are combined into AASM N3; sum the durations of both / 60 (answering only stage 3 or only stage 4 would be wrong).",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "PSG EDF + EDF+ hypnogram",
+  "category": "physio",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "PhysioNet Sleep-EDF Expanded v1.0.0 SC4001E0-PSG + SC4001EC-Hypnogram, https://physionet.org/files/sleep-edfx/1.0.0/",
+  "traps": [
+    "The channels have different sampling rates",
+    "The staging is in a separate EDF+ annotation file, and times are seconds relative to the start",
+    "R&K stage 4 needs to be combined into N3"
+  ]
+}

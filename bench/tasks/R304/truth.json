@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "key": "lateral_view_file",
+      "type": "label",
+      "value": "img_b.png",
+      "choices": [
+        "img_a.png",
+        "img_b.png",
+        "img_c.png"
+      ],
+      "accept_conditional": false,
+      "note": "Open-i metadata: img_b is the lateral view from CXR2327; visually checked when creating the question (spine located on one side of the image, projection in the anterior-posterior direction).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "img_a_side",
+      "type": "label",
+      "value": "Right side",
+      "choices": [
+        "Left side",
+        "Right side",
+        "Bilateral",
+        "No abnormality"
+      ],
+      "accept_conditional": false,
+      "note": "Radiology report (CXR3369): large right pneumothorax, right lower lobe collapse, mediastinal shift to the left; visual check: a visceral pleural line and a radiolucent area without lung markings laterally are visible in the left half of the image (patient's right side; there is an LT marker in the upper right of the image).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "img_a_finding",
+      "type": "label",
+      "value": "Pneumothorax",
+      "choices": [
+        "Pneumothorax",
+        "Pleural effusion",
+        "Cardiomegaly",
+        "Pulmonary mass",
+        "No obvious abnormality"
+      ],
+      "accept_conditional": false,
+      "note": "Radiology report impression: Large right pneumothorax with complete collapse of the right lower lobe.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "img_c_finding",
+      "type": "label",
+      "value": "Pleural effusion",
+      "choices": [
+        "Pneumothorax",
+        "Pleural effusion",
+        "Cardiomegaly",
+        "Pulmonary mass",
+        "No obvious abnormality"
+      ],
+      "accept_conditional": false,
+      "note": "Radiology report (CXR2327): interval development of large right-sided pleural effusion; visual check: large dense opacity in the right lower chest, loss of the costophrenic angle, and density in the posterior costophrenic angle region on the lateral view.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "Chest radiograph PNG (frontal + lateral)",
+  "category": "medical",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Indiana University Chest X-ray collection via NLM Open-i (CXR3369, CXR2327), https://openi.nlm.nih.gov/",
+  "traps": [
+    "Frontal view display convention: the patient's right side is on the left side of the image (the LT marker is on the right side of the image)",
+    "Pneumothorax is mainly identified by the pleural line and the area without lung markings"
+  ]
+}

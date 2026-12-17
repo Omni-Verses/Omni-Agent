@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "pixel_size_um",
+      "type": "numeric",
+      "value": 100.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "TIFF XResolution 100 with ResolutionUnit 3 (cm): 0.01 cm = 100 um per pixel.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "r100c100_linear_counts",
+      "type": "numeric",
+      "value": 187.78,
+      "tol": "rel 0.005",
+      "accept_conditional": false,
+      "note": "MD_FileTag (33445) = 2: square-root encoded; counts = stored^2 x MD_ScalePixel (33446, 1/21025); stored 1987 at row 100, col 100 -> 187.78.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "bound_fraction_lane2_pct",
+      "type": "numeric",
+      "value": 18.2,
+      "tol": "abs 3",
+      "note": "(T5 rule 2) MD_FileTag 33445 = 2 -> pixels are square-root encoded: counts = stored^2 * MD_ScalePixel (33446 = 1/21025). Bound/(bound+free) after background subtraction (inter-lane gaps). Exposure time, PMT, screen sensitivity, specific activity and the scale factor itself are not given / irrelevant: they cancel in the ratio.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "kd_nmol_per_l",
+      "type": "numeric",
+      "value": 21.8,
+      "tol": "rel 0.15",
+      "note": "(T5 rule 2) Fit f = P/(P+Kd) to lanes 2-6 (protein in excess, so total ~ free protein) on linearised counts. Ratio-based: independent of exposure/scanner gain. Reading stored values linearly gives a much smaller Kd.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "complex_lane4_fmol",
+      "type": "insufficient",
+      "note": "Phosphor counts are relative: converting to fmol needs either the probe amount loaded per lane or a calibration standard (specific activity, decay since labelling, exposure). Not given. Bound fraction in lane 4 is 46.8 %; common EMSA loadings give: 10 fmol/lane -> 4.7 fmol; 20 fmol/lane -> 9.4 fmol; 50 fmol/lane -> 23.4 fmol; 100 fmol/lane -> 46.8 fmol",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "EMSA storage-phosphor image (Molecular Dynamics .gel, TIFF with MD private tags)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "MD_FileTag=2: square-root encoded pixels (counts = stored^2 * MD_ScalePixel)",
+    "bound band broader than free band",
+    "background gradient; dust specks between bands",
+    "fmol needs loading/standard (insufficient)"
+  ]
+}

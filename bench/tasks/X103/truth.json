@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 15,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "ffprobe r_frame_rate",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "digit_at_glass_break",
+      "type": "numeric",
+      "value": 0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Construction: the glass breaking clip (ESC-50 glass_breaking) falls entirely within the screen interval displaying that number; verify by decoding the frame at that moment and doing template matching",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sound_during_digit7",
+      "type": "label",
+      "value": "knocking on door",
+      "choices": [
+        "sneeze",
+        "cough",
+        "knocking on door",
+        "opening a can",
+        "glass breaking",
+        "typing on keyboard",
+        "footsteps",
+        "clapping",
+        "closing door"
+      ],
+      "accept_conditional": false,
+      "note": "Construction: only one ESC-50 door_wood_knock clip was placed within the display interval for digit 7",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sneeze_to_glass_s",
+      "type": "numeric",
+      "value": 21.8,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Difference between the placement start times of the 2 clips",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "video (mp4 h264+aac), audio events vs on-screen digits",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "ESC-50 labelled clips (https://github.com/karoldvl/ESC-50) over washing-machine ambience; frames rendered",
+  "traps": [
+    "Knocking on door is similar to footsteps and clapping",
+    "Opening a can and glass breaking are both brief high-frequency sounds"
+  ]
+}

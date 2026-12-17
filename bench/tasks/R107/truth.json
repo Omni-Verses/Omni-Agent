@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 44100,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "WAV header.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "sound_class",
+      "type": "label",
+      "value": "Dog bark",
+      "choices": [
+        "Dog bark",
+        "Cat meow",
+        "Knock",
+        "Rooster crow",
+        "Cough",
+        "Car horn"
+      ],
+      "accept_conditional": false,
+      "note": "ESC-50 label 'dog' (meta/esc50.csv).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "event_count",
+      "type": "numeric",
+      "value": 7,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Energy segments above peak-20 dB (5 ms hop): 7 well separated barks; waveform/spectrogram inspected.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mean_interval_s",
+      "type": "numeric",
+      "value": 0.715,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Mean difference of detected onsets (0.165, 0.953, 1.906, 2.429, 3.033, 3.921, 4.455 s).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "audio",
+  "category": "audio",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "ESC-50 (Piczak 2015), clip 1-30344-A-0.wav, https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-30344-A-0.wav",
+  "traps": [
+    "The later sounds are noticeably weaker; if the threshold is set too high, they will be missed."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "key": "n_edges_count",
+      "type": "numeric",
+      "value": 76,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of <edge> elements",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "shortest_km",
+      "type": "numeric",
+      "value": 7.471,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "easy"
+    }
+  ],
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev"
+}

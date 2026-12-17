@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "gps_rate_hz",
+      "type": "numeric",
+      "value": 5.0,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "ArduPilot DataFlash: FMT-defined GPS messages (4020), median TimeUS step 200000 us -> 5 Hz.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "first_gps_alt_m",
+      "type": "numeric",
+      "value": 1183.48,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "First GPS message, Alt field format char 'e' (int32, centi-units): 118348 -> 1183.48 m.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_height_m",
+      "type": "numeric",
+      "value": 93.5,
+      "tol": "abs 3",
+      "note": "reference = Home (ORGN Type 1, set at arming, EV 10) / GPS alt or BARO.Alt at the arming moment; BARO.Alt is boot-referenced and EKF origin (ORGN Type 0) is 38.6 m lower.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_speed_time",
+      "type": "time",
+      "value": "2026-06-20T09:08:36.650+00:00",
+      "tol": "abs 1s",
+      "note": "argmax GPS.Spd (13.78 m/s); UTC = 1980-01-06 + GWk weeks + GMS ms - 18 s leap seconds.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "wind_speed_mps",
+      "type": "insufficient",
+      "note": "No airspeed and no EKF wind states (XKF2) are logged; ground speed is held by the autopilot so leg-to-leg speed differences are ~0. ATT shows ~4-6 deg hover tilt, but converting tilt to wind needs the airframe drag/mass (rules of thumb give anywhere from ~3 to ~9 m/s). Truth used in simulation: 5.6 m/s.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "drone flight log (ArduPilot DataFlash .bin)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "EKF origin (ORGN 0) vs Home (ORGN 1): vehicle carried 38.6 m uphill before arming; BARO.Alt referenced to boot",
+    "GPS week/ms is GPS time: subtract 18 leap seconds",
+    "DataFlash format chars: e = int32 cm, L = 1e-7 deg",
+    "wind not observable"
+  ]
+}

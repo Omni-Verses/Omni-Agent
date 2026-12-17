@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "insect_group",
+      "type": "label",
+      "value": "Beetle",
+      "choices": [
+        "Beetle",
+        "Bee",
+        "Fly",
+        "True bug",
+        "Moth or butterfly",
+        "Ant"
+      ],
+      "accept_conditional": false,
+      "note": "File description: Aphodius fimetarius (Scarabaeidae, Coleoptera); visually hardened elytra.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "head_direction",
+      "type": "label",
+      "value": "Up",
+      "choices": [
+        "Up",
+        "Down",
+        "Left",
+        "Right"
+      ],
+      "accept_conditional": false,
+      "note": "Visual check: head and pronotum at the top, elytral apex at the bottom.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "body_length_mm",
+      "type": "numeric",
+      "value": 7.81,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Tick spacing 141.0 px/mm from the ruler profile (median of 8 intervals; long tick every 5 mm); front of head at row 84 and elytral apex at row 1185 read on 2x zoomed crops; body axis is vertical. Literature size of the species 5-8 mm.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "specimen photo with ruler (JPEG)",
+  "category": "image",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Wikimedia Commons, File:Aphodius_fimetarius_(New_Zealand)_(scale).jpg by S.E. Thorpe, public domain (https://upload.wikimedia.org/wikipedia/commons/e/ec/Aphodius_fimetarius_%28New_Zealand%29_%28scale%29.jpg)",
+  "traps": [
+    "The ruler has no numeric labels"
+  ]
+}

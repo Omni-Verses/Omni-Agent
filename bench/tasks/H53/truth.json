@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "n_records_count",
+      "type": "numeric",
+      "value": 432,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "469 data rows; distinct RECORD numbers (27144..27575) = 432 (37 re-collected duplicate rows).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ws_avg_20261208_1200_mps",
+      "type": "numeric",
+      "value": 1.5557,
+      "tol": "abs 0.02",
+      "accept_conditional": false,
+      "note": "WS_Avg 3.48 at 2026-12-08 12:00:00, units row 'miles/hour' -> x 0.44704 = 1.556 m/s.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_gust_mps",
+      "type": "numeric",
+      "value": 13.66,
+      "tol": "rel 0.03",
+      "note": "TOA5 units row gives WS_Avg / WS_Max in miles/hour; max WS_Max = 30.55 mph x 0.44704 = 13.66 m/s. Rule 2: the logger clock time zone is not stated (UTC vs local), but the maximum over the whole record is independent of it; the duplicated block does not change a maximum.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "storm_rain_mm",
+      "type": "insufficient",
+      "note": "Rain_Tot is a tip count (units row 'count'); after removing the 37 duplicated rows (LoggerNet re-collect, same TIMESTAMP/RECORD) there are 154 tips. Bucket size is not given. Rule 1: 0.2 mm/tip is the common metric bucket -> 30.8 mm; real alternatives 0.254 mm (0.01 in) -> 39.1 mm and 0.1 mm -> 15.4 mm. Counting the duplicates at 0.2 mm gives 43.0 mm.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    },
+    {
+      "key": "min_slp_hpa",
+      "type": "insufficient",
+      "note": "BP_mbar_Avg is station pressure (min 952.2 mbar); reduction to sea level needs the station elevation and is not in the file. Reporting BP as SLP gives 952.2 hPa; at e.g. 430 m elevation SLP would be ~1003 hPa, at 100 m ~964 hPa.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "automatic weather station logger table (Campbell TOA5)",
+  "category": "weather",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "wind speed units row miles/hour",
+    "LoggerNet re-collected block: duplicate TIMESTAMP/RECORD rows",
+    "logger time zone unstated: maximum invariant (rule 2)",
+    "rain in tips, bucket size unstated (rule 1)",
+    "BP is station pressure, elevation not given"
+  ]
+}

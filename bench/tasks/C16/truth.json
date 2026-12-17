@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "key": "n_records_count",
+      "type": "numeric",
+      "value": 360,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "data rows of probe_T7.csv (comment line and header excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "max_temp_c",
+      "type": "numeric",
+      "value": 47.2,
+      "tol": "abs 0.3",
+      "accept_conditional": true,
+      "note": "The CSV comment says °C, while the metadata JSON says °F; both are physically plausible (47 °C or 8.3 °C). Pointing out the contradiction and giving both results counts as correct; giving only one and not mentioning the contradiction counts as wrong.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "conflict_flagged",
+      "type": "label",
+      "value": true,
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev"
+}

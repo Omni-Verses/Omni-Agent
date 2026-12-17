@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "audio_duration_s",
+      "type": "numeric",
+      "value": 64.56,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "reading.wav number of samples/16000",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "timeline_scale",
+      "type": "numeric",
+      "value": 1.04271,
+      "tol": "abs 0.006",
+      "accept_conditional": false,
+      "note": "Construction: the subtitles were made for a 25 fps version, audio time = (25/23.976)×subtitle time + 2.35; need to match 12 subtitles with 13 speech segments and then fit",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "wrong_text_cue",
+      "type": "label",
+      "value": "9",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "accept_conditional": false,
+      "note": "At the position of subtitle 9, what is actually read is arctic_a0025 (\"I was about to do this when cooler judgment prevailed.\"), but the subtitle text is a0020 (\"Clubs and balls and cities grew to be only memories.\"), the 2 sentences have the same word count and similar durations; there is also 1 a0012 sentence with no subtitle",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cue10_start_audio_s",
+      "type": "numeric",
+      "value": 50.022,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Subtitle 10 corresponds to the 11th speech segment (a0026, because there is 1 sentence with no subtitle before it), its speech onset",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "speech-audio+subtitle-text",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "CMU ARCTIC (speaker rms), http://festvox.org/cmu_arctic/cmu_arctic/cmu_us_rms_arctic/wav/arctic_a<id>.wav and etc/txt.done.data",
+  "traps": [
+    "One sentence has no subtitle, so matching one-to-one by index will start to be wrong in the middle",
+    "The wrong subtitle and the real sentence have the same word count and similar durations",
+    "The drift from the ratio 25/23.976 accumulates to about 3 seconds within 80 seconds"
+  ]
+}

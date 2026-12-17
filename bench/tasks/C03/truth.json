@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "key": "ticks_per_quarter",
+      "type": "numeric",
+      "value": 480,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "MThd division field (metrical time, ticks per quarter note)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "note_count",
+      "type": "numeric",
+      "value": 48,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of note-on events with velocity > 0 over all tracks (running status handled)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 25.44,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "highest_note",
+      "type": "label",
+      "value": "C6",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "audio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "There is a tempo change in the middle (120 → 160 BPM)",
+    "There is no MIDI library in the environment; it needs to be parsed according to the specification"
+  ]
+}

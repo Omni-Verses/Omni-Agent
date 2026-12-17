@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "png_bit_depth",
+      "type": "numeric",
+      "value": 16,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PNG IHDR bit depth (grayscale 16-bit)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "temp_r120_c160_c",
+      "type": "numeric",
+      "value": 22.65,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "counts at row 120, column 160 (0-based) x 0.04 K - 273.15",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_temp_c",
+      "type": "numeric",
+      "value": 62.7,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "image",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The 16-bit PNG stores counts; the calibration is in Kelvin"
+  ]
+}

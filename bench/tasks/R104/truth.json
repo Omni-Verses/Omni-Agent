@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "vehicle_type",
+      "type": "label",
+      "value": "ambulance",
+      "choices": [
+        "ambulance",
+        "police car",
+        "fire truck",
+        "bus",
+        "taxi"
+      ],
+      "accept_conditional": false,
+      "note": "Frames viewed: van with 'AMBULANCE' / 'ST JOHN' livery and light bar approaching in the centre lane (also stated in the source description).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "sweep_period_s",
+      "type": "numeric",
+      "value": 0.313,
+      "tol": "abs 0.03",
+      "accept_conditional": false,
+      "note": "Programmatic: strongest spectral peak in 500-2000 Hz per 1024-sample window (hop 64), autocorrelation of that track over ~10 sweeps; spectrogram inspected (clean triangular sweep).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_fundamental_hz",
+      "type": "numeric",
+      "value": 1557,
+      "tol": "abs 100",
+      "accept_conditional": false,
+      "note": "Median over sweep cycles of the maximum of the tracked fundamental (lowest harmonic of the sweep, about 650-1550 Hz).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "siren_mode",
+      "type": "label",
+      "value": "yelp",
+      "choices": [
+        "wail",
+        "yelp",
+        "hi-lo",
+        "continuous long blast"
+      ],
+      "accept_conditional": false,
+      "note": "A fast continuous up-down sweep at about 3 cycles per second is a yelp; wail sweeps take seconds, hi-lo alternates two steady tones.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "video+audio",
+  "category": "video",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Wikimedia Commons, File:St John ambulance, Dunedin, New Zealand.ogv (Benchill, CC BY-SA 3.0), https://upload.wikimedia.org/wikipedia/commons/c/c4/St_John_ambulance%2C_Dunedin%2C_New_Zealand.ogv",
+  "traps": [
+    "The audio track sample rate is only 22.05 kHz",
+    "The harmonics are also sweeping; the highest frequency should be read from the fundamental frequency (the lowest line)",
+    "The ogv container originally also had a skeleton data stream (removed)"
+  ]
+}

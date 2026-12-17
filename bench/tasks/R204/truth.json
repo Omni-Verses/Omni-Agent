@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "horizontal_unit",
+      "type": "label",
+      "value": "feet",
+      "choices": [
+        "meters",
+        "feet",
+        "degrees",
+        "cm",
+        "km"
+      ],
+      "accept_conditional": false,
+      "note": "WKT in VLR 2112: UNIT[\"foot\",0.3048] (international foot).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ground_point_count",
+      "type": "numeric",
+      "value": 26107,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Count of classification == 2 (ASPRS ground) in point format 3 records.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "north_area_label",
+      "type": "label",
+      "value": "water surface",
+      "choices": [
+        "water surface",
+        "building complex",
+        "parking lot",
+        "farmland",
+        "forest",
+        "road"
+      ],
+      "accept_conditional": false,
+      "note": "Northern strip has very sparse returns with median intensity 5 vs 107 overall, flat elevation, dark RGB, crossed by a narrow linear structure (footbridge): the river; consistent with the known Autzen site on the Willamette River.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "tallest_tree_m",
+      "type": "numeric",
+      "value": 33.1,
+      "tol": "abs 2.0",
+      "accept_conditional": false,
+      "note": "Height above ground = Z - linear interpolation of class-2 ground points (scipy griddata) at the same XY; max over non-ground points, converted ft -> m (x0.3048). Top point lies in a tree crown on the north bank.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "airborne LiDAR (LAS 1.2, format 3)",
+  "category": "3d",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "PDAL test data autzen_trim.las (https://raw.githubusercontent.com/PDAL/PDAL/master/test/data/las/autzen_trim.las)",
+  "traps": [
+    "The coordinate unit is feet, not meters",
+    "The elevation is also in feet",
+    "Use the ground points as the reference, not the global lowest point"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "resolution",
+      "type": "label",
+      "value": "1920x1080",
+      "choices": [
+        "1920x1080",
+        "1280x720",
+        "3840x2160",
+        "1080x1920"
+      ],
+      "accept_conditional": false,
+      "note": "ffprobe width/height.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "toy_order",
+      "type": "label",
+      "value": [
+        "yellow duck-shaped push toy",
+        "roly-poly clown",
+        "large colorful ball on the left side of the table"
+      ],
+      "choices": [
+        "yellow duck-shaped push toy",
+        "roly-poly clown",
+        "large colorful ball on the left side of the table",
+        "doll on the car",
+        "small white ball",
+        "red toy telephone"
+      ],
+      "accept_conditional": false,
+      "note": "Visual check of every 5th frame and full sheets: frames 0-25 hand on the duck push-toy, frames ~30-85 hand on the roly-poly clown (it rocks), frames ~90-108 reaching for the ball, ball lifted ~frame 109 and held to the end. No other toy touched. Ordered list must match exactly.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pickup_time_s",
+      "type": "time",
+      "value": 4.4,
+      "tol": "abs 0.4",
+      "accept_conditional": false,
+      "note": "Frame-by-frame (every 2nd frame, 96-126): ball still on its stand at frame 106, rising at frames 108-110 (t = 4.32-4.40 s at 25 fps). Value in seconds from video start.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "holding_duration_s",
+      "type": "numeric",
+      "value": 2.2,
+      "tol": "abs 0.4",
+      "accept_conditional": false,
+      "note": "Video duration 6.60 s (165 frames / 25 fps) minus pickup time 4.4 s.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "video",
+  "category": "video",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "opencv_extra test data testdata/cv/video/1920x1080.avi, https://raw.githubusercontent.com/opencv/opencv_extra/5.x/testdata/cv/video/1920x1080.avi",
+  "traps": [
+    "After the roly-poly clown is touched, it rocks on its own; do not count the rocking as a second touch.",
+    "The large colorful ball is initially placed on a small base."
+  ]
+}

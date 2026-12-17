@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "key": "n_items_count",
+      "type": "numeric",
+      "value": 14,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of product rows (td.price cells) in the table",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_price_usd",
+      "type": "numeric",
+      "value": 164.9,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "document",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Some prices are in pounds; the exchange rate is written in the footer"
+  ]
+}

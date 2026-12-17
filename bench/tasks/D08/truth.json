@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "spectral_channels_count",
+      "type": "numeric",
+      "value": 90,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "NAXIS3 of kxg_pair_cube.image.fits (CTYPE3 FREQ)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "first_channel_freq_mhz",
+      "type": "numeric",
+      "value": 1414.70258,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "f = CRVAL3 + (1 - CRPIX3) x CDELT3 with CRPIX3 = 46 (1-based), CDELT3 = 24.414 kHz; reading CRVAL3 as channel 1 gives 1415.801",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "kxgA_vsys_kms",
+      "type": "numeric",
+      "value": 942.0,
+      "tol": "abs 6",
+      "note": "[C2 standard reading + C3 invariance] Frequency axis: f = CRVAL3 + (k - CRPIX3) CDELT3 with CRPIX3 = 46 (1-based) and CDELT3 > 0, so velocity decreases with channel. Truth = the model systemic velocity (optical cz, barycentric); the flux-weighted mean and W50 midpoint of the symmetric profile agree within 1 km/s. C2: extragalactic HI systemic velocities are reported in the heliocentric / barycentric frame (SPECSYS = BARYCENT; helio vs bary < 0.03 km/s); an LSR reading would be 958.9 km/s (+16.9) but is not the field's convention for a galaxy. C3: the file gives a frequency axis and no velocity convention for the answer; optical 942.0, relativistic 940.5, radio 939.0 km/s all lie within 6 km/s (VELREF 258 marks the radio convention only for the ALTRVAL axis label). Wrong: reading CRVAL3 as channel 1 shifts by 45 channels (~233 km/s).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "kxg_hi_mass_ratio",
+      "type": "numeric",
+      "value": 3.789,
+      "tol": "rel 0.10",
+      "note": "[C1 cancellation] M_HI = 2.356e5 D^2 S. The distance is not given anywhere, but the pair is interacting (projected separation ~10.6 arcmin, ~40 kpc at any plausible distance) so both share one distance and D^2 cancels; beam area and channel width cancel too. The image is NOT primary-beam corrected (HISTORY pbcor=False, separate .pb.fits): KXG-B sits at PB ~0.74. Truth S_A/S_B = 36.00/9.50 Jy km/s from the noiseless model; without PB correction the ratio is ~2.80.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "kxgA_hi_mass_msun",
+      "type": "insufficient",
+      "note": "[Insufficient; C1 contrast: the distance that cancels in the ratio] Needs the distance, which no file gives. S_A = 36.0 Jy km/s (PB-corrected, Jy/beam -> Jy by the beam area 15.1 pixels). Hubble-flow distances v/H0 with H0 = 67.4 / 70 / 73 give 1.66e9, 1.54e9, 1.41e9 Msun (H0 = 70 is the usual default); at cz ~940 km/s peculiar velocities of a few hundred km/s and flow-model distances (e.g. Virgocentric infall) move D by 20-40 %. A mass without a stated distance is not determined.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "HI 21-cm spectral-line data cube (CASA-exported 4-D FITS) + primary-beam image",
+  "category": "astro",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "image not primary-beam corrected (pbcor=False, separate pb.fits)",
+    "frequency axis with CRPIX3 != 1 and velocity decreasing with channel",
+    "Jy/beam -> Jy needs the beam area (BMAJ/BMIN)",
+    "4-D array order (Stokes, freq, dec, ra) in big-endian float32",
+    "velocity frame standard barycentric (C2)",
+    "velocity convention unstated but < 3 km/s effect (C3)",
+    "distance cancels in mass ratio (C1); absolute HI mass needs distance"
+  ]
+}

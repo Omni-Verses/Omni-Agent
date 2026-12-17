@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "crs_epsg",
+      "type": "numeric",
+      "value": 32612,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ProjectedCSTypeGeoKey (3072) in the GeoTIFF: WGS 84 / UTM 12N.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "nir_reflectance_r650_c650",
+      "type": "numeric",
+      "value": 0.217,
+      "tol": "abs 0.003",
+      "accept_conditional": false,
+      "note": "B08 DN at [650,650] (vegetated land) converted with BOA_ADD_OFFSET (-1000) and BOA_QUANTIFICATION_VALUE (10000) from product_metadata.xml (baseline 05.11). Ignoring the offset gives +0.1.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "water_area_km2",
+      "type": "numeric",
+      "value": 10.517,
+      "tol": "rel 0.05",
+      "accept_conditional": false,
+      "note": "Count of valid pixels with NDWI > 0 times 100 m2. Robust: thresholds -0.1..0.2 give 10.2-10.7 km2; reservoir is cut by the east edge.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ndvi_nonwater_mean",
+      "type": "numeric",
+      "value": 0.646,
+      "tol": "abs 0.03",
+      "accept_conditional": false,
+      "note": "Mean NDVI over valid pixels with NDWI <= 0 using offset-corrected reflectance; 48 nodata pixels (DN 0) excluded. Without the -1000 offset the mean would be 0.416 (trap).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "multispectral satellite image (GeoTIFF uint16, 4 bands, UTM) + product metadata XML",
+  "category": "remote_sensing",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Copernicus Sentinel-2 L2A via Microsoft Planetary Computer, item S2B_MSIL2A_20240728T181919_R127_T12TVL_20240728T215925 (Pineview Reservoir area, Utah). Crop: https://planetarycomputer.microsoft.com/api/data/v1/item/crop/427300,4564500,435300,4572500.tif?collection=sentinel-2-l2a&item=S2B_MSIL2A_20240728T181919_R127_T12TVL_20240728T215925&assets=B02&assets=B03&assets=B04&assets=B08&coord_crs=epsg:32612&dst_crs=epsg:32612 ; metadata: https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/12/T/VL/2024/07/28/S2B_MSIL2A_20240728T181919_N0511_R127_T12TVL_20240728T215925.SAFE/MTD_MSIL2A.xml (SAS token from https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-2-l2a). Transform: native 10 m grid crop (no resampling), alpha band dropped, rewritten as deflate GeoTIFF with band descriptions and nodata=0; MTD_MSIL2A.xml renamed.",
+  "traps": [
+    "L2A processing baseline >= 04.00 has BOA_ADD_OFFSET = -1000",
+    "DN = 0 is no data"
+  ]
+}

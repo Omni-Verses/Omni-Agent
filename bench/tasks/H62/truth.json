@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "mesh_e_extent_m",
+      "type": "numeric",
+      "value": 1250.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Mesh line 3 (easting widths, n*w notation): 100 75 50 32*25 50 75 100 = 1250 m.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_contrast_gcc",
+      "type": "numeric",
+      "value": 0.36686,
+      "tol": "abs 0.0005",
+      "accept_conditional": false,
+      "note": "Maximum of the model file excluding air cells (-99999): 0.36686.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "drill_depth_to_0p2_m",
+      "type": "numeric",
+      "value": 87.9,
+      "tol": "abs 15",
+      "note": "Collar falls in cell iE=18, iN=18 (padding widths 100/75/50 m, n*w notation). Model order: z fastest top->bottom, then E, then N; first cell >= 0.2 g/cc is z-cell 15 with top at 1265.0 m; collar 1352.9 m -> 87.9 m. Tolerance covers cell-top vs cell-centre picking (cells 10-15 m). From the mesh top (Z0 1420) it would be 155.0 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "excess_mass_mt",
+      "type": "numeric",
+      "value": 1.798,
+      "tol": "rel 0.06",
+      "note": "Sum of contrast x 1000 kg/m3 x true cell volume over active cells with contrast >= 0.1: 1.798 Mt (1 Mt = 1e9 kg). Rule 2: the host-rock density is not given, but excess mass depends only on the contrast. Uniform core-cell volume (25x25x10 m) badly underestimates (deep cells 25-75 m thick).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ore_tonnage_mt",
+      "type": "insufficient",
+      "note": "The cutoff is an absolute density (2.90 g/cc) and tonnage needs absolute density = host density + contrast; the model is a contrast and the host (reference) density is not given. Rule 1: host 2.67 (common default) -> contrast >= 0.23, 3.147 Mm3, 9.33 Mt; host 2.60 -> 1.366 Mm3, 4.00 Mt; host 2.75 -> 5.925 Mm3, 17.74 Mt. Treating the contrast as absolute density selects 0 cells.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "3-D gravity inversion density-contrast model (UBC-GIF mesh + model files)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "mesh origin = top-south-west corner; compact n*w widths with padding cells (non-uniform E/N/Z)",
+    "model order z fastest (top->bottom), then easting, then northing",
+    "air cells -99999 above topography",
+    "depth from collar elevation, not from mesh top",
+    "excess mass needs true (non-uniform) cell volumes; host density not given: excess mass invariant (rule 2)",
+    "ore tonnage at an absolute-density cutoff needs host density (contrast model, rule 1)"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "earliest_p_record",
+      "type": "label",
+      "value": "rec_2",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "From P picks on the four records (AIC, 2-20 Hz, HHZ).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy",
+      "choices": [
+        "rec_1",
+        "rec_2",
+        "rec_3",
+        "rec_4"
+      ]
+    },
+    {
+      "key": "p_arrival_rec3_time",
+      "type": "time",
+      "value": "2024-07-29T05:29:27.890",
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Visual onset on HHZ cross-checked with AIC picker; verify() re-runs the picker.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "record_station_mapping",
+      "type": "label",
+      "value": "rec_1=UU.MTPU; rec_2=UU.SZCU; rec_3=UU.TCRU; rec_4=UU.KNB",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "Known from construction (rec files are shuffled copies of UU.MTPU/SZCU/TCRU/KNB loc 01). Uniquely recoverable: P-arrival order equals hypocentral-distance order (31.6, 54.3, 88.5, 132.6 km).",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "vp_km_s",
+      "type": "numeric",
+      "value": 6.1,
+      "tol": "rel 0.12",
+      "accept_conditional": false,
+      "note": "Least-squares slope of P arrival time vs hypocentral distance (epicentral distance from event.txt and stations.csv, depth 19.57 km), using the four AIC picks.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "multi-station seismic waveforms (4 x miniSEED) + station table + catalogue entry",
+  "category": "combo",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "EarthScope/IRIS FDSN dataselect UU.{SZCU,KNB,MTPU,TCRU}.01.HH? https://service.iris.edu/fdsnws/dataselect/1/query?net=UU&sta={sta}&loc=01&cha=HH%3F&starttime=2024-07-29T05:28:35&endtime=2024-07-29T05:31:35 ; station metadata https://service.iris.edu/fdsnws/station/1/query?net=UU&sta=SZCU,KNB,MTPU,TCRU&loc=01&cha=HH%3F&starttime=2024-07-29T05:28:35&endtime=2024-07-29T05:31:35&level=response ; event USGS ComCat uu80076711 https://earthquake.usgs.gov/fdsnws/event/1/query?format=text&eventid=uu80076711 . Transform: four records renamed rec_1..rec_4 in shuffled order, network/station/location codes replaced by XX.RXX; station table (codes+coords) and event.txt written from the services.",
+  "traps": [
+    "The correspondence between filenames and stations has been shuffled, so the arrival-time order must be aligned with the distances",
+    "The velocity fit should use hypocentral distance rather than epicentral distance"
+  ]
+}

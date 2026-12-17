@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "key": "point_count",
+      "type": "numeric",
+      "value": 18739,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PLY header vertex count.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "car_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "KITTI labels inside the kept region: Car at 11.7 m (600 pts), Car 29.2 m (148 pts), Car 31.1 m (92 pts); the 4th labelled car (69.6 m, 2 pts) and unlabelled cars beyond 60 m are cropped out by the 50 m range. No DontCare regions in this frame. Checked against the camera image.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "nearest_road_user",
+      "type": "label",
+      "value": "bicyclist",
+      "choices": [
+        "car",
+        "bicyclist",
+        "pedestrian",
+        "van",
+        "truck",
+        "motorcyclist"
+      ],
+      "accept_conditional": false,
+      "note": "Nearest labelled object: Cyclist, box centre 9.5 m / nearest LiDAR return 8.5 m (455 pts); next is the parked car on the left, box centre 11.7 m / nearest return 9.2 m. Both criteria give the cyclist.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pedestrian_distance_m",
+      "type": "numeric",
+      "value": 19.0,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "Pedestrian 3D box centre in the velodyne frame (np.float64(18.52), np.float64(-4.43), np.float64(-0.41)) -> horizontal range 19.04 m (97 pts on the right sidewalk next to a tree trunk).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "3d (vehicle LiDAR point cloud, PLY)",
+  "category": "3d",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "KITTI object detection benchmark, training frame 004483 (velodyne, calib, label_2); https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_velodyne.zip",
+  "transform": "points projected with calib (R0_rect, Tr_velo_to_cam, P2) and kept if inside the 1242x375 left colour image and within 50 m horizontal range; written as binary PLY x,y,z,intensity.",
+  "traps": [
+    "narrow street with walls and parked objects",
+    "tree trunk next to the pedestrian",
+    "cyclist right beside a parked car"
+  ]
+}

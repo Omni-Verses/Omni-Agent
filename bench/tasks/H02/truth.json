@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 48000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "WAVE_FORMAT_EXTENSIBLE fmt chunk: 4 channels, 48000 Hz, 16 bit",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "ch1_frame48000_raw",
+      "type": "numeric",
+      "value": 1095,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "int16 little-endian interleaved frames after the data chunk header; channel 1 (file order) of frame index 48000",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "src_azimuth_deg",
+      "type": "numeric",
+      "value": -62.0,
+      "tol": "abs 5",
+      "note": ".amb = WAVE_FORMAT_EXTENSIBLE with SubFormat {00000001-0721-11D3-8644-C8C1CA000000} (AMB B-format PCM): FuMa W,X,Y,Z.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "src_elevation_deg",
+      "type": "numeric",
+      "value": 24.0,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "spatial_audio_foa",
+  "category": "audio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    ".amb SubFormat GUID means FuMa order W,X,Y,Z (W -3 dB); AmbiX (W,Y,Z,X) reading gives ~(+47, -54) deg"
+  ]
+}

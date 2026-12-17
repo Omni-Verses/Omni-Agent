@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "key": "responding_ecus_count",
+      "type": "numeric",
+      "value": 2,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "distinct CAN response IDs in the log (ATH1 headers): 7E8 and 7E9",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_engine_rpm",
+      "type": "numeric",
+      "value": 741.5,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "first 7E8 single-frame '41 0C A B' response: (256 A + B) / 4 = 0x0B96 / 4 = 741.5",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "dtc",
+      "type": "label",
+      "value": "P0128",
+      "choices": [
+        "P0128",
+        "P0101",
+        "P0118",
+        "P0300",
+        "none"
+      ],
+      "note": "CAN mode 03 response 43 01 01 28: first byte after 43 is the DTC count (ISO 15765-4); reading without it gives P0101",
+      "accept_conditional": false,
+      "tol": null,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_coolant_c",
+      "type": "numeric",
+      "value": 89,
+      "tol": "abs 1",
+      "note": "PID 05 = A-40; after t=240s coolant arrives in the consecutive frame (21 05 xx ...) of multi-PID responses; single-frame '41 05' lines only reach 56 C",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "fuel_l_per_100km",
+      "type": "insufficient",
+      "note": "No MAF (PID 10) or fuel-rate (PID 5E) data; only RPM, MAP, IAT, speed. Speed-density needs engine displacement and VE, and fuel type/density. Gasoline, VE 0.85, AFR 14.7, 0.745 kg/L gives {'1.4L': 6.83, '2.0L': 9.76, '3.0L': 14.64} for the assumed displacements; distance 16.74 km.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "OBD-II ELM327 log (SAE J1979 over ISO 15765-4)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "In a CAN mode 03 response, the first byte is the number of fault codes",
+    "After switching to multi-PID requests, the coolant byte is in the ISO-TP consecutive frame; A-40",
+    "No MAF; fuel consumption requires displacement"
+  ]
+}

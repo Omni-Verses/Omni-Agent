@@ -1,0 +1,30 @@
+{
+  "axis0_direction": {
+    "value": "左",
+    "choices": [
+      "左",
+      "右",
+      "前",
+      "后",
+      "上",
+      "下"
+    ]
+  },
+  "lesion_hemisphere": {
+    "value": "左侧",
+    "choices": [
+      "左侧",
+      "右侧",
+      "双侧"
+    ]
+  },
+  "vascular_territory": {
+    "value": "大脑中动脉",
+    "choices": [
+      "大脑前动脉",
+      "大脑中动脉",
+      "大脑后动脉",
+      "椎基底动脉"
+    ]
+  }
+}

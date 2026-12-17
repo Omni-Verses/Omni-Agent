@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "key": "scan_point_count",
+      "type": "numeric",
+      "value": 250000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of vertices in fountain_scan.ply",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "pose_P1_photo",
+      "type": "label",
+      "value": "photo_4.jpg",
+      "choices": [
+        "photo_1.jpg",
+        "photo_2.jpg",
+        "photo_3.jpg",
+        "photo_4.jpg"
+      ],
+      "accept_conditional": false,
+      "note": "Construction: P1 = pose at trajectory frame 20, whose RGB frame was renamed photo_4.jpg; checked visually with rendered depth maps. verify enumerates the 24 correspondences using multi-view photometric consistency (brightness correlation for the same scan point across photos) for cross-checking",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pose_P3_photo",
+      "type": "label",
+      "value": "photo_2.jpg",
+      "choices": [
+        "photo_1.jpg",
+        "photo_2.jpg",
+        "photo_3.jpg",
+        "photo_4.jpg"
+      ],
+      "accept_conditional": false,
+      "note": "Construction: P3 = pose at trajectory frame 32 (photo_2.jpg)",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "photo4_camera_to_nearest_point_m",
+      "type": "numeric",
+      "value": 0.652,
+      "tol": "rel 0.1",
+      "accept_conditional": false,
+      "note": "photo_4 corresponds to P1; distance from P1 optical center to the nearest point in the point cloud (KD tree)",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "3d-pointcloud+image+pose",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Open3D sample data \"SampleFountainRGBDImages\" (fountain scene, Zhou & Koltun color-map optimization data): https://github.com/isl-org/open3d_downloads/releases/download/20220201-data/SampleFountainRGBDImages.zip",
+  "traps": [
+    "The photos and point cloud have no color to compare; only geometry/outline can be compared",
+    "All 4 poses face the same fountain, with viewing angles differing by 20–60°",
+    "There is slight registration error between the original color and depth data"
+  ]
+}

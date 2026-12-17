@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "eeg_fs_hz",
+      "type": "numeric",
+      "value": 160.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "EDF signal header: 9760 samples over 61 records of 1 s -> 160 Hz, all 64 channels",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "oz_sample160_uv",
+      "type": "numeric",
+      "value": -94.0,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "rec_B.edf channel 'Oz..', sample index 160, digital->physical by the EDF header (1 uV/LSB)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "eyes_closed",
+      "type": "label",
+      "value": "rec_A.edf",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "",
+      "choices": [
+        "rec_A.edf",
+        "rec_B.edf"
+      ],
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "alpha_ratio",
+      "type": "numeric",
+      "value": 16.74,
+      "tol": "rel 0.5",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": "PhysioNet EEGMMIDB S001 R01 (eyes open) / R02 (eyes closed)",
+  "traps": [
+    "Channel names include dots (O1.. Oz.. O2..)",
+    "Need to compare across files"
+  ]
+}

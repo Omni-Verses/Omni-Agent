@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "image_width_px",
+      "type": "numeric",
+      "value": 1024,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "All four PNGs are 1024x1024 8-bit grayscale.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "pneumothorax_image",
+      "type": "label",
+      "value": "B",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "None"
+      ],
+      "accept_conditional": false,
+      "note": "Dataset finding labels + radiologist boxes: A=00026261_001 Mass bbox(x,y,w,h)=(196.27, 281.35, 237.8, 238.93) -> patient right; B=00028861_009 Pneumothorax bbox(x,y,w,h)=(581.89, 47.68, 291.49, 300.16) -> patient left; C=00013337_000 Effusion bbox(x,y,w,h)=(61.77, 314.24, 277.4, 448.61) -> patient right; D=00012374_000 Nodule bbox(x,y,w,h)=(655.58, 256.81, 82.35, 80.19) -> patient left. B: left apical pneumothorax, subtle pleural line.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "nodule_image",
+      "type": "label",
+      "value": "D",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "None"
+      ],
+      "accept_conditional": false,
+      "note": "D: single 82x80 px nodule box in the left upper zone (radiologist bbox). A is a larger mass (238 px box).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "left_side_count",
+      "type": "numeric",
+      "value": 2,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Patient side from bbox centre x (image right = patient left on PA films; the \"L\" markers on A and D confirm): A right (cx 315), B left (cx 728), C right (cx 200), D left (cx 697) -> 2.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "image (chest radiographs, 4 files)",
+  "category": "medical",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "NIH ChestX-ray14 with BBox_List_2017 annotations, via HF timm/nih-chest-xray-14 (test split parquet, row groups read by range request): 00026261_001, 00028861_009, 00013337_000, 00012374_000",
+  "transform": "JPEG bytes from the mirror decoded and re-saved as 8-bit grayscale PNG, neutral names; no overlays.",
+  "traps": [
+    "patient left = image right",
+    "pneumothorax in B is subtle (no large lucency)",
+    "mass vs nodule size",
+    "effusion in C is obvious but on the patient right"
+  ]
+}

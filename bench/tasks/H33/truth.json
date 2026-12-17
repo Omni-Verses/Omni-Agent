@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "voxel_size_a",
+      "type": "numeric",
+      "value": 1.06,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "MRC2014 header: CELLA 254.4 A / MX 240 = 1.06 A per voxel (MX differs from the box size NX).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "x_grid_count",
+      "type": "numeric",
+      "value": 84,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "NC,NR,NS = 96,84,90 with MAPC,MAPR,MAPS = 2,1,3: rows run along X, so the box has 84 points along X (96 along Y, 90 along Z).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "zn_peak_offset_a",
+      "type": "numeric",
+      "value": 1.245,
+      "tol": "abs 0.3",
+      "note": "Data start at 1024 + NSYMBT(80); MAPC/MAPR/MAPS = 2,1,3 (file order [z][x][y]); voxel = CELLA/MX = 254.4/240 = 1.06 A; world coordinate = (index + N*START along that axis) * voxel. Max voxel sits exactly on a grid point. Rule 2: MRC2014 leaves it to software whether the sub-box origin comes from ORIGIN (Chimera/ChimeraX) or N*START (CCP4/Coot/RELION); here ORIGIN = N*START*voxel = (82.68, 76.32, 79.50) A, so both conventions give the same answer.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "volume_nm3",
+      "type": "numeric",
+      "value": 68.97,
+      "tol": "rel 0.03",
+      "note": "57906 voxels > 0.42, voxel 1.06 A (CELLA/MX, MX=240 != NX); no noise voxels exceed the threshold outside the particle.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "resolution_a",
+      "type": "insufficient",
+      "note": "Resolution needs two independent half maps (FSC=0.143) or a reported value; only one post-processed map is given and the header has none. Readings an agent might give: Nyquist 2*1.06 = 2.12 A (a bound, not the resolution); spectral fall-off guesses. The simulated map was blurred with a 1.45 A Gaussian (roughly 3.5-4 A equivalent).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "cryo-EM density map (MRC2014)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "NSYMBT=80 extended header (CCP4 symop) -> data offset 1104",
+    "MAPC/MAPR/MAPS = 2,1,3",
+    "voxel = CELLA/MX with MX=240 != N",
+    "sub-box start offsets (NCSTART/NRSTART/NSSTART) needed for model coordinates",
+    "resolution not determinable from one map"
+  ]
+}

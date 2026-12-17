@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "missing_records_count",
+      "type": "numeric",
+      "value": 95,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Rows with qc = 9 (missing, -99.999): 95.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "level_20260120_1200_m",
+      "type": "numeric",
+      "value": 6.192,
+      "tol": "abs 0.002",
+      "accept_conditional": false,
+      "note": "2026-01-20 12:00 distance_m 3.650; sensor reference 9.842 m above gauge zero -> water level 9.842 - 3.650 = 6.192 m.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "m2_amplitude_cm",
+      "type": "numeric",
+      "value": 111.9,
+      "tol": "rel 0.05",
+      "note": "Level = 9.842 m - distance (header: sensor measures distance down to water). Exclude qc 9 (-99.999) and qc 1 (7 vessel-echo spikes, +1.4..2.6 m). Least-squares harmonic fit of M2,S2,N2,K1,O1,Q1,M4,MS4 over the 40-day record: H(M2) = 111.9 cm (nodal factor f = 0.965; without nodal correction 108.1 cm, both inside tolerance). Half of the total range is 246 cm. Rule 2: independent of the clock time zone.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_surge_cm",
+      "type": "numeric",
+      "value": 75.3,
+      "tol": "abs 10",
+      "note": "Residual = level - harmonic prediction (same fit), 1-h running mean, maximum 75.3 cm; the peak falls near low water. Reading distance as level gives 36 cm (the later set-down); keeping the suspect spikes gives ~2 m; max level - mean level is 252 cm. Rule 2: the clock time zone is not stated, but the surge height does not depend on it.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "m2_greenwich_phase_deg",
+      "type": "insufficient",
+      "note": "The Greenwich phase lag is referred to UTC; the time stamps carry no time zone. Rule 1: reading the clock as UTC (oceanographic default) gives G = 318.9 deg; as Beijing time (UTC+8, common for Chinese port gauges) G = 87.0 deg; every hour of offset moves G by 29 deg. The tide record itself cannot pin the offset.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "harbour tide gauge (pier radar, distance-to-water, 6-min CSV export with QC flags)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "sensor reports distance to water: level = reference elevation - distance (sign flips tide and surge)",
+    "QC 9 missing (-99.999) and QC 1 vessel-echo spikes (+2 m)",
+    "M2 amplitude needs harmonic analysis; nodal correction within tolerance",
+    "peak surge near low water, not at the highest level; clock time zone irrelevant (rule 2)",
+    "Greenwich phase needs the clock time zone: UTC vs UTC+8 (rule 1)"
+  ]
+}

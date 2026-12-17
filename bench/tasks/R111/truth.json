@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 96000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "AIFF COMM chunk (24-bit, 2 ch).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "note_count",
+      "type": "numeric",
+      "value": 12,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Iowa MIS file label C4B4 = chromatic C4..B4 (12 notes); energy segments (peak-30 dB, >=0.1 s) find 12 strikes.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_note_f0_hz",
+      "type": "numeric",
+      "value": 263.9,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "note": "Spectral peak in 200-600 Hz of 0.8 s after the first onset; label C4 (261.6 Hz nominal, this marimba plays ~1% sharp).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "semitone_span",
+      "type": "numeric",
+      "value": 11,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Label C4..B4 = 11 semitones; measured 12*log2(f0 max / f0 min) rounded.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio",
+  "category": "audio",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "University of Iowa Musical Instrument Samples, Marimba.yarn.mf.C4B4.aif, https://theremin.music.uiowa.edu/sound%20files/MIS/Percussion/Marimba/Marimba.yarn.mf.C4B4.aif",
+  "traps": [
+    "96 kHz / 24-bit big-endian AIFF",
+    "Marimba overtones are not integer multiples (about 4 times and 10 times the fundamental), so the fundamental cannot be inferred from harmonic spacing"
+  ]
+}

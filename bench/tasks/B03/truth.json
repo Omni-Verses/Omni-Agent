@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "sampling_rate_hz",
+      "type": "numeric",
+      "value": 20.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "miniSEED (Steim2) trace header sampling rate, read with obspy",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "counts_at_36000",
+      "type": "numeric",
+      "value": 380343,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "decoded Steim2 integer sample tr.data[36000] (0-based) of the single trace",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "p_arrival_utc",
+      "type": "time",
+      "value": "2019-07-23T14:14:33.195082Z",
+      "tol": "abs 8 s",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "distance_deg",
+      "type": "numeric",
+      "value": 83.0,
+      "tol": "abs 2",
+      "accept_conditional": true,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_velocity_mps",
+      "type": "numeric",
+      "value": 0.0012,
+      "tol": "rel 0.3",
+      "note": "Unfiltered 1.40e-3, filtered with a passband of 0.02-8 Hz 0.98e-3, both are acceptable; using the remembered sensitivity 3.275e9 gives 0.79e-3 or smaller",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The station and time have been de-identified; use the sensitivity 1.84e9 given in the file. If relying on memory and using IU.ANMO's 3.275e9, the result will be wrong by a factor of 1.8"
+  ]
+}

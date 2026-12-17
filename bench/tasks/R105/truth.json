@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "frame_count",
+      "type": "numeric",
+      "value": 812,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe -count_frames.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "book_title",
+      "type": "label",
+      "value": "vision science",
+      "accept_conditional": false,
+      "note": "Read from frames 240-275 (t about 9.6-11 s) where the cover faces the camera: 'VISION SCIENCE', subtitle 'Photons to Phenomenology', author 'Stephen E. Palmer'. Case-insensitive match; subtitle optional.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "match": "contains"
+    },
+    {
+      "key": "hat_on_s",
+      "type": "time",
+      "value": 22.4,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Frame-by-frame 530-590: hat enters at the top right at frame ~551 (22.0 s), on the head from frame ~560 (22.4 s), adjusted with both hands until ~24.5 s. Seconds from video start.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "time_after_hat_s",
+      "type": "numeric",
+      "value": 10.08,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Duration 812/25 = 32.48 s minus 22.4 s.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "video",
+  "category": "video",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "opencv_extra tracking test data faceocc2.webm, https://raw.githubusercontent.com/opencv/opencv_extra/5.x/testdata/cv/tracking/faceocc2/data/faceocc2.webm",
+  "traps": [
+    "Grayscale, low resolution; the book title is only clearly visible for a few seconds when the book cover faces the camera",
+    "The book is raised several times and blocks the view; do not mistake the book for the hat"
+  ]
+}

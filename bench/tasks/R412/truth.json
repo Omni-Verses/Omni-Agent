@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "duration_a_s",
+      "type": "numeric",
+      "value": 10.166,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "121991 samples / 12000 Hz.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "bpfi_a_hz",
+      "type": "numeric",
+      "value": 162.1,
+      "tol": "rel 0.02",
+      "accept_conditional": false,
+      "note": "BPFI = n/2 * fr * (1 + d/D cos 0), fr = 1796 rpm / 60 (RPM variable in file A).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "fault_a",
+      "type": "label",
+      "value": "Outer race fault",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "Dataset label (CWRU 130.mat: outer race 0.007 in fault @6:00, drive end, 0 hp). Check: DE envelope spectrum (2-5 kHz band) PSD at BPFO 107.3 Hz = 137648 x the median 20-400 Hz PSD level, at 2xBPFO 46062 x; at BPFI only 15.4 x.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "choices": [
+        "Normal",
+        "Inner race fault",
+        "Outer race fault",
+        "Rolling element fault"
+      ]
+    },
+    {
+      "key": "fault_b",
+      "type": "label",
+      "value": "Inner race fault",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "Dataset label (CWRU 105.mat: inner race 0.007 in fault, drive end, 0 hp). Check: envelope PSD at BPFI 162.2 Hz = 7638 x the median 20-400 Hz level (2xBPFI 1345 x); at BPFO only 6.7 x.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "choices": [
+        "Normal",
+        "Inner race fault",
+        "Outer race fault",
+        "Rolling element fault"
+      ]
+    }
+  ],
+  "modality": "bearing vibration (MATLAB .mat, 3 accelerometer channels, 12 kHz)",
+  "category": "industrial",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Case Western Reserve University Bearing Data Center, 12k drive-end fault data: https://engineering.case.edu/sites/default/files/130.mat (-> bearing_A), https://engineering.case.edu/sites/default/files/105.mat (-> bearing_B). Transform: variables X130_*/X105_* renamed to DE_accel/FE_accel/BA_accel/RPM (the original names encode the record number and hence the label); samples unchanged.",
+  "traps": [
+    "The sampling rate is not in the file and must be taken from the value given in the question",
+    "An envelope spectrum, rather than the raw spectrum, is needed to identify the fault characteristic frequency"
+  ]
+}

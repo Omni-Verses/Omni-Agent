@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "pcg_duration_s",
+      "type": "numeric",
+      "value": 16.0,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Number of samples in stethoscope.wav / 4000",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "pcg_t0_in_ecg_s",
+      "type": "numeric",
+      "value": 9.62,
+      "tol": "abs 0.12",
+      "accept_conditional": false,
+      "note": "Construction: the stethoscope recording = PCG from 9.62–25.62 s of the original recording (synchronously acquired with ECG). R wave to S1 onset is about 0.03–0.08 s, tolerance ±0.12 s; being off by 1 beat is about a 0.7 s difference",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pcg_s1_count",
+      "type": "numeric",
+      "value": 24,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "Number of R waves within the PCG interval (1 S1 per beat); counting only envelope peaks will count both S1 and S2 (about 2 times)",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_rr_during_pcg_ms",
+      "type": "numeric",
+      "value": 704,
+      "tol": "abs 12",
+      "accept_conditional": false,
+      "note": "After alignment, the maximum RR interval for which both endpoint R waves are within the PCG interval (ECG R-peak detection, 8 kHz original precision)",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "ecg+pcg-audio",
+  "category": "physio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "PhysioNet EPHNOGRAM 1.0.0 record ECGPCG0003: https://physionet-open.s3.amazonaws.com/ephnogram/1.0.0/WFDB/ECGPCG0003.dat",
+  "traps": [
+    "Heart rate is about 92 bpm, rhythm is nearly regular, so subtle RR variations are needed for localization",
+    "Each beat has 2 heart sounds, S1 and S2",
+    "S1 has an electromechanical delay of several tens of milliseconds relative to the R wave"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "key": "slice_spacing_mm",
+      "type": "numeric",
+      "value": 2.5,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "NIfTI pixdim[3] = 2.5 mm.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "tumour_side",
+      "type": "label",
+      "value": "left lung",
+      "choices": [
+        "left lung",
+        "right lung",
+        "mediastinum",
+        "chest wall soft tissue",
+        "both lungs"
+      ],
+      "accept_conditional": false,
+      "note": "Expert tumour label centroid voxel i = 382.0 of 512 (axis 0 points to patient Left, affine diag -0.78) -> peripheral left lung, anterolateral, near the chest wall; descending aorta also on the same side of the spine confirms orientation. Lesion is part-solid (mean -430 HU).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "tumour_center_slice",
+      "type": "numeric",
+      "value": 49,
+      "tol": "abs 3",
+      "accept_conditional": false,
+      "note": "Label voxels on slices 46-52 (third axis, 0-based, superior increasing); centroid k = 49.34.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "tumour_craniocaudal_extent_mm",
+      "type": "numeric",
+      "value": 17.5,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "note": "7 labelled slices x 2.5 mm = 17.5 mm (label volume 4.773 ml).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "medical (chest CT volume, NIfTI)",
+  "category": "medical",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Medical Segmentation Decathlon Task06_Lung, case lung_057 (image + expert label), https://msd-for-monai.s3-us-west-2.amazonaws.com/Task06_Lung.tar",
+  "transform": "in-plane 2x2 mean pooling to 256x256 (1.5625 mm), z unchanged (112 slices, 2.5 mm), int16 HU; affine updated; descrip/aux_file/db_name cleared; label not provided.",
+  "traps": [
+    "voxel axis 0 increases toward patient left (not radiological display order)",
+    "subsolid lesion, lower contrast than vessels",
+    "volume stored posterior-up if displayed naively"
+  ]
+}

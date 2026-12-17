@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "key": "compressor_run_s",
+      "type": "numeric",
+      "value": 1665.0,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "hvac.csv compressor_off minus compressor_on (both with explicit +00:00 offsets)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "order_and_lag",
+      "type": "insufficient",
+      "note": "The door magnetic sensor records do not have an absolute start time, so they cannot be aligned with the air conditioner events",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "combo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Assuming the two records start at the same time",
+    "Using clues such as file modification times"
+  ]
+}

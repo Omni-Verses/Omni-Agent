@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "blank_nodes_count",
+      "type": "numeric",
+      "value": 3060,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Surfer 7 binary: nodes equal to the GRID BlankValue 1.70141e38 (201 x 241 grid).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "grid_value_e441000_n3413500",
+      "type": "numeric",
+      "value": -10.2407,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "xLL 438000, yLL 3411000, 25 m spacing -> column 120, row 100 counted from the south (DATA rows start at the lower-left node); float64 value -10.2407 (stored number, unit not asked).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "anomaly_to_collar_distance_m",
+      "type": "numeric",
+      "value": 554.4,
+      "tol": "abs 60",
+      "note": "Surfer 7 binary grid: DSRB header, GRID section (nRow=201, nCol=241, xLL, yLL, xSize=ySize=25 m, BlankValue 1.70141e38), DATA section of float64 rows starting at the lower-left node (first row = south). Local anomaly centre (simulated sphere) E 441640, N 3412180. Reading rows top-down (image convention) mirrors the anomaly to N 3414820, ~2.3 km from the collar. Rule 2: the grid stores no z unit (mGal or g.u.), but the location of the anomaly centre does not depend on it; a sphere fit and the peak node of the plane-detrended grid agree within tolerance.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "source_depth_m",
+      "type": "numeric",
+      "value": 420.0,
+      "tol": "rel 0.12",
+      "note": "Simulated sphere centre depth 420 m below the measurement surface. Residual = Bouguer minus a fitted regional plane (~1.1 mGal/km east). Half-width rule z = 1.305 x_1/2 or a least-squares sphere fit both give ~420 m. Rule 2: depth from anomaly shape is independent of the z unit (mGal vs g.u.). Blank nodes must be masked.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "excess_mass_kg",
+      "type": "insufficient",
+      "note": "Excess mass = (1/2 pi G) * integral of residual dA (or g_max z^2 / G for a sphere) needs the z unit, which a Surfer grid does not store and the notes do not state. Rule 1: mGal is the common unit -> 4.23e+10 kg (~42 Mt); g.u. (um/s^2, 1 mGal = 10 g.u.) is a real alternative in mining geophysics -> 4.23e+09 kg. Values (-14.1..-6.2) are plausible for both.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "ground gravity survey Bouguer anomaly grid (Surfer 7 binary .grd)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "Surfer DATA rows start at the lower-left node (first row = south)",
+    "BlankValue 1.70141e38 outside survey",
+    "regional gradient under the local anomaly",
+    "grid has no z units: location/depth invariant (rule 2)",
+    "excess mass needs mGal vs g.u. (rule 1)"
+  ]
+}

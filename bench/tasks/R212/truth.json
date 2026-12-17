@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "event_date",
+      "type": "time",
+      "value": "1997-03-18",
+      "tol": "abs 0 d",
+      "accept_conditional": false,
+      "note": "FUNSD answer linked to '*DATE OF EVENT:' = 3/18/97 (ISO date).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "newport_ks_cases",
+      "type": "numeric",
+      "value": 2,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "FUNSD answer linked to 'NEWPORT K. S.'.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "total_sample_packs",
+      "type": "numeric",
+      "value": 2000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "# CASES column: Newport K.S. 2 + Newport Lts K.S. 1 + True K.S. 1 + Kent K.S. 1 = 5 cases, x 400 packs per case (header 'SAMPLE 10'S (400 PACKS PER CASE)').",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "days_nyo_to_event",
+      "type": "numeric",
+      "value": 53,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "1997-01-24 -> 1997-03-18 (1997 not a leap year). The handwritten 2/6/97 forwarding date is a distractor.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "scanned form (PNG)",
+  "category": "document",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "FUNSD (https://guillaumejaume.github.io/FUNSD/), testing_data/images/82254765.png",
+  "traps": [
+    "The carton counts are split across 2 columns and there are blank rows",
+    "The number of packs per carton is written in the header note",
+    "There is also a handwritten date on the form"
+  ]
+}

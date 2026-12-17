@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "h_missing_minutes_count",
+      "type": "numeric",
+      "value": 4,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "IAGA-2002 missing value 99999.00 in the H column: 4 minutes (14:08-14:11 UTC).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "d_0600utc_deg",
+      "type": "numeric",
+      "value": 2.0018,
+      "tol": "abs 0.002",
+      "accept_conditional": false,
+      "note": "06:00 UTC row: D = 120.11 (IAGA-2002 D is in minutes of arc) = 2.0018 deg.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_dbh_dt_nt_per_min",
+      "type": "numeric",
+      "value": 24.3,
+      "tol": "rel 0.10",
+      "note": "Max over consecutive valid minutes of sqrt(dX^2+dY^2), X=H cos D, Y=H sin D, D in minutes of arc (IAGA-2002). Occurs at 18:43 UTC during an east-west (D) swing. dH/dt alone gives far less; D read as degrees gives ~60x; minutes 14:08-14:11 are 99999 (missing) inside a steep H drop: differencing across the gap as if 1 min apart gives a spurious maximum. Data Type is 'variation' (approximate baselines): differences remove baselines; H enters only via H*dD, so a baseline error of a few hundred nT changes the result < 2 % (T7 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "h_depression_nt",
+      "type": "numeric",
+      "value": 354.6,
+      "tol": "abs 25",
+      "note": "Pre-storm quiet level (median H before the SSC at 08:23 UTC) minus the minimum valid H of the main phase. Using the initial-phase level after the SSC as reference adds ~+40 nT. Choice of quiet window (whole pre-SSC interval, last hours before SSC, 1-h mean) changes the value by < 15 nT. Variation baselines cancel in the difference (T7 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "geoelectric_peak_mv_per_km",
+      "type": "insufficient",
+      "note": "The surface geoelectric field E(w) = Z(w) B(w)/mu0 needs a ground impedance / conductivity model, which no file gives. Common choices: uniform half-space 100 ohm-m vs 1000 ohm-m (E scales with sqrt(rho): factor ~3.2), or a regional 1-D layered model. A typical half-space default yields a plausible number that is not determined by the data.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "geomagnetic observatory minute data (IAGA-2002, HDZF variation)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "D in minutes of arc; horizontal dB/dt needs the H*dD term",
+    "99999 missing minutes inside a steep segment: no differencing across the gap",
+    "88888 'not recorded' F block",
+    "SSC initial-phase level is not the pre-storm reference",
+    "variation data: baselines approximate, differences invariant (rule 2)",
+    "geoelectric field needs a ground conductivity model"
+  ]
+}

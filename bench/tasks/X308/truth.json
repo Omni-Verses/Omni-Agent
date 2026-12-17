@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "key": "sampling_rate_hz",
+      "type": "numeric",
+      "value": 360,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "time column step 1/360 s.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "middle_rhythm_start_s",
+      "type": "numeric",
+      "value": 23.3,
+      "tol": "abs 2.5",
+      "accept_conditional": false,
+      "note": "Reference rhythm annotation \"(N\" at window time 23.31 s (record 219 sample 109192), preceded by a ~1.6 s post-conversion pause; \"(AFIB\" resumes at 46.66 s. Tolerance 2.5 s.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "rhythm_sequence",
+      "type": "label",
+      "value": "Atrial fibrillation → Sinus rhythm → Atrial fibrillation",
+      "choices": [
+        "Atrial fibrillation → Sinus rhythm → Atrial fibrillation",
+        "Sinus rhythm → Atrial flutter → Sinus rhythm",
+        "Sinus rhythm → Ventricular tachycardia → Sinus rhythm",
+        "Atrial fibrillation → Junctional rhythm → Atrial fibrillation",
+        "Atrial flutter → Sinus rhythm → Atrial flutter",
+        "Sinus rhythm → Second-degree AV block → Sinus rhythm"
+      ],
+      "accept_conditional": false,
+      "note": "Reference rhythm annotations: (AFIB 0-23.3 s, (N 23.3-46.7 s, (AFIB 46.7-60 s. The sinus part contains 4 annotated atrial premature beats, so RR regularity alone is not decisive; P waves are.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "initial_ventricular_rate_bpm",
+      "type": "numeric",
+      "value": 77.2,
+      "tol": "abs 4",
+      "accept_conditional": false,
+      "note": "Mean of annotated RR intervals of the 28 QRS complexes in 0-23.3 s: 60/mean(RR) = 77.2 bpm. Whole-window mean is 70.9 and the sinus part 66.9, outside tolerance.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "physio (2-lead ECG CSV)",
+  "category": "physio",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "MIT-BIH Arrhythmia Database v1.0.0, record 219, PhysioNet (https://physionet.org/files/mitdb/1.0.0/)",
+  "transform": "samples 100800-122400 (t=280.0-340.0 s) of both channels converted to mV with header gain 200 adu/mV and ADC zero 1024; time re-based to 0; written as CSV; header/patient info dropped.",
+  "traps": [
+    "sinus segment contains premature atrial beats and a post-conversion pause",
+    "irregularity statistics do not separate the segments cleanly"
+  ]
+}

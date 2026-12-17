@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "key": "grid_cols_count",
+      "type": "numeric",
+      "value": 1201,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "headerless square grid of 2-byte samples: 2884802 bytes = 1201 x 1201 x 2",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "elev_r600_c600_m",
+      "type": "numeric",
+      "value": 1206,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "big-endian int16 (the only reading with plausible elevations), row-major in file order; value at row 600, column 600 (0-based)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_elev_m",
+      "type": "numeric",
+      "value": 2832,
+      "tol": "abs 30",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "location_latlon",
+      "type": "insufficient",
+      "note": "The file has no georeferencing information",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The elevation can be inferred from the file size (1201x1201) and reasonable values as big-endian int16; the location cannot be determined"
+  ]
+}

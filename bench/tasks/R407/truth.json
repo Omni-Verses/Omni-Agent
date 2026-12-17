@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "key": "interval_min",
+      "type": "numeric",
+      "value": 10.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Modal spacing of the YY MM DD hh mm timestamps.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "min_pressure_time",
+      "type": "time",
+      "value": "2021-09-22T23:10",
+      "tol": "abs 600",
+      "accept_conditional": false,
+      "note": "Time of min PRES (949.4 hPa) in the file (shifted calendar, see source); tolerance 600 s.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_wvht_m",
+      "type": "numeric",
+      "value": 7.58,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Max WVHT after excluding the 99.00 missing code (waves are only reported once or twice per hour).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "track_side",
+      "type": "label",
+      "value": "Left side",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "Wind backs (turns counter-clockwise, net -203 deg over +-6 h, E -> N -> W) through the pressure minimum: in the NH the station lies left of the track. Confirmed with NHC best track (Hurricane Helene AL092024, https://ftp.nhc.noaa.gov/atcf/archive/2024/bal092024.dat.gz): centre passed ~0.14 deg east of the buoy (28.50N 84.51W) moving NNE around 23 UTC 26 Sep 2024.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard",
+      "choices": [
+        "Left side",
+        "Right side"
+      ]
+    }
+  ],
+  "modality": "buoy meteorological time series (NDBC stdmet text)",
+  "category": "weather_ocean",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "NOAA NDBC historical stdmet, station 42036 (West Tampa), 2024: https://www.ndbc.noaa.gov/data/historical/stdmet/42036h2024.txt.gz . Transform: rows 2024-09-24 00:00 to 2024-09-28 23:50 UTC kept (Hurricane Helene passage), all timestamps shifted by -1100 days so the date and storm are not identifiable; values unchanged; file renamed.",
+  "traps": [
+    "Missing-value codes 99.00 / 999 / 9999.0 must be excluded",
+    "Wave parameters have values only at some time points"
+  ]
+}

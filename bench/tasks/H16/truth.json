@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "frame_count",
+      "type": "numeric",
+      "value": 80,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of FRAME blocks (64 x 24 raw counts each) in trial03.pmx; matches header FRAMES 80.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "contact_frame_count",
+      "type": "numeric",
+      "value": 68,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Frames in which at least one sensel has calibrated force > 0 (raw > 6; frames 7-74). Unloaded frames contain only ghost counts <= 6 that calibrate to 0 N; loaded frames have maxima >= 66 counts, so the split is unambiguous.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "peak_pressure_kpa",
+      "type": "numeric",
+      "value": 486.5,
+      "tol": "rel 0.03",
+      "note": "The calibration maps raw to the force (N) for each sensor cell; kPa = N / (5.0 mm x 7.5 mm)",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_contact_area_cm2",
+      "type": "numeric",
+      "value": 105.38,
+      "tol": "rel 0.05",
+      "note": "Contact = calibrated force > 0 (raw > 6); cell area 0.375 cm²",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cop_mean_speed_mmps",
+      "type": "insufficient",
+      "note": "The file has no frame rate/frame interval, only the start time. The COP path length is 181.8 mm and spans 68 loaded frames; at 50 Hz it is 136 mm/s, at 100 Hz it is 271 mm/s, and at 120 Hz it is 326 mm/s",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "plantar pressure mat",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "Non-square sensor cells (row spacing 5.0 mm, column spacing 7.5 mm)",
+    "The calibration output is force per cell (N), not kPa",
+    "RANGE 0-862 kPa in the header prompts a misleading linear conversion",
+    "Ghost noise with raw<=6 is 0 after calibration; directly counting raw>0 will overestimate area",
+    "There is no frame rate, so COP speed cannot be determined"
+  ]
+}

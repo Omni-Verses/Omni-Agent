@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 45.0,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "ffprobe / decoded sample count ÷ sampling rate",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "event_order",
+      "type": "label",
+      "value": [
+        "knocking on door",
+        "baby crying",
+        "glass breaking",
+        "dog barking",
+        "alarm clock"
+      ],
+      "choices": [
+        "dog barking",
+        "cat meowing",
+        "baby crying",
+        "knocking on door",
+        "footsteps",
+        "glass breaking",
+        "opening a soda can",
+        "alarm clock",
+        "siren",
+        "coughing",
+        "rooster crowing",
+        "car horn"
+      ],
+      "accept_conditional": false,
+      "note": "Constructed ground truth: 5 labeled ESC-50 clips (categories from dataset annotations) are inserted over a rain background at known times, sorted by start time",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "third_event_onset_s",
+      "type": "time",
+      "value": 19.8,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Start time of the 3rd inserted clip (seconds); verify checks that the energy at that time is ≥6 dB higher than the background from the previous 1 s",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_to_last_onset_s",
+      "type": "numeric",
+      "value": 30.9,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Difference between the start times of the last and first clips",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "audio (wav, environmental sound mixture)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "ESC-50 labelled clips (https://github.com/karoldvl/ESC-50) mixed over real rain clips from the same dataset",
+  "traps": [
+    "cat meowing and baby crying are similar",
+    "knocking on door and footsteps are similar",
+    "alarm clock and siren are similar",
+    "The order must match exactly"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "key": "ecg_fs_hz",
+      "type": "numeric",
+      "value": 287.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "device.json sampling_rate_hz",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "ecg_n_samples_count",
+      "type": "numeric",
+      "value": 86100,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of data rows in ecg.csv (header line lead_II excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_hr_bpm",
+      "type": "numeric",
+      "value": 98.0,
+      "tol": "rel 0.05",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "pvc_count",
+      "type": "numeric",
+      "value": 180,
+      "tol": "rel 0.25",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The sampling rate is 287 Hz in device.json; if MIT-BIH is recognized and 360 Hz is used instead, the heart rate will be off by 25%"
+  ]
+}

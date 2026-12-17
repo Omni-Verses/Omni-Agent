@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "sample_interval_s",
+      "type": "numeric",
+      "value": 1.5,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "Time column (2nd, in min) steps by 0.025 min = 1.5 s.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "n_points_count",
+      "type": "numeric",
+      "value": 3021,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of data rows (non-# lines) over all six segments.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "tm_first_heating_degc",
+      "type": "numeric",
+      "value": 252.0,
+      "tol": "abs 1.0",
+      "note": "(T5 rule 2) As-received = segment 2 (first heating). Column order Temp;Time;DSC;Segment. The export does not state the exo direction; the melting endotherm is identified by its temperature range (above the ~133 degC cold-crystallisation peak of opposite sign), so the peak temperature is invariant to the sign convention. Second heating peak 247.5 degC is out of tolerance.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "dhm_first_heating_j_per_g",
+      "type": "numeric",
+      "value": 46.5,
+      "tol": "rel 0.08",
+      "note": "Integral of the segment-2 melting peak above a linear baseline (~212-268 degC) over time in seconds: DSC is already mW/mg = W/g, so J/g directly (do not divide by #SAMPLE MASS 8.420 mg again; time column is minutes; integrating over degC needs /10 K/min). Second heating gives 38 J/g.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "crystallinity_pct",
+      "type": "insufficient",
+      "note": "(T5 rule 1) Xc = (dHm - dHcc)/dH0 with dHm 46.5 and cold-crystallisation dHcc 24.0 J/g (first heating). dH0 for 100 % crystalline PET is not given: 140.0 J/g -> 16.1 %; 135.8 J/g -> 16.6 %; 125.0 J/g -> 18.0 %; 117.6 J/g -> 19.1 %. 140 J/g is the most common value; 117.6 J/g is used and shifts the answer by ~3 points. Ignoring the cold crystallisation gives 33 %.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "differential scanning calorimetry (NETZSCH-style ASCII export, heat-cool-heat)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "column order Temp first, Time in minutes",
+    "DSC already mW/mg (mass-normalised)",
+    "segments: first vs second heating",
+    "cold crystallisation exotherm in first heating",
+    "exo direction not stated (rule 2)",
+    "dH0 of 100 % crystalline PET not given (rule 1)"
+  ]
+}

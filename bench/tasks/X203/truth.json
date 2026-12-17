@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 30.0,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "ffprobe 30/1; recomputed in verify()."
+    },
+    {
+      "key": "longest_stop_start_clock",
+      "type": "time",
+      "value": "19:40:23",
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "ISO 8601 local time, tol in seconds. Longest stop is at the garage exit roller door. Template tracking of a static garage feature: dx 0 from f400 (13.33 s) to ~f500; motion energy < 2 from 13.4 s to 17.7 s. Overlay clock read on crops: 19:40:10 at f0-f10, 19:40:11 from f20; 19:40:27 at f520, 19:40:28 at f530; 19:42:10 at f3600, i.e. clock = 19:40:10 + floor(t + 0.5). A brief slow creep at 4.7-6.1 s (dx still changing) is not the longest stop."
+    },
+    {
+      "key": "longest_stop_end_clock",
+      "type": "time",
+      "value": "19:40:28",
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Car pulls away at ~17.7 s (tracked feature dx -2 at 17.6 s, -4 at 17.73 s, -12 at 18.0 s); overlay clock 19:40:28 from f530 (17.67 s). verify() re-tracks the feature."
+    },
+    {
+      "key": "longest_stop_duration_s",
+      "type": "numeric",
+      "value": 4.4,
+      "tol": "abs 1.2",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium",
+      "note": "17.70 - 13.33 s (= clock difference 19:40:28 - 19:40:23 within +-1 s)."
+    }
+  ],
+  "modality": "video (dash-cam, burned-in date/time overlay)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, CC0, Fernost via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Dashcam_Recording_(urban).ogv ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Dashcam_Recording_%28urban%29.ogv/Dashcam_Recording_%28urban%29.ogv.720p.vp9.webm ; transform: Commons 720p VP9 derivative stream-copied, audio dropped, metadata stripped.",
+  "traps": [
+    "short creeping slow-down at ~5 s inside the garage",
+    "clock text is small (13 px)",
+    "the roller door itself moves while the car is stationary"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 40.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "miniSEED header sampling_rate (all three BH channels).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "p_travel_time_s",
+      "type": "numeric",
+      "value": 637.9,
+      "tol": "abs 2.0",
+      "accept_conditional": false,
+      "note": "Visual P onset on BHZ cross-checked by AIC picker (0.5-3 Hz, +-6 s). iasp91 P for the catalogue distance is 635.2 s (observed is ~3 s later, normal station/ellipticity residual).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "s_minus_p_s",
+      "type": "numeric",
+      "value": 526.0,
+      "tol": "abs 10",
+      "accept_conditional": false,
+      "note": "S onset picked visually on BH1/BH2 (long-period, clear SH/SV onset) and by AIC (0.02-0.5 Hz, +-15 s, mean of BH1/BH2). iasp91 S-P for catalogue distance is 518.9 s.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "epicentral_distance_deg",
+      "type": "numeric",
+      "value": 64.68,
+      "tol": "abs 2.0",
+      "accept_conditional": false,
+      "note": "Truth = great-circle distance between USGS epicentre (us7000n7n8) and the real station coordinates (IU.ANMO). Inverting the observed P travel time with iasp91 gives 65.10 deg, inside tolerance.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "seismic waveform (miniSEED, teleseismic 3C, 40 Hz)",
+  "category": "geo",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "EarthScope/IRIS FDSN dataselect IU.ANMO.00.BH? https://service.iris.edu/fdsnws/dataselect/1/query?net=IU&sta=ANMO&loc=00&cha=BH%3F&starttime=2024-08-17T19:08:00&endtime=2024-08-17T19:38:00 ; event USGS ComCat us7000n7n8 (Mww 7.0 off Kamchatka, 2024-08-17) https://earthquake.usgs.gov/fdsnws/event/1/query?format=text&eventid=us7000n7n8 . Transform: codes replaced by XX.ST02, all times shifted by a constant -171644160.000000 s so the date does not identify the event; samples unchanged.",
+  "traps": [
+    "The horizontal components are BH1/BH2, not E/N",
+    "The S wave needs to be identified in the long-period band",
+    "The epicentral distance needs to be inverted using a travel-time table (such as iasp91)"
+  ]
+}

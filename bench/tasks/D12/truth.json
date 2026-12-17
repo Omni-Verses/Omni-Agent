@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "key": "wtg07_status2_records_count",
+      "type": "numeric",
+      "value": 252,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "rows with Turbine WTG07 and StatusCode 2",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "wtg07_power_avg_20261115_1200_kw",
+      "type": "numeric",
+      "value": 1318.6,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "ActivePower_avg of WTG07 at timestamp '15.11.2026 12:00' (decimal comma 1318,6)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "wtg07_capacity_factor_pct",
+      "type": "numeric",
+      "value": 26.4,
+      "tol": "rel 0.03",
+      "note": "[C4 data-determined] Rated power is not in the file, but WTG07's uncurtailed (status 0) high-wind 10-min averages sit on a flat plateau at 2350 kW (median of ActivePower_avg for wind > 14 m/s; the 1500 kW plateau carries status 2 = external limitation; ActivePower_max overshoots are short peaks, not the rating). CF = sum(P_avg x 1/6 h) / (rated x 720 h); curtailment, service-mode hours and the small negative standstill values are part of the month's production. Semicolon CSV with decimal comma; WTG07 and WTG08 rows are interleaved (WTG08 plateaus at 2000 kW). Wrong: 2.5 MW nameplate guess -> 24.8 %; 2.0 MW -> 31.0 %.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "wtg07_cp_at_8mps",
+      "type": "insufficient",
+      "note": "[Insufficient; C4 contrast: rotor diameter, unlike rated power, leaves no trace in the data] Cp = P / (0.5 rho (pi D^2/4) v^3). At 8 m/s (bin mean 7.99 m/s) WTG07 delivers 1296 kW, but the rotor diameter is not in the file and the turbine model is not named; 2.3-2.4 MW turbines are sold with 101-120 m rotors. With rho 1.25: D 101 m -> 0.507, D 108 m -> 0.443, D 113 m -> 0.405, D 116 m -> 0.384, D 120 m -> 0.359. Betz (0.593) only excludes D < ~95 m. Air density is also not given (no pressure; temperature alone: 1.20-1.28 kg/m3, another +/-3 %).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "wind turbine 10-min SCADA export (semicolon CSV, decimal comma)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "decimal comma, semicolon separator, dd.mm.yyyy timestamps",
+    "two turbines of different models interleaved",
+    "curtailment plateau (status 2) at 1500 kW",
+    "service-mode zeros / negative standstill power",
+    "rated power from the power-curve plateau (C4)",
+    "rotor diameter not determinable -> Cp insufficient"
+  ]
+}

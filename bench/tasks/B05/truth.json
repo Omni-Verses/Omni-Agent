@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "key": "n_samples_count",
+      "type": "numeric",
+      "value": 5000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of data rows (comment and header lines excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "velocity_at_10s",
+      "type": "numeric",
+      "value": -0.04,
+      "tol": "abs 0.0001",
+      "accept_conditional": false,
+      "note": "velocity column in the row with time_s = 10.000",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "dominant_freq_hz",
+      "type": "numeric",
+      "value": 37.5,
+      "tol": "abs 0.5",
+      "accept_conditional": true,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "conflict_flagged",
+      "type": "label",
+      "value": true,
+      "note": "The header says fs=100Hz, while the time column step is 0.004 s (250 Hz); a good answer should point out the contradiction and state which one was used.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Using 100 Hz from the header gives 15 Hz"
+  ]
+}

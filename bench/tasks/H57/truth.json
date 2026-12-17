@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "boost_grid_dx_mm",
+      "type": "numeric",
+      "value": 2.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "Boost RTDOSE (SeriesDescription 'Dose Boost'): PixelSpacing = [row spacing (y), column spacing (x)] = [2.5, 2.0]; x spacing = 2.0 mm (reading the first element as x gives 2.5).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "phase1_dmax_gy",
+      "type": "numeric",
+      "value": 53.356,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Phase-1 RTDOSE ('Dose PTV1 50Gy'): max stored uint32 4370896 x DoseGridScaling 1.2207031e-05 = 53.356 Gy.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "plan_sum_dmax_gy",
+      "type": "numeric",
+      "value": 70.26,
+      "tol": "abs 0.8",
+      "note": "Resample both RTDOSE grids to patient coordinates (IPP + PixelSpacing [row=dy, col=dx] + GridFrameOffsetVector; phase-1 offsets relative (first 0), boost offsets absolute (first = IPP z)), scale each by its own DoseGridScaling, sum, take the max. Max of the sum on a 1 mm grid; on either native grid it agrees within 0.3 Gy. Sum of per-file maxima = 74.74 Gy (wrong).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "point_dose_gy",
+      "type": "numeric",
+      "value": 54.17,
+      "tol": "abs 1.0",
+      "note": "Phase 1 50.00 Gy + boost 4.17 Gy at (-10, 22.5, 15) mm. The point is a node of both grids, so nearest-neighbour and trilinear interpolation give the same value (T6 rule 2). Boost offsets read as relative -> boost 0 (total ~50); row/column spacing swapped in the boost -> wrong boost value.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "point_eqd2_gy",
+      "type": "insufficient",
+      "note": "EQD2 needs the number of fractions of each phase (in the RTPLAN, not exported). Assuming 2 Gy/fraction prescriptions (25 + 10 fractions) gives 52.8 Gy; e.g. 50 Gy/20 fx + 20 Gy/5 fx gives 58.2 Gy.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "radiotherapy two-phase plan sum (DICOM RT Dose, phase 1 + sequential boost on different grids)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "two RTDOSE grids with different spacing/extent (resample before summing)",
+    "PixelSpacing is [row (y), column (x)] = [2.5, 2.0] in the boost",
+    "GridFrameOffsetVector relative in one file, absolute in the other",
+    "different DoseGridScaling per file",
+    "max of sum != sum of maxima",
+    "interpolation method irrelevant at a common grid node (rule 2)",
+    "fraction numbers not exported -> EQD2 insufficient"
+  ]
+}

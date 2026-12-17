@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "mesh4_face_count",
+      "type": "numeric",
+      "value": 18796,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of triangular faces in mesh_4.obj",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "photo_a_mesh",
+      "type": "label",
+      "value": "mesh_2.obj",
+      "choices": [
+        "mesh_1.obj",
+        "mesh_2.obj",
+        "mesh_3.obj",
+        "mesh_4.obj",
+        "mesh_5.obj"
+      ],
+      "accept_conditional": false,
+      "note": "photo_a is the dataset thumbnail render of this scanned model (with texture) (side view); among the candidates there are 2 other low-top shoes (lengths 285/254 mm, heights 88/68 mm), so distinguish them by outline proportions",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "photo_b_mesh",
+      "type": "label",
+      "value": "mesh_4.obj",
+      "choices": [
+        "mesh_1.obj",
+        "mesh_2.obj",
+        "mesh_3.obj",
+        "mesh_4.obj",
+        "mesh_5.obj"
+      ],
+      "accept_conditional": false,
+      "note": "photo_b is the thumbnail of this model (side view), a canvas slip-on, with the lowest upper (length-to-height ratio about 3.7; the other low-top shoes are about 2.8–3.2)",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "photo_b_shoe_height_mm",
+      "type": "numeric",
+      "value": 68.0,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "note": "Height when the original model's z axis is upward (sole to highest point); the mesh has been randomly rotated, so the sole plane must be found; width about 89 mm is a distractor",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "3d-mesh+image",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Google Scanned Objects (Gazebo Fuel, CC BY 4.0): https://fuel.gazebosim.org/1.0/GoogleResearch/models/Womens_Hikerfish_Boot_in_Linen_Leather_Sparkle_Suede_imlP8VkwqIH/1/files/meshes/model.obj, https://fuel.gazebosim.org/1.0/GoogleResearch/models/Womens_Bluefish_2Eye_Boat_Shoe_in_Tan/1/files/meshes/model.obj, https://fuel.gazebosim.org/1.0/GoogleResearch/models/Timberland_Mens_Classic_2Eye_Boat_Shoe/1/files/meshes/model.obj, https://fuel.gazebosim.org/1.0/GoogleResearch/models/GIRLS_DECKHAND/1/files/meshes/model.obj, https://fuel.gazebosim.org/1.0/GoogleResearch/models/Womens_Betty_Chukka_Boot_in_Navy_Jersey_Sequin_y0SsHk7dKUX/1/files/meshes/model.obj",
+  "traps": [
+    "The 5 meshes are all shoes, and 3 low-top shoes have similar dimensions",
+    "The meshes are randomly rotated and have no textures",
+    "The photos are textured renders, with different viewpoints"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "key": "n_lines_count",
+      "type": "numeric",
+      "value": 400,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of non-empty log lines",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "span_s",
+      "type": "numeric",
+      "value": 8531,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "last minus first syslog timestamp (same day, device clock; time zone not needed)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "failed_total",
+      "type": "numeric",
+      "value": 82,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "failed_in_utc_window",
+      "type": "insufficient",
+      "note": "The syslog timestamps have no time zone and no year; the device time zone is unknown.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "network",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev"
+}

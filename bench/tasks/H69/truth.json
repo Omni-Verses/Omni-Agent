@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "obs_start_utc",
+      "type": "time",
+      "value": "2026-09-02T18:01:17.200000+00:00",
+      "tol": "abs 1 s",
+      "accept_conditional": false,
+      "note": "Global attribute time_coverage_start 2026-09-02T18:01:17.2Z (ISO 8601).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "rad_r150_c180",
+      "type": "numeric",
+      "value": 11.9195,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "Rad int16 with _Unsigned=true: raw 305 x scale_factor 0.04447133 + add_offset -1.6443 = 11.9195 mW m-2 sr-1 (cm-1)-1 at y index 150, x index 180.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "cold_cloud_area_km2",
+      "type": "numeric",
+      "value": 19990.0,
+      "tol": "rel 0.10",
+      "note": "Sum of true pixel areas (fixed-grid corners projected to the GRS80 ellipsoid) of pixels with BT < 221.15 K (2903 px; mean pixel area 6.89 km2 vs nominal 4 km2 at nadir). BT = (fk2/ln(fk1/L+1) - bc1)/bc2 with L = Rad*scale_factor + add_offset. Nominal 2x2 km pixels give 11612 km2.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "min_bt_c",
+      "type": "numeric",
+      "value": -72.91,
+      "tol": "abs 1.0",
+      "note": "Coldest pixel BT 200.24 K at lat 38.35, lon -96.26 (overshooting top). Ignoring add_offset (-1.64) warms it by ~4-5 K.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "cloud_top_height_km",
+      "type": "insufficient",
+      "note": "Converting BT to height needs a temperature profile (radiosonde / NWP) at the storm. The coldest top (-72.9 C) is colder than the US Standard Atmosphere tropopause (-56.5 C), so a standard-atmosphere lapse rate does not even give an answer; overshooting tops are often colder than the environment at their level (adiabatic cooling), so heights from 13-17 km are possible.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "geostationary IR imagery (GOES-R ABI L1b band 13 netCDF, fixed grid)",
+  "category": "weather",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "packed int16 radiance (scale_factor/add_offset, _Unsigned)",
+    "brightness temperature via planck_fk1/fk2 and bc1/bc2",
+    "x/y are packed scan angles (rad): fixed-grid geometry for pixel area",
+    "off-nadir pixels much larger than nominal 2 km x 2 km",
+    "cloud-top height needs a sounding"
+  ]
+}

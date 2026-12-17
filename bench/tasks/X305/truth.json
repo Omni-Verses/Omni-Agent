@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "point_count",
+      "type": "numeric",
+      "value": 640465,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PLY header vertex count.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "chair_count",
+      "type": "numeric",
+      "value": 10,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "S3DIS instance annotations: chair_1..chair_10. Two chairs stand against the long table (chair_10 partly tucked beside it), so +-1 tolerance.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "longest_table_length_m",
+      "type": "numeric",
+      "value": 2.45,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "Annotated table_2 horizontal extent 2.45 m x 1.26 m (table_1 is 1.64 m x 0.54 m).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "chairs_per_10m2",
+      "type": "numeric",
+      "value": 4.37,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Floor instance extent 5.22 x 4.39 m = 22.9 m2; 10 x 10 / 22.9.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "3d (indoor RGB point cloud, PLY)",
+  "category": "3d",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "S3DIS / Stanford 2D-3D-Semantics, Stanford3dDataset_v1.2_Aligned_Version, Area_6/conferenceRoom_1 (HF mirror of the official zip: https://huggingface.co/datasets/cminst/S3DIS/resolve/main/Stanford3dDataset_v1.2_Aligned_Version.zip)",
+  "transform": "union of all instance files (= room), random 60% subsample (seed 0), shuffled, translated so floor min corner is (0,0,~0), labels dropped, binary PLY xyz float32 + rgb uchar.",
+  "traps": [
+    "chairs touching/partly under tables",
+    "clutter objects of chair size in corners",
+    "two whiteboards and a beam above 1 m"
+  ]
+}

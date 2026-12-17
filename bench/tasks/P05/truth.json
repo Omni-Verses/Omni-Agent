@@ -1,0 +1,57 @@
+{
+  "items": [
+    {
+      "key": "voxel_z_mm",
+      "type": "numeric",
+      "value": 5.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "NIfTI pixdim[3] (header zooms 0.8 x 0.8 x 5.0 mm)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "voxel_128_128_24_hu",
+      "type": "numeric",
+      "value": 44.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "stored int16 1068 x scl_slope 1 + scl_inter -1024 at array index (128,128,24)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "lesion_volume_ml",
+      "type": "numeric",
+      "value": 26.74,
+      "tol": "rel 0.15",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "lesion_mean_hu",
+      "type": "numeric",
+      "value": 15.2,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": null,
+  "traps": [
+    "Anisotropic voxel spacing 0.8x0.8x5 mm; calculating as 1 mm^3 would be off by about 3.2 times",
+    "Stored values have a -1024 offset, given by scl_inter"
+  ]
+}

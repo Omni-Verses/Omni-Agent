@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 18.035,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Samples / sample rate.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "speaker_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Construction from CMU ARCTIC speaker labels: turns bdl(male), slt(female), bdl, rms(male), slt.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "female_first_onset_s",
+      "type": "time",
+      "value": 4.06,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Onset of the 2nd turn (slt) from energy VAD (peak-35 dB, gaps < 0.45 s merged).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "female_total_speech_s",
+      "type": "numeric",
+      "value": 5.72,
+      "tol": "abs 0.6",
+      "accept_conditional": false,
+      "note": "Sum of VAD segment lengths of turns 2 and 5 (both slt); turn texts: 'Two years ago I gave up civilization for this.' / 'And MacDougall was beyond the trail, with three weeks to spare.'.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio",
+  "category": "audio",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "CMU ARCTIC speakers bdl/slt/rms, http://festvox.org/cmu_arctic/cmu_arctic/cmu_us_bdl_arctic/wav/arctic_a0039.wav (and siblings); joined by build_r1.py",
+  "traps": [
+    "The 2 male voices (bdl and rms) have similar timbres, so it is easy to count them as 2 people",
+    "The loudness of each segment has been normalized, so speakers cannot be distinguished by volume"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 29.0,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "Non-standard 29/1 fps stream; recomputed in verify()."
+    },
+    {
+      "key": "up_first_floor_change_s",
+      "type": "numeric",
+      "value": 39.19,
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Indicator shows G from 34 s (doors closed); frame-by-frame crop: f1136 (39.17 s) still G, f1137 (39.21 s) shows 2 (f1136 is a mixed 8-like segment frame). Up sequence then 2,3,4,5,6,7,8,9 at ~1.5 s per floor."
+    },
+    {
+      "key": "down_first_floor_change_s",
+      "type": "numeric",
+      "value": 66.88,
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "After doors open at 10 (55.5-58 s) and G is pressed (59 s), indicator shows 10 again from ~61.5 s; frame-by-frame: f1938 (66.83 s) '10', f1939 mixed, f1940 (66.90 s) '9'."
+    },
+    {
+      "key": "up_seconds_per_floor_s",
+      "type": "numeric",
+      "value": 1.509,
+      "tol": "rel 0.10",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium",
+      "note": "Top floor reached = 10 (9->10 between f1486 51.24 s and f1487 51.28 s). (51.26 - 39.19) s / 8 floors."
+    }
+  ],
+  "modality": "video (hand-held, 7-segment floor indicator)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, CC BY 3.0, escalatorgeek881 (YouTube) via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Newer_Otis_Traction_Elevator_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/Newer_Otis_Traction_Elevator_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm/Newer_Otis_Traction_Elevator_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm.720p.vp9.webm ; transform: Commons 720p VP9 derivative stream-copied (no re-encode), audio dropped, metadata stripped.",
+  "traps": [
+    "indicator visible only intermittently (camera points at panel / walls)",
+    "29 fps stream (not 29.97/30)",
+    "mixed segment frames at each change"
+  ]
+}

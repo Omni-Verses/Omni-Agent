@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "slant_range_spacing_m",
+      "type": "numeric",
+      "value": 3.12284,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "c / (2 x rangeSamplingRate 48 MHz)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "brightest_pixel_line",
+      "type": "numeric",
+      "value": 310,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "CInt16 big-endian I/Q, 900 lines x 1100 samples; argmax of |I + jQ| at line 310, sample 240",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "cr_ground_dist_m",
+      "type": "numeric",
+      "value": 2163.2,
+      "tol": "rel 0.02",
+      "note": "CInt16 big-endian I/Q; slant spacing c/(2*48 MHz)=3.1229 m; ground = slant/sin(incidence) (flat-earth grid); azimuth 4.85 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cr_rcs_dbsm",
+      "type": "insufficient",
+      "note": "No absolute calibration constant / sigma/beta LUT in the annotation; DN^2 is uncalibrated. 10log10(peak |DN|^2) = 86.4 dB; integrated-energy or beta0/sigma0 variants all need the unknown calibration K and give different values.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "sar_slc",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "CInt16 big-endian",
+    "only rangeSamplingRate: slant spacing = c/(2fs)",
+    "slant -> ground via incidence angle",
+    "no radiometric calibration"
+  ]
+}

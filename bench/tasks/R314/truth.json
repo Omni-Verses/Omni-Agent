@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "key": "ct_slice_count",
+      "type": "numeric",
+      "value": 30,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "The CT matrix is 122×101×30, and the third axis is the head-foot direction (affine diagonal 3,3,3).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "label2_side",
+      "type": "label",
+      "value": "Right side",
+      "choices": [
+        "Left side",
+        "Right side"
+      ],
+      "accept_conditional": false,
+      "note": "The label map is stored in LPS, so its affine must be used to convert to world coordinates: the centroid of label 2 has RAS x = 64.4 mm (>0 means right); in the TotalSegmentator class table, 2 = kidney_right.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "medium"
+    },
+    {
+      "key": "label1_organ",
+      "type": "label",
+      "value": "Spleen",
+      "choices": [
+        "Liver",
+        "Spleen",
+        "Stomach",
+        "Pancreas",
+        "Gallbladder",
+        "Kidney"
+      ],
+      "accept_conditional": false,
+      "note": "In the TotalSegmentator class table, 1 = spleen; when creating the task, label 1 was overlaid on the CT for verification: it is a solid organ in the left upper abdomen, posterolateral to the stomach.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "label5_mean_hu",
+      "type": "numeric",
+      "value": 45.3,
+      "tol": "abs 4",
+      "accept_conditional": false,
+      "note": "After aligning the two files using their respective affines (the label map needs the first two axes flipped), the mean CT value of the voxels of label 5 (liver); directly aligning by array indices would give -73.3 HU.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "CT NIfTI + label map NIfTI (different orientation)",
+  "category": "combo",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "TotalSegmentator test reference files example_ct_sm.nii.gz + example_seg.nii.gz, https://raw.githubusercontent.com/wasserth/TotalSegmentator/master/tests/reference_files",
+  "traps": [
+    "The two files have different voxel orientations (RAS vs LPS), so they cannot be overlaid directly by index",
+    "There is no label name table"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "nasalp_fs_hz",
+      "type": "numeric",
+      "value": 10.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "EDF header: NasalP 10 samples per 1-s data record -> 10 Hz.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "record_span_s",
+      "type": "numeric",
+      "value": 30090.0,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "EDF+D: 28620 one-second records; TAL onsets run 0 ... 30089 s with one 1471-s step (recording paused), so first record start to last record end = 30090 s (28620 s if records are assumed contiguous).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "t90_min",
+      "type": "numeric",
+      "value": 18.8,
+      "tol": "rel 0.12",
+      "note": "Seconds with valid SpO2 < 90 % inside epochs scored N1/N2/N3/R between Lights off and Lights on. PSG file is EDF+D: records are not contiguous (paused 02:47:00-03:11:30, 1470 s); sample times come from the time-keeping TALs. Treating samples as contiguous shifts the post-pause SpO2 by 24.5 min against the hypnogram. SpO2 = 0 % samples are probe-off (3 episodes, 6.25 min) and must be excluded. EDF start time has no time zone; T90 does not depend on it (T7 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "odi4_per_h",
+      "type": "numeric",
+      "value": 12.9,
+      "tol": "rel 0.12",
+      "note": "80 desaturations (>= 4 % below the pre-event baseline; designed drops 4.9-11 %, mild noise < 1 %) starting in sleep epochs, divided by TST 6.20 h (time in bed between lights is 7.68 h and gives ~17 % less). Desaturations during wake and probe-off drops do not count. Time-zone independent (T7 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "supine_nonsupine_odi_ratio",
+      "type": "insufficient",
+      "note": "The Position channel holds codes 0-4 with no labels (no physical dimension, transducer '3-axis position sensor'); the code-to-posture mapping is vendor-specific (e.g. 0 = supine in some systems, 0 = upright / unknown in others). Depending on which code is taken as supine the ratio ranges from well below 1 to several. Codes 1, 2 and 3 all occur during sleep.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "polysomnography oximetry (EDF+D signals + EDF+ hypnogram)",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "EDF+D discontinuous records: time from TALs (recording paused 24.5 min)",
+    "probe-off SpO2 = 0 samples",
+    "SpO2 digital-to-physical scaling (0.1 %)",
+    "ODI per hour of sleep (TST), not time in bed; desaturations in wake excluded",
+    "EDF start time without time zone: invariant (rule 2)",
+    "position channel codes without labels"
+  ]
+}

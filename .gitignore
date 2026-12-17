@@ -11,3 +11,7 @@ dist/
 .cache/
 .venv/
 .DS_Store
+
+# OmniSense-Bench input files (omni-agent bench fetch) and run outputs
+bench/tasks/*/inputs/
+bench_runs/

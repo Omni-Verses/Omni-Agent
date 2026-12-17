@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "z_top_m",
+      "type": "numeric",
+      "value": 202.088,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "Last of the 24 big-endian float32 Z_COORDINATES (stretched axis, 0 at ground).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "c_x200_y0_z0_mg_m3",
+      "type": "numeric",
+      "value": 43.288,
+      "tol": "rel 0.005",
+      "accept_conditional": false,
+      "note": "Node i=40 (x=200 m), j=24 (y=0 m), k=0 (z=0 m); x-fastest point order; FIELD array C (after the 3-component U), big-endian float32.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "volume_above_thr_m3",
+      "type": "numeric",
+      "value": 112920.0,
+      "tol": "rel 0.12",
+      "note": "Legacy VTK BINARY is big-endian; RECTILINEAR_GRID with x fastest; z coordinates stretched (ratio 1.25, 0.3 m at the ground to ~40 m at the top); FIELD with U (3 comps) before C. Truth: sum of node dual-cell volumes where C > threshold; a cell-based (corner mean) estimate and a trilinear supersampled estimate agree within the tolerance.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_conc_height_m",
+      "type": "numeric",
+      "value": 7.741,
+      "tol": "abs 1.5",
+      "note": "Max of C sits on node k=9 of Z_COORDINATES (z = 7.741 m); neighbouring nodes are 5.953 and 9.976 m. Assuming uniform spacing (zmax/(nz-1)) or a C-order (z fastest) reshape gives a wrong height.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "CFD dispersion field (legacy VTK binary, rectilinear grid)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "legacy VTK binary big-endian",
+    "x-fastest point ordering",
+    "stretched Z_COORDINATES (non-uniform)",
+    "FIELD arrays: vector U before scalar C"
+  ]
+}

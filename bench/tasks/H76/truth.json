@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "n_subjects_count",
+      "type": "numeric",
+      "value": 6,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "dm.xpt: 6 USUBJID (0101-0106).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "iv_cmax_0103_nmol_l",
+      "type": "numeric",
+      "value": 628.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Subject 0103 is POIV: the IV dose is PERIOD 2 (ex.xpt); max PCSTRESN in pc.xpt PERIOD 2 = 628 nmol/L (0.5 h sample). Period 1 (oral) max is 727.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "terminal_half_life_h",
+      "type": "numeric",
+      "value": 12.14,
+      "tol": "rel 0.08",
+      "note": "Subject 0103 sequence PO-IV: IV is PERIOD 2 (EXSTDTC 2026-03-16). Actual times = PCDTC - PCRFTDTC (36 h sample drawn at 40.3 h, 48 h at 53.5 h). lambda_z from the 8-48 h points (6 h sample not done, 72 h BLQ excluded): t1/2 = 12.14 h. Nominal times give 10.78 h; BLQ set to LLOQ gives 14.11 h; the oral period gives 12.53 h. Rule 2: t1/2 does not depend on the concentration unit.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "auc_inf_nmolhl",
+      "type": "numeric",
+      "value": 3650.0,
+      "tol": "rel 0.06",
+      "note": "Linear-up/log-down trapezoids on actual times to the 48 h sample + Clast/lambda_z: 3651 nmol*h/L (linear trapezoid and lambda_z point selection move it by up to ~4 %). Nominal times: 3473 (near the tolerance edge); the oral period (period 1): 7304.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "clearance_lph",
+      "type": "insufficient",
+      "note": "CL = Dose / AUC needs the dose in nmol: EXDOSE is 10 mg, concentrations are nmol/L, and the molecular weight of ZX-417 is not in the data. With the (hidden) MW 452.6 g/mol CL = 6.05 L/h; treating nmol/L as ug/L gives 2.74 L/h; each MW gives a different value.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "clinical pharmacokinetics (CDISC SDTM DM/EX/PC as SAS XPORT v5)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "crossover: subject's IV dose is period 2",
+    "actual vs nominal sampling times (PCDTC - PCRFTDTC)",
+    "BLQ (PCSTRESN missing) and NOT DONE samples",
+    "t1/2 independent of concentration unit (rule 2)",
+    "CL needs molecular weight: dose mg vs concentrations nmol/L"
+  ]
+}

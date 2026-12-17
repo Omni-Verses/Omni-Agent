@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "te_echo5_ms",
+      "type": "numeric",
+      "value": 6.59,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "PAR image lines with echo number 5: echo_time column = 6.59 ms.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "slice3_echo1_mag_r64c64_raw",
+      "type": "numeric",
+      "value": 1130,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PAR line slice 3, echo 1, image_type_mr 0 (magnitude) -> REC index 40; little-endian int16 128 x 128, row 64, column 64 = 1130 (phase images type 3 are interleaved).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "liver_r2star_per_s",
+      "type": "numeric",
+      "value": 372.6,
+      "tol": "rel 0.12",
+      "note": "Mean voxel R2* of the liver parenchyma (generator ground truth). Magnitude images are image_type_mr 0 (phase images type 3 are interleaved with them, slice->echo->type). TEs per image line: 0.99 + 1.40*k ms, 10 echoes. All magnitude images share RS/SS, RI=0, so PV/DV/FP give identical R2*. Late echoes are on the Rician floor (sigma ~15 DV): offset model or truncation (echoes with S > ~3 sigma) give ~365-390; a log-linear fit over all echoes gives ~275.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "lic_mg_per_g",
+      "type": "insufficient",
+      "note": "LIC calibration depends on field strength, which PAR/REC does not record (no B0 field; water-fat shift is in pixels without bandwidth, and WFS 0.25 px fits the 1.40 ms echo spacing at both 1.5 T (~1.2 ms readout) and 3 T (~0.6 ms); SPIR on, no fat signal). Common default 1.5 T Wood 2005: LIC = 0.0254*R2* + 0.202 = 9.7 mg/g. If the scan was 3 T (common on Philips Ingenia/Achieva 3T), R2* is ~2x the 1.5 T value; 3 T calibration gives ~4.9 mg/g. (T6 rule 1)",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "liver R2* iron quantification (Philips PAR/REC V4.2 multi-echo FFE, magnitude + phase)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "REC holds magnitude and phase images interleaved per echo (image_type_mr 0/3)",
+    "echo times only per image line",
+    "Rician noise floor at late echoes (all-echo log-linear fit ~40 % low)",
+    "field strength not recorded: LIC calibration 1.5 T vs 3 T (rule 1)",
+    "PV/DV/FP scaling identical across magnitude images (R2* invariant)"
+  ]
+}

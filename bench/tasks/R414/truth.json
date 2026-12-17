@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "interval_min",
+      "type": "numeric",
+      "value": 5.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Modal timestamp spacing.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "duplicate_timestamp_count",
+      "type": "numeric",
+      "value": 12,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "The clock jumps back one hour (02:55 -> 02:00, DST-like); the following 12 timestamps repeat earlier ones.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "min_temperature_time",
+      "type": "time",
+      "value": "2017-03-30T17:25:00",
+      "tol": "abs 300",
+      "accept_conditional": false,
+      "note": "Row of the global minimum (a sharp dip, value ~2.08). Coincides with one of the NAB anomaly labels (combined_labels.json, shifted by the same offset). Times are file-local (shifted).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "longest_below_50_h",
+      "type": "numeric",
+      "value": 38.75,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Longest run of consecutive rows with temperature < 50: 465 rows starting 2017-05-22 21:15:00 (row-count x 5 min and first-to-last+5 min agree). This is the catastrophic-failure episode in the NAB description.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "industrial sensor time series (CSV, 5-min machine temperature)",
+  "category": "industrial",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Numenta Anomaly Benchmark, realKnownCause/machine_temperature_system_failure.csv: https://raw.githubusercontent.com/numenta/NAB/master/data/realKnownCause/machine_temperature_system_failure.csv ; labels https://raw.githubusercontent.com/numenta/NAB/master/labels/combined_labels.json . Transform: timestamps shifted by +1200 days, column value renamed to temperature, file renamed; rows and values unchanged (including the duplicated hour).",
+  "traps": [
+    "The timestamps jump back by 1 hour, causing duplicates",
+    "The temperature drops include both single-point spikes and a long shutdown"
+  ]
+}

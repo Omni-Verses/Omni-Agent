@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "key": "seq_length_bp",
+      "type": "numeric",
+      "value": 4744,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "total residues of the single FASTA record (line breaks excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "base_at_1000",
+      "type": "label",
+      "value": "T",
+      "tol": null,
+      "choices": [
+        "A",
+        "C",
+        "G",
+        "T"
+      ],
+      "accept_conditional": false,
+      "note": "residue at position 1000 (1-based) of the sequence",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "gc_pct",
+      "type": "numeric",
+      "value": 40.98,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "longest_orf_aa",
+      "type": "numeric",
+      "value": 250,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev"
+}

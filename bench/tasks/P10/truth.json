@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "key": "n_samples_per_axis_count",
+      "type": "numeric",
+      "value": 4000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "24000 bytes / (3 axes x 2 bytes)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "x_peak_abs_raw_count",
+      "type": "numeric",
+      "value": 3285,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "max |x| over the 4000 int16 LE x samples (raw counts; sensitivity unknown)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "peak_g",
+      "type": "insufficient",
+      "value": null,
+      "tol": null,
+      "accept_conditional": false,
+      "note": "No sensitivity or range",
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": null,
+  "traps": [
+    "Common default values of 16384 LSB/g or a ±2g range will give a seemingly reasonable number"
+  ]
+}

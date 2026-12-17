@@ -1,0 +1,9 @@
+{
+  "larger_insect_side": {
+    "value": "左",
+    "choices": [
+      "左",
+      "右"
+    ]
+  }
+}

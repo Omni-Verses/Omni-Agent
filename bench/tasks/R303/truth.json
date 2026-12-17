@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "image_size_px",
+      "type": "numeric",
+      "value": [
+        800,
+        540
+      ],
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "DICOM Columns × Rows, as [width, height].",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "pixel_size_mm",
+      "type": "numeric",
+      "value": 0.15935,
+      "tol": "rel 0.01",
+      "accept_conditional": false,
+      "note": "There is no PixelSpacing in the DICOM, only PhysicalDeltaX in SequenceOfUltrasoundRegions (unit code 3 = cm), which must be converted to mm; it is consistent with the pixel size given in the HC18 csv.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "head_center_px",
+      "type": "numeric",
+      "value": [
+        405.8,
+        261.9
+      ],
+      "tol": "abs 25",
+      "accept_conditional": false,
+      "note": "The center [x, y] obtained by least-squares ellipse fitting to the HC18 expert-annotated ellipse (annotation png). Tolerance is applied per component.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "head_circumference_mm",
+      "type": "numeric",
+      "value": 172.71,
+      "tol": "rel 0.07",
+      "accept_conditional": false,
+      "note": "HC18 official ground truth (circumference of the ellipse manually annotated by the sonographer); recomputed as 172.70 mm using the fitted annotation ellipse + Ramanujan formula.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "Ultrasound DICOM (2D B-mode)",
+  "category": "medical",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "HC18 challenge training set (Zenodo record 1327317): 250_HC.png + annotation + pixel-size csv, https://zenodo.org/records/1327317/files/training_set.zip?download=1",
+  "traps": [
+    "The pixel size is only in the US Region Calibration sequence, and the unit is cm",
+    "Need to identify the skull ring and fit an ellipse"
+  ]
+}

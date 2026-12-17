@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "breach_peak_inflow_m3s",
+      "type": "numeric",
+      "value": 1520.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "damB.bdy 'breach' QVAR hydrograph (value, time s pairs): maximum 1520.0 m3/s at 4200 s.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "dem_at_village_m",
+      "type": "numeric",
+      "value": 300.113,
+      "tol": "abs 0.02",
+      "accept_conditional": false,
+      "note": "ESRI ASCII DEM, first row = north: col = (487888-486200)//5 = 337, row = (3390800-3389786)//5 = 202 -> 300.113 m.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "new_flooded_area_ha",
+      "type": "numeric",
+      "value": 28.62,
+      "tol": "rel 0.05",
+      "note": "Cells with .max depth > 0, valid DEM, and zero initial depth in the startfile (river channel excluded): 11450 x 25 m2 = 28.62 ha. Including the initially wet channel: 31.64 ha. Rule 2: no depth threshold is stated; steep valley walls keep the area within tolerance for thresholds 0-0.3 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "arrival_after_breach_min",
+      "type": "numeric",
+      "value": 14.5,
+      "tol": "abs 3",
+      "note": ".inittm is in hours (max 1.06 h <= sim_time 4 h). Village cell row 202, col 337 (row 0 = north): 0.9916 h = 59.5 min after model start; the .bdy breach hydrograph is zero until 2700 s, so arrival after breach = 14.5 min.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "village_max_depth_m",
+      "type": "numeric",
+      "value": 2.58,
+      "tol": "abs 0.15",
+      "note": ".max at row 202, col 337 = 2.581 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "dam-break flood model output (LISFLOOD-FP .par/.bci/.bdy + ESRI ASCII grids)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    ".inittm/.maxtm in hours vs .par/.bdy in seconds",
+    "breach hydrograph starts at 2700 s: subtract from arrival",
+    "startfile channel initially wet: excluded from new flooded area",
+    "ESRI ASCII first row = north; NODATA -9999 behind the dam and outside the valley",
+    "flood depth threshold unstated: area invariant (rule 2)"
+  ]
+}

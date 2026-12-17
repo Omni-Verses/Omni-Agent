@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "ais_messages_count",
+      "type": "numeric",
+      "value": 456,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "462 !AIVDM sentences; six 2-sentence type-5 messages reassembled -> 456 messages (319 type 1, 131 type 18, 6 type 5)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mmsi299000417_first_lat_deg",
+      "type": "numeric",
+      "value": 57.311508,
+      "tol": "abs 0.0002",
+      "accept_conditional": false,
+      "note": "first type 1-3 report of MMSI 299000417 (6-bit armoured payload), latitude bits 89-115 signed / 600000",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mean_sog_kn",
+      "type": "numeric",
+      "value": 12.21,
+      "tol": "rel 0.05",
+      "note": "mean of SOG over received type-1 reports of 299000417, excluding raw 1023 (= not available); 0.1 kn units",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_rot_degpm",
+      "type": "numeric",
+      "value": 48.6,
+      "tol": "abs 1.5",
+      "note": "ROT field is the AIS index: deg/min = (raw/4.733)^2; raw -128 = no turn information, excluded",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_rot_time_utc",
+      "type": "insufficient",
+      "note": "The report is logged at 2026-03-14 09:03:02 on the receiver PC clock, which has no time zone; the AIS message itself only carries the UTC second (2). Any whole-hour offset keeps the seconds consistent. If the logger is taken as UTC the answer is 09:03:02; if it ran on CET (UTC+1) it is 08:03:02; UTC+2 gives 07:03:02. No type-4/11 UTC anchor in the log.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "AIS NMEA 0183 (!AIVDM)",
+  "category": "network",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "SOG is in 0.1 kn units; 1023 = not available (102.3 kn)",
+    "The ROT field is an AIS index and requires (raw/4.733)^2; -128 = no turn information",
+    "The receiver clock has no time zone; matching seconds with AIS UTC seconds can only indicate that the offset is an integer number of minutes"
+  ]
+}

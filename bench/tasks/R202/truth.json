@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "point_count",
+      "type": "numeric",
+      "value": 19097,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "file size / 16 bytes.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "hfov_deg",
+      "type": "numeric",
+      "value": 81.3,
+      "tol": "abs 3",
+      "accept_conditional": false,
+      "note": "max-min of atan2(y,x) over all points (frame was cropped to the front camera FOV).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "nearest_car_point_dist_m",
+      "type": "numeric",
+      "value": 11.34,
+      "tol": "abs 0.8",
+      "accept_conditional": false,
+      "note": "Nearest 'Car' in the KITTI label (box centre [12.98, 3.27, -1.55] in LiDAR frame, 490 points inside the box above ground); value = min horizontal range of those points. Other labelled road users (cyclists, pedestrians) are >= 17 m away.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sensor_height_m",
+      "type": "numeric",
+      "value": 1.69,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "RANSAC ground plane on points within 25 m (|n_z|>0.9, 5 cm threshold, SVD refit); distance from origin. KITTI setup sheet gives 1.73 m, inside tolerance.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "LiDAR point cloud frame (raw float32 .bin)",
+  "category": "3d",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "KITTI 3D object detection, training frame 000134 via PointPillars demo data (https://github.com/zhulf0804/PointPillars, https://raw.githubusercontent.com/zhulf0804/PointPillars/main/pointpillars/dataset/demo_data/val/000134.bin); labels https://raw.githubusercontent.com/zhulf0804/PointPillars/main/pointpillars/dataset/demo_data/val/000134_gt.txt",
+  "traps": [
+    "There is no file header; parse according to the given layout",
+    "Only an approximately 80° forward sector is retained",
+    "There are cyclists and pedestrians nearby; distinguish them from cars",
+    "The nearest point is not the vehicle center"
+  ]
+}

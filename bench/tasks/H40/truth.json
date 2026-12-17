@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "key": "acquisition_duration_s",
+      "type": "numeric",
+      "value": 2.0,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "NumberOfFrames 30 x FrameTime 66.6667 ms = 2.0 s (29 intervals = 1.93 s also within tolerance); RecommendedDisplayFrameRate 30 is the playback rate (would give 1.0 s).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "frame1_r256c256_value",
+      "type": "numeric",
+      "value": 172,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Pixel value of frame 1 (first frame), row 256, column 256 (8-bit MONOCHROME2).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "diameter_stenosis_pct",
+      "type": "numeric",
+      "value": 65.4,
+      "tol": "abs 7",
+      "note": "(T4 rule 2) 1 - MLD/reference diameter, both in the same image: independent of pixel calibration, magnification and catheter size (none of which is given). Interpolated reference 3.04 mm, MLD 1.05 mm; proximal/distal reference give 66.7 / 64.0%.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mld_mm",
+      "type": "insufficient",
+      "note": "(T4 rule 1) Only ImagerPixelSpacing 0.3 mm (detector plane) is recorded; no SID/SOD, no magnification factor, no calibration. Catheter calibration needs the guide size: 6F (2.00 mm, most common PCI guide) -> 1.05 mm; 7F (2.33 mm) -> 1.22 mm; 5F (1.67 mm) -> 0.87 mm; detector-plane value without magnification correction -> 1.47 mm.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "heart_rate_bpm",
+      "type": "numeric",
+      "value": 75.0,
+      "tol": "abs 5",
+      "note": "Cardiac motion period = 12 frames; FrameTime (0018,1063) = 66.67 ms (15 fps acquisition) -> 0.8 s. RecommendedDisplayFrameRate 30 is the playback rate (would give 150 bpm); ExposureTime 7 ms is the pulse width.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "coronary angiography (multi-frame XA DICOM cine)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "FrameTime 66.67 ms vs RecommendedDisplayFrameRate 30 vs ExposureTime 7 ms",
+    "only detector-plane ImagerPixelSpacing, no geometry -> MLD needs catheter calibration"
+  ]
+}

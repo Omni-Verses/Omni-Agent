@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "total_events_count",
+      "type": "numeric",
+      "value": 26000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "$TOT in the FCS 3.1 TEXT segment (matches DATA length 26000 x 5 x 2 bytes)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "event1_fsc_a_raw",
+      "type": "numeric",
+      "value": 47642,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "DATA segment big-endian ($BYTEORD 4,3,2,1) uint16, 5 parameters per event; FSC-A ($P1N) of the first event",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "fl1_above_1000_pct",
+      "type": "numeric",
+      "value": 35.84,
+      "tol": "abs 0.5",
+      "note": "$P3E 4,1 with $P3R 1024: linear = 10^(4*ch/1024); > 1000 means ch >= 769",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "acq_duration_s",
+      "type": "numeric",
+      "value": 871.36,
+      "tol": "abs 1",
+      "note": "Time is a 16-bit counter ($P5B 16, $P5R 65536) that wraps at 65536 ticks; $TIMESTEP 0.01 s; events are in acquisition order so the wrap is visible as a drop",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "conc_per_ul",
+      "type": "insufficient",
+      "note": "No $VOL, flow-rate keyword or counting beads; volume analysed is unknown. Assumed sample flow gives {'12uL/min': 149.19, '35uL/min': 51.15, '60uL/min': 29.84, '120uL/min': 14.92} cells/uL.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "FCS 3.1",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "$BYTEORD 4,3,2,1 big-endian",
+    "FL1-A logarithmic amplification $P3E 4,1, $P3R 1024",
+    "Time 16-bit counter wraparound, $TIMESTEP 0.01",
+    "No $VOL / flow rate"
+  ]
+}

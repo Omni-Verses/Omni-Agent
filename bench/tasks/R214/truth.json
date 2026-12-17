@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "key": "spain_2013_pct",
+      "type": "numeric",
+      "value": 19.77,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Underlying CSV value (Ember data via OWID).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "top_country_2021",
+      "type": "label",
+      "value": "Spain",
+      "choices": [
+        "United Kingdom",
+        "Germany",
+        "Spain",
+        "Brazil",
+        "United States",
+        "China"
+      ],
+      "accept_conditional": false,
+      "note": "CSV argmax in 2021 = Spain (22.9 vs UK 21.1, Germany 19.7).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "brazil_first_above_us_year",
+      "type": "numeric",
+      "value": 2016,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "CSV: 2015 Brazil 3.72 < US 4.67; 2016 Brazil 5.79 > US 5.55 (small gap on the chart).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "uk_increase_2005_2023_pp",
+      "type": "numeric",
+      "value": 27.35,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "CSV: 28.08 - 0.73.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "line chart image (PNG)",
+  "category": "document",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Our World in Data, share of electricity from wind (CC BY), https://ourworldindata.org/grapher/share-electricity-wind.png?tab=chart&country=GBR~DEU~ESP~USA~CHN~BRA&time=2005..2023",
+  "traps": [
+    "Multiple lines cross frequently after 2014",
+    "Brazil and the United States differed by only about 0.2 percentage points in 2016"
+  ]
+}

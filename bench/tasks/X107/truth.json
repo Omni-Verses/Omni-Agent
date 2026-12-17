@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 16000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "sport",
+      "type": "label",
+      "value": "Fencing",
+      "choices": [
+        "Fencing",
+        "Boxing",
+        "Wrestling",
+        "Running",
+        "Archery",
+        "Weightlifting"
+      ],
+      "accept_conditional": false,
+      "note": "LibriSpeech transcript 1272-141231-0019: 'THERE COULD BE LITTLE ART IN THIS LAST AND FINAL ROUND OF FENCING', 0020 'JUST THRUST AND PARRY'",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "ten_seconds_time_s",
+      "type": "time",
+      "value": 111.6,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "Transcript 0016 is only the full sentence 'TEN SECONDS'; take the speech onset of this sentence in the concatenated recording",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "one_minute_to_ten_seconds_s",
+      "type": "numeric",
+      "value": 78.3,
+      "tol": "abs 3",
+      "accept_conditional": false,
+      "note": "Difference from the speech onset of 'ONE MINUTE A VOICE SAID' at the start of sentence 0004 to the speech onset of 0016",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio (flac, 2-min read story)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "LibriSpeech dev-clean speaker 1272 chapter 141231, utterances 0000-0020 in order (via HF hf-internal-testing/librispeech_asr_dummy)",
+  "traps": [
+    "The time announcements one minute and ten seconds can easily make people guess Boxing",
+    "The competition event appears only once in the later part"
+  ]
+}

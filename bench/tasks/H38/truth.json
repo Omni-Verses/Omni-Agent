@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "spectral_time_span_s",
+      "type": "numeric",
+      "value": 4.32,
+      "tol": "abs 0.02",
+      "accept_conditional": false,
+      "note": "Ultrasound region: PhysicalUnitsXDirection 4 (s), PhysicalDeltaX 0.006 s/px over columns 40..759 (720 px) = 4.32 s; (X1-X0) x 0.006 = 4.314 s also accepted.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "baseline_row_px",
+      "type": "numeric",
+      "value": 400,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "Zero-shift baseline = RegionLocationMinY0 60 + ReferencePixelY0 340 (reference pixel is relative to the region origin) = image row 400; the drawn baseline line is visible at row 400.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "psv_cm_s",
+      "type": "insufficient",
+      "note": "(T4 rule 1) The spectral region is calibrated in Doppler shift (PhysicalUnitsYDirection=5, Hz); peak shift 3.23 kHz at TransducerFrequency 5.0 MHz. v = c*fd/(2*f0*cos(theta)) needs the insonation/angle-correction angle, which is not recorded (no DopplerCorrectionAngle, no burned-in angle, spectral-only layout). theta=60 deg -> 99.6 cm/s; theta=45 deg -> 70.4 cm/s; theta=50 deg -> 77.5 cm/s; theta=70 deg -> 145.6 cm/s; theta=0 deg -> 49.8 cm/s (60 deg most common protocol angle).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ri",
+      "type": "numeric",
+      "value": 0.662,
+      "tol": "abs 0.04",
+      "note": "(T4 rule 2) RI = (PSV-EDV)/PSV from the envelope in shift units; angle, transmit frequency and speed of sound cancel. Baseline = ReferencePixelY0 (340) relative to RegionLocationMinY0 (60) = row 400 (also visible as the drawn baseline). Mean of per-beat RI; EDV = end-diastolic minimum before each upstroke.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "vascular ultrasound PW spectral Doppler (US DICOM, ultrasound regions)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "spectral axis in Hz (PhysicalUnitsY=5), PhysicalDeltaY negative",
+    "baseline is ReferencePixelY0 relative to region origin, not region bottom",
+    "angle not recorded -> PSV insufficient"
+  ]
+}

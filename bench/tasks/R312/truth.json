@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "channel_count",
+      "type": "numeric",
+      "value": 23,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "EDF header ns = 23 (with 'T8-P8' appearing twice; after deduplication there are 22 lead names).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 256.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "All channels are 256 Hz.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "seizure_onset_s",
+      "type": "numeric",
+      "value": 267.0,
+      "tol": "abs 10",
+      "accept_conditional": false,
+      "note": "CHB-MIT expert annotation: starts at 327 s in the original file, cropping start at 60 s → 267 s; program check: the 2 s line length of 18 longitudinal bipolar leads first exceeds 2.5 times the median at 272.0 s.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "seizure_duration_s",
+      "type": "numeric",
+      "value": 93.0,
+      "tol": "abs 25",
+      "accept_conditional": false,
+      "note": "CHB-MIT expert annotation: 327–420 s in the original file (267–360 s after cropping), duration 93 s; the amplitude in the ending segment gradually attenuates, the boundary is not as clear as the onset, and about 120 s later there are still sporadic high-amplitude discharges (not part of the seizure), so the tolerance is relaxed to 25 s.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "Scalp EEG EDF (23 ch bipolar, 256 Hz)",
+  "category": "physio",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "PhysioNet CHB-MIT Scalp EEG Database v1.0.0, chb01_21.edf + chb01-summary.txt, https://physionet.org/files/chbmit/1.0.0/",
+  "traps": [
+    "There is a duplicate lead name",
+    "There are still sporadic high-amplitude discharges after the seizure, but they are not the seizure itself"
+  ]
+}

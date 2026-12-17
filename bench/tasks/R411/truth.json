@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "pivot_count",
+      "type": "numeric",
+      "value": 21,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "Segmentation (dark vegetated pixels vs bright sand, erosion to split touching circles) finds 21 circles; counted by eye on the image as 2+2+1+3+3+5+5 rows = 21.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "small_pivot_quadrant",
+      "type": "label",
+      "value": "Lower left",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "Smallest circle (d = 600 m vs median 733 m) centred at row 555, col 167 of 720x720.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy",
+      "choices": [
+        "Upper left",
+        "Upper right",
+        "Lower left",
+        "Lower right"
+      ]
+    },
+    {
+      "key": "pivot_diameter_m",
+      "type": "numeric",
+      "value": 733.0,
+      "tol": "rel 0.08",
+      "accept_conditional": false,
+      "note": "Median equivalent-area diameter of the segmented circles x 10 m (bounding boxes give 730-750 m).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "pivot_total_area_km2",
+      "type": "numeric",
+      "value": 8.7,
+      "tol": "rel 0.1",
+      "accept_conditional": false,
+      "note": "Sum of segmented circle areas (20 x ~0.42 km2 + 1 x ~0.28 km2).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "satellite true-colour image (PNG, 720x720, 10 m)",
+  "category": "remote_sensing",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Copernicus Sentinel-2 L2A TCI (visual) via Microsoft Planetary Computer, item S2B_MSIL2A_20240323T082619_R021_T35QPE_20240323T130542 (desert centre-pivot farms, East Oweinat, Egypt). Crop: https://planetarycomputer.microsoft.com/api/data/v1/item/crop/675600,2492760,682800,2499960.tif?collection=sentinel-2-l2a&item=S2B_MSIL2A_20240323T082619_R021_T35QPE_20240323T130542&assets=visual&coord_crs=epsg:32635&dst_crs=epsg:32635 . Transform: native 10 m grid crop, saved as plain RGB PNG (georeferencing dropped).",
+  "traps": [
+    "Adjacent circular fields are tangent to each other in the grid and will be connected together during automatic segmentation",
+    "1 circle is smaller than the others"
+  ]
+}

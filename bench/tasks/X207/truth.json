@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 29.97,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "30000/1001; recomputed in verify()."
+    },
+    {
+      "key": "warning_light_on_s",
+      "type": "numeric",
+      "value": 3.15,
+      "tol": "abs 0.7",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium",
+      "note": "Frame crops every 3 frames: lamps dark at f93 (3.10 s), both lamps red at f96 (3.20 s). Barrier starts lowering ~8.3 s and is horizontal by ~19 s. verify() re-detects the red-pixel onset."
+    },
+    {
+      "key": "train_car_count",
+      "type": "numeric",
+      "value": 4,
+      "tol": "abs 0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Slit-scans at image columns x=700 and x=1180 over 54.3-60.5 s: two units, each with 2 cars (car joints ~56.0 s and ~58.4 s, cab-to-cab coupling ~57.3 s, one pantograph per unit). Commons description: train 4454 = Plan V units 469 + 963 (2 cars each)."
+    },
+    {
+      "key": "warning_to_train_s",
+      "type": "numeric",
+      "value": 51.6,
+      "tol": "abs 1.5",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard",
+      "note": "Train runs left to right; front reaches column x=700 at ~54.5 s and x=1180 at ~54.9 s (slit-scan), automatic column-difference onsets 54.72 s and 55.09 s; i.e. passes the crossing in front of the camera at ~54.8 s; minus light-on time."
+    }
+  ],
+  "modality": "video (hand-held, level crossing)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "Wikimedia Commons, CC BY-SA 4.0, PiusImpavidus via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Overweg_Niftrik.webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/7/79/Overweg_Niftrik.webm ; transform: Original 720p VP9 file stream-copied, audio (bells) dropped, metadata stripped.",
+  "traps": [
+    "two coupled units look like one long train",
+    "motion blur while passing (~5 s)",
+    "long waiting time with nothing happening (19-50 s)"
+  ]
+}

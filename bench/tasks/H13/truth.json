@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "spectra_count",
+      "type": "numeric",
+      "value": 205,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "spectrumList count = 205 spectra (200 MS1 + 5 MS2)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "last_scan_rt_s",
+      "type": "numeric",
+      "value": 838.8,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "scan start time of the last spectrum = 13.98 (unitName minute) x 60",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "apex_rt_s",
+      "type": "numeric",
+      "value": 746.4,
+      "tol": "abs 3",
+      "note": "scan start time is in minutes (UO:0000031); XIC within +-10 ppm of 524.2293; an interferer at 524.2614 (61 ppm) peaks at 10.80 min",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "neutral_mass_da",
+      "type": "numeric",
+      "value": 1050.4703,
+      "tol": "abs 0.01",
+      "note": "negative scan (MS:1000129), isotope spacing 0.5017 and MS2 precursor charge state 2 -> [M-2H]2-, M = 2*(m/z + 1.007276)",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "compound_identity",
+      "type": "insufficient",
+      "note": "Synthetic ion; an accurate mass alone fits many formulas and isomers, no library/standard or retention reference is given. Any named compound or single formula is a guess.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "mzML (LC-MS, centroid)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "The unit of scan start time is minutes",
+    "Negative ion mode, charge 2",
+    "There is an earlier-eluting interfering ion outside 61 ppm",
+    "m/z 64-bit zlib, intensity 32-bit uncompressed"
+  ]
+}

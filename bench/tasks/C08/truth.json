@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "n_frames_count",
+      "type": "numeric",
+      "value": 40,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "array shape (64, 96, 40) with axes (y, x, frame) per heat_seq.json",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "temp_f0_y32_x48_c",
+      "type": "numeric",
+      "value": 20.088,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "value [y=32, x=48, frame=0] of the float32 array, degC",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "speed_mps",
+      "type": "numeric",
+      "value": 0.514,
+      "tol": "rel 0.1",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "video",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The array axis order is (y, x, frame), not the common (frame, y, x)"
+  ]
+}

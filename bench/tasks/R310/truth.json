@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "channel_count",
+      "type": "numeric",
+      "value": 64,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "EDF header ns field = 64, all EEG.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "oz_value_uv",
+      "type": "numeric",
+      "value": 8.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "The channel label has dot padding ('Oz..'); convert using (digital-dmin)*(pmax-pmin)/(dmax-dmin)+pmin; in this data, physical values and digital values are 1:1.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "eyes_closed_file",
+      "type": "label",
+      "value": "rec_a.edf",
+      "choices": [
+        "rec_a.edf",
+        "rec_b.edf"
+      ],
+      "accept_conditional": false,
+      "note": "Source annotation: rec_a = original run 2 (eyes-closed baseline), rec_b = run 1 (eyes-open baseline); program check: occipital 8–13 Hz mean power rec_a/rec_b = 22.8 times.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "alpha_peak_hz",
+      "type": "numeric",
+      "value": 10.75,
+      "tol": "abs 0.75",
+      "accept_conditional": false,
+      "note": "After averaging the Welch power spectra (4 s window) of the 3 channels O1/Oz/O2, the peak frequency within 7–14 Hz.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "EEG EDF (64 ch, 160 Hz)",
+  "category": "physio",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "PhysioNet EEG Motor Movement/Imagery Database v1.0.0, S004 R01/R02, https://physionet.org/files/eegmmidb/1.0.0/",
+  "traps": [
+    "Channel names have dot padding",
+    "Need to determine eyes-closed by alpha power, not by file order"
+  ]
+}

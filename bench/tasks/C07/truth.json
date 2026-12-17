@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "png_bit_depth",
+      "type": "numeric",
+      "value": 16,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PNG IHDR bit depth (grayscale 16-bit)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "counts_r120_c160",
+      "type": "numeric",
+      "value": 7397,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "raw 16-bit value at row 120, column 160 (0-based)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "max_temp_c",
+      "type": "insufficient",
+      "value_counts": 8386,
+      "note": "There is no radiometric calibration, so counts cannot be converted to temperature",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "image",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Common defaults 0.01 K/count or 0.04 K/count"
+  ]
+}

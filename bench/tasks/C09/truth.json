@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "key": "slice_spacing_mm",
+      "type": "numeric",
+      "value": 3.5,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "NIfTI pixdim[3] (zooms 0.9 x 0.9 x 3.5 mm)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "voxel_80_80_20_value",
+      "type": "numeric",
+      "value": 895.36,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "stored value at array index (80, 80, 20) (0-based); scl_slope is NaN so no scaling",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "volume_ml",
+      "type": "numeric",
+      "value": 41.5,
+      "tol": "rel 0.1",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "easy"
+    }
+  ],
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev"
+}

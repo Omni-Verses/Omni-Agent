@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "key": "vertex_count",
+      "type": "numeric",
+      "value": 35947,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PLY header element vertex; program count. Note 1113 vertices are not referenced by any face (still counted, as declared in file).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "object_label",
+      "type": "label",
+      "value": "rabbit",
+      "choices": [
+        "rabbit",
+        "dragon",
+        "Buddha statue",
+        "armadillo",
+        "horse",
+        "teapot",
+        "cat"
+      ],
+      "accept_conditional": false,
+      "note": "Known content of the source model (Stanford Bunny); confirmed by rendering the mesh.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "hole_count",
+      "type": "numeric",
+      "value": 5,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Edges used by exactly one face, grouped into connected loops (every boundary vertex has degree 2).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "surface_area_cm2",
+      "type": "numeric",
+      "value": 571.3,
+      "tol": "rel 0.02",
+      "accept_conditional": false,
+      "note": "Sum of triangle areas (m^2) x 1e4.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "3D triangle mesh (ascii PLY)",
+  "category": "3d",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Stanford 3D Scanning Repository, Stanford Bunny bun_zipper.ply (https://graphics.stanford.edu/data/3Dscanrep/), via Open3D mirror https://github.com/isl-org/open3d_downloads/releases/download/20220201-data/BunnyMesh.ply",
+  "traps": [
+    "Some of the vertices declared in the file are not referenced by any triangular face",
+    "The PLY vertices have extra confidence/intensity properties",
+    "The mesh is not closed, so its volume cannot be computed directly as a closed solid"
+  ]
+}

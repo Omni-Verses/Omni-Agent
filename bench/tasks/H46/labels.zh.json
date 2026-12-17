@@ -1,0 +1,11 @@
+{
+  "thickening_quadrant": {
+    "value": "颞上",
+    "choices": [
+      "颞上",
+      "颞下",
+      "鼻上",
+      "鼻下"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "saved_steps_count",
+      "type": "numeric",
+      "value": 11,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "wf.hds: 33 HEAD records = 11 time steps (period 1 step 1, period 2 steps 1-10) x 3 layers.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "head_l2_r30_c40_t70_m",
+      "type": "numeric",
+      "value": 44.7831,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "MF6 binary head record (kstp 10, kper 2, TOTIM 70, layer 2), float64 array [row 30, col 40] (1-based) = 44.7831 m.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "ow3_drawdown_m",
+      "type": "numeric",
+      "value": 1.831,
+      "tol": "rel 0.05",
+      "note": "OW-3 lies in layer 2, row 41, column 47: XORIGIN/YORIGIN is the lower-left grid corner, the grid is rotated ANGROT = 20.0 deg counter-clockwise, row 1 is the northern (top) row and DELR/DELC vary (10 m refined around the well, 50/40 m outside). wf.hds is MF6 double precision (record header kstp, kper, pertim, totim, text, ncol, nrow, ilay). Drawdown = steady-state head (kper 1) - head at kper 2 with PERTIM 30 d (TOTIM 40 d, because the steady-state period has PERLEN 10 d) = 1.831 m. Reference to STRT 50.0 m, TOTIM 30 (PERTIM 20), an unrotated grid or row 1 taken as the southern row all give values outside the tolerance.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cone_area_ha",
+      "type": "numeric",
+      "value": 56.7,
+      "tol": "rel 0.06",
+      "note": "Sum of DELR x DELC over active layer-1 cells with steady-state head - head(PERTIM 30) >= 1 m: 2221 cells, 56.7 ha. Cell areas range from 100 m2 (refined) to 2000 m2; cell count times the mean cell area or times 100 m2 is far off; reading TOTIM 30 or the STRT reference also shifts the area.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "layer1_storage_release_m3",
+      "type": "insufficient",
+      "note": "Released volume = specific yield x drawdown volume. The drawdown volume of layer 1 at PERTIM 30 is 2.521e+06 m3, but SY is in wf.sto, which is listed in wf.nam but not supplied, and the pumping rate (wf.wel) and K (wf.npf) are missing too, so no water balance can stand in. Unconfined sand/gravel SY 0.10 / 0.20 / 0.30 gives 2.52e+05 / 5.04e+05 / 7.56e+05 m3. Reporting the drawdown volume itself as water volume (SY = 1) is the naive error.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "groundwater flow model output (MODFLOW 6 DIS/TDIS/IC text + binary head file)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "MF6 DIS XORIGIN/YORIGIN is the lower-left corner, ANGROT rotation, row 1 = north",
+    "variable DELR/DELC (refined around the well): cell areas differ",
+    "binary heads are double precision with MF6 record headers",
+    "steady-state period 1 (PERLEN 10 d) shifts TOTIM: use PERTIM 30 d",
+    "drawdown reference is the steady-state head, not STRT",
+    "specific yield (STO package) not supplied: storage release insufficient"
+  ]
+}

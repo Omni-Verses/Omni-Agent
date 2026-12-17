@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 32000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "dog_bark_count",
+      "type": "numeric",
+      "value": 6,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Constructed ground truth: only 6 single dog-bark segments were inserted (ESC-50 dog class clips containing only one bark, with spectra checked one by one); the other 14 segments are distractors such as crow, hen, can opening, cough, knock, footsteps, etc.; one bark overlaps with footsteps",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "fourth_bark_onset_s",
+      "type": "time",
+      "value": 98.8,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "Placement onset of the 4th dog-bark segment (overlapping with footsteps)",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "first_last_bark_gap_s",
+      "type": "numeric",
+      "value": 148.7,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "Difference between the onset times of the last and first dog barks",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio (mp3, long environmental mixture)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "ESC-50 labelled clips (https://github.com/karoldvl/ESC-50) over real bird/wind ambience clips",
+  "traps": [
+    "Short sounds such as crow calls, coughs, can opening, and knocks may be detected as dog barks by energy detection",
+    "One dog bark overlaps with footsteps",
+    "Birdsong background is continuously present"
+  ]
+}

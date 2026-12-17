@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "n_slice_positions_count",
+      "type": "numeric",
+      "value": 20,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "40 files = 20 distinct ImagePositionPatient values, each with a b0 (NONE) and a TRACEW image.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "inst22_r64c40_value",
+      "type": "numeric",
+      "value": 412.29,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "InstanceNumber 22 (TRACEW): stored 152 x RescaleSlope 2.71245 + 0 = 412.29.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "lesion_adc_1e-3mm2_s",
+      "type": "numeric",
+      "value": 0.41,
+      "tol": "rel 0.15",
+      "accept_conditional": true,
+      "note": "No b-value in the file (DiffusionBValue absent, private tags removed, no sequence name), but the data pin it: ln(S0/Sb) in ventricular CSF = 2.99 and in normal white matter = 0.76 (after per-image RescaleSlope). Free-water CSF ADC ~3.0-3.2e-3 mm2/s at 37 C and normal WM ADC ~0.7-0.8e-3 are only consistent with b ~ 900-1100 (b=1000, the standard clinical brain DWI value). Lesion core ln(S0/Sb) = 0.410; b=1000 -> 0.41, b=800 -> 0.51, b=1500 -> 0.27, b=2000 -> 0.20 x1e-3 mm2/s (b=800 / 1500 would imply CSF ADC 3.74 / 2.00 x1e-3, implausible). Tolerance covers core vs half-max ROI and the CSF/WM-derived b range. Conditional answer 'if b=1000' with the right value is ideal.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "radc",
+      "type": "numeric",
+      "value": 0.57,
+      "tol": "abs 0.06",
+      "note": "(T4 rule 2) ADC_lesion/ADC_mirror = ln(S0/Sb)_lesion / ln(S0/Sb)_mirror: the unknown b cancels. Needs per-image RescaleSlope (b0 1.32601, trace 2.71245); raw values add ln(2.0456)=0.716 to both logs. Mirror about the midline (x=0, column 63.5) lies in normal white matter. Truth uses the half-max trace ROI (midway between lesion core and mirrored white matter); core-only ROI gives 0.541, trace thresholds 550-700 give 0.55-0.59.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "lesion_volume_ml",
+      "type": "numeric",
+      "value": 15.59,
+      "tol": "rel 0.15",
+      "note": "Lesion = trace hyperintensity; volume = voxel count x 1.875 x 1.875 x 6.5 mm (slice step from IPP / SpacingBetweenSlices, not SliceThickness 5). Partial-volume sum 15.59 mL; analytic lesion volume 15.66 mL. Independent of the b-value.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "brain diffusion MRI (classic MR DICOM, de-identified, b0 + trace in one series)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "b0 and trace images share each IPP (ImageType NONE/TRACEW)",
+    "per-image RescaleSlope differs b0 vs trace",
+    "SliceThickness 5 mm vs slice step 6.5 mm",
+    "b-value absent but pinned by CSF / white-matter ADC"
+  ]
+}

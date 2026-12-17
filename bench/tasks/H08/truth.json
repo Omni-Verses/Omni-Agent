@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "grib_messages_count",
+      "type": "numeric",
+      "value": 4,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "GRIB2 messages: 2t, t 850 hPa, prmsl, tp",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "prmsl_max_hpa",
+      "type": "numeric",
+      "value": 1021.117,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "max over the grid of the prmsl message (Pa) / 100",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "valid_time",
+      "type": "time",
+      "value": "2026-01-15T18:00:00+00:00",
+      "tol": "abs 60s",
+      "note": "reference 2026-01-14 12Z + forecastTime 1800 min (indicatorOfUnitOfTimeRange=0 minutes).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "t2m_degc",
+      "type": "numeric",
+      "value": -0.53,
+      "tol": "abs 0.4",
+      "note": "rotated_ll grid (south pole -35.0,15.0); point -> rotated (1.307,-0.721); nearest grid value; bilinear agrees within 0.15. 2 m message (typeOfFirstFixedSurface 103), not 850 hPa.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "precip_6h_mm",
+      "type": "insufficient",
+      "note": "Only tp accumulated over 0-30 h (PDT 4.8, lengthOfTimeRange 1800 min) = 15.1 mm; no 0-24 h field to difference. Reading it as 6-h gives 15.1 mm; uniform 1/5 share gives 3.0 mm.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "grib2_nwp",
+  "category": "weather",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "time unit minutes, valid = ref + 30 h",
+    "rotated lat/lon grid, jScansPositively=1",
+    "2 m and 850 hPa temperature both present, K",
+    "tp is a 0-30 h accumulation"
+  ]
+}

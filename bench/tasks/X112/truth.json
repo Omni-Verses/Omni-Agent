@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 22050,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "background_events_order",
+      "type": "label",
+      "value": [
+        "knocking",
+        "dog barking"
+      ],
+      "choices": [
+        "knocking",
+        "dog barking",
+        "cat meowing",
+        "telephone ringing",
+        "door closing",
+        "footsteps",
+        "coughing",
+        "birdsong",
+        "clapping"
+      ],
+      "accept_conditional": false,
+      "note": "Construction: one ESC-50 segment (door_wood_knock, dog) is overlaid between each of two read-aloud sentences; categories come from the dataset annotations",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sentence_during_first_event",
+      "type": "label",
+      "value": "He eats and sleeps very steadily, replied the new king.",
+      "choices": [
+        "The little girl had been asleep, but she heard the raps and opened the door.",
+        "The king has fled in disgrace and your friends are asking for you.",
+        "I also offered to help your brother to escape, but he would not go.",
+        "He eats and sleeps very steadily, replied the new king.",
+        "I hope he doesn't work too hard, said Shaggy."
+      ],
+      "accept_conditional": false,
+      "note": "The start point of the first overlaid sound, 22.38 s, falls within the speech interval 21.07–24.12 s of 1272-135031-0007; option 0003 mentions knocking (raps), which is a content trap",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "first_to_last_event_s",
+      "type": "numeric",
+      "value": 13.0,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "Difference between the start times of the two overlaid sounds",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio (flac, speech with overlaid sound events)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "LibriSpeech dev-clean 1272-135031-0003..0015 (via HF hf-internal-testing/librispeech_asr_dummy) + ESC-50 clips (https://github.com/karoldvl/ESC-50)",
+  "traps": [
+    "Option A mentions knocking (raps), but the knocking sound does not occur during that sentence",
+    "The overlaid sounds occur at the same time as the speech"
+  ]
+}

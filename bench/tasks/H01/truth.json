@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "ppg_fs_hz",
+      "type": "numeric",
+      "value": 50.0,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "afe.odr_hz 100 / afe.smp_ave 2 = 50 Hz; confirmed by host_ms: 25 samples per 500 ms packet",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ppg_samples_count",
+      "type": "numeric",
+      "value": 9000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "data rows in kwb3_0042.csv (comment header excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "hr_bpm",
+      "type": "numeric",
+      "value": 56.91,
+      "tol": "abs 2",
+      "note": "fs = afe.odr_hz / afe.smp_ave = 50 Hz; verifiable from host_ms (500 ms per 25-sample packet).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "spo2_pct",
+      "type": "insufficient",
+      "note": "Needs a red (~660 nm) and an IR channel plus a device calibration curve. led1 is 528 nm green, led2 940 nm IR; no red channel. Treating led1 as red with SpO2=110-25R gives about 96 %; other empirical curves (104-17R) give ~94 %.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "ppg_wrist",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "near",
+  "traps": [
+    "afe.smp_ave=2: stored rate is odr/2 = 50 Hz, reading 100 Hz doubles HR",
+    "led1 is green (528 nm), not red: SpO2 cannot be computed"
+  ]
+}

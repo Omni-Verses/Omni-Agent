@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "key": "gyro_rate_hz",
+      "type": "numeric",
+      "value": 403.7,
+      "tol": "rel 0.02",
+      "accept_conditional": false,
+      "note": "Average sampling rate of the time column in gyro_log.csv (number of samples/duration), computed by program",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "video_t0_in_log_s",
+      "type": "numeric",
+      "value": 1292.421,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "Construction: log clock = camera clock + 1287.416 s; video frame 0 = original clip frame 120 (5.005 s). verify cross-checks using cross-correlation between the video's horizontal optical flow and the w2 column (best lag within ±0.1 s)",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "yaw_axis_label",
+      "type": "label",
+      "value": "w2 positive = right turn",
+      "choices": [
+        "w1 positive = left turn",
+        "w1 positive = right turn",
+        "w2 positive = left turn",
+        "w2 positive = right turn",
+        "w3 positive = left turn",
+        "w3 positive = right turn"
+      ],
+      "accept_conditional": false,
+      "note": "Original GPMF gyroscope order (z,x,y), z is the vertical axis (positive = left turn); output w2=-z. Visual check from extracted frames: at original clip 14.2 s, when z<0, image content moves left (camera turns right); verify cross-checks using correlation between optical flow and each column",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "heading_change_0_to_20s_deg",
+      "type": "numeric",
+      "value": 170.8,
+      "tol": "abs 6",
+      "accept_conditional": false,
+      "note": "After alignment, integrate w2 (right positive) over the log interval corresponding to video 0 s to 20 s",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "video+imu",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "GoPro gpmf-parser sample hero5.mp4: https://github.com/gopro/gpmf-parser/raw/master/samples/hero5.mp4",
+  "traps": [
+    "The gyroscope log is longer than the video, with a turn at the beginning that is not visible in the video",
+    "The column names do not correspond to the axis directions, and one column has its sign inverted",
+    "Estimating the rotation angle from the video alone tends to bias toward integers like 180/90"
+  ]
+}

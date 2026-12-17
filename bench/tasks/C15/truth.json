@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "key": "n_points_count",
+      "type": "numeric",
+      "value": 50000,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PLY header 'element vertex 50000' (binary_little_endian float xyz)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "coord_unit_label",
+      "type": "label",
+      "value": "cm",
+      "tol": null,
+      "choices": [
+        "mm",
+        "cm",
+        "m",
+        "inch"
+      ],
+      "accept_conditional": false,
+      "note": "PLY header line 'comment units centimeters'",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "roof_area_m2",
+      "type": "numeric",
+      "value": 26.24,
+      "tol": "rel 0.08",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "3d",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The unit is written in the comment line of the PLY header (cm); the area must be calculated on the inclined plane"
+  ]
+}

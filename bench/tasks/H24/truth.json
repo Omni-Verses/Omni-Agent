@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "sensor_width_px",
+      "type": "numeric",
+      "value": 1280,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ASCII header '% geometry 1280x720' / '% format EVT3;height=720;width=1280'.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "event_count",
+      "type": "numeric",
+      "value": 891639,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "EVT 3.0 16-bit little-endian words after '% end': count of EVT_ADDR_X words (type 0x2), plus set bits of VECT_12/VECT_8 masks (none present).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 30.0,
+      "tol": "abs 0.2",
+      "note": "EVT3 timestamp is 24-bit us (TIME_HIGH<<12 | TIME_LOW); unwrap at each TIME_HIGH decrease (2 wraps).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    },
+    {
+      "key": "rpm_last_1s",
+      "type": "numeric",
+      "value": 445.9,
+      "tol": "rel 0.04",
+      "note": "3 blades (visible in a 2 ms event frame); rotation = blade-pass / 3. Average over [t_last-1, t_last].",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "tip_speed_mps",
+      "type": "insufficient",
+      "note": "fan radius is 30 px, physical size and optics unknown. Common case-fan sizes: 80 mm -> 1.87 m/s, 92 mm -> 2.15 m/s, 120 mm -> 2.80 m/s, 140 mm -> 3.27 m/s",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "event camera (EVT 3.0 raw)",
+  "category": "video",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "24-bit timestamp wraps every 16.777 s",
+    "3-blade fan: event periodicity = 3x rotation",
+    "physical scale missing"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "slice_z_spacing_mm",
+      "type": "numeric",
+      "value": 0.09,
+      "tol": "abs 0.002",
+      "accept_conditional": false,
+      "note": "VoxelSizeZ 0.045 mm (recon INI) x export step 2 (export_log: range 0-239, step 2) = 0.09 mm.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "z100_r20c75_value",
+      "type": "numeric",
+      "value": 30741,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "HSG-118_z100.tif (16-bit, 150 x 150), row 20, column 75.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "largest_pore_volume_mm3",
+      "type": "numeric",
+      "value": 0.4807,
+      "tol": "rel 0.12",
+      "note": "Voxel 0.045 mm in-plane (INI); export_log says every 2nd slice was exported and names keep the original index -> z spacing 0.09 mm. Slice names are not zero-padded: sort numerically, a lexicographic sort scrambles z and fragments the long shrinkage pore. TIFF resolution tags (72 dpi) are meaningless. Truth: analytic ellipsoid volume of the simulated pore; voxel count x 0.045^2 x 0.09 of a mid-grey threshold segmentation agrees within a few percent.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "porosity_pct",
+      "type": "numeric",
+      "value": 0.361,
+      "tol": "rel 0.15",
+      "note": "Closed air regions inside the part (not connected to the outside or the through-bore) / part envelope (material + pores, bore excluded). Rule 2: the INI gives no mapping from 16-bit grey values to attenuation; porosity from a threshold segmentation is independent of any monotonic grey mapping (and of the z spacing, as a ratio). Truth from the analytic pore and envelope volumes.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sample_mass_g",
+      "type": "insufficient",
+      "note": "Material volume = 257.9 mm3 (envelope minus pores), but the alloy is not given and the grey values are uncalibrated. Rule 1: die castings are most often aluminium (A380/ADC12 ~2.70 g/cm3) -> 0.696 g; zinc (Zamak ~6.6) -> 1.702 g and magnesium (AZ91D ~1.81) -> 0.467 g are real alternatives.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "industrial CT (TIFF slice stack + reconstruction INI)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "every 2nd slice exported: z spacing 2x in-plane voxel",
+    "non-zero-padded slice names (lexicographic order wrong)",
+    "TIFF 72 dpi resolution tags",
+    "through-bore is not porosity",
+    "grey mapping unstated (rule 2)",
+    "alloy density unstated (rule 1)"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "female_ft_median_2023_usd",
+      "type": "numeric",
+      "value": 55240,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Table A-7 row 2023, full-time year-round female median earnings (also printed on Figure 6).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "min_ratio_year",
+      "type": "numeric",
+      "value": 1973,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Table A-7 female-to-male ratio minimum 0.566 in 1973.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_year_ratio_ge_070",
+      "type": "numeric",
+      "value": 1990,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Table A-7: 1989 0.687, 1990 0.716 (1991 drops back to 0.699). Footnote digits glued to years (e.g. '199214') must be stripped.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "female_ft_growth_1990_2023_pct",
+      "type": "numeric",
+      "value": 30.75,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "(55,240 / 42,250 - 1) x 100 from Table A-7 (2023 dollars).",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "PDF report excerpt (vector figure + table)",
+  "category": "document",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "U.S. Census Bureau, Income in the United States: 2023 (P60-282), https://www2.census.gov/library/publications/2024/demo/p60-282.pdf",
+  "traps": [
+    "Footnote numbers appear immediately after the years in the table",
+    "2013 and 2017 each have two rows",
+    "The table is arranged in reverse chronological order"
+  ]
+}

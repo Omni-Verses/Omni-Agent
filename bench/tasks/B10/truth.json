@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 1805.556,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "number of samples / fs (fs=250Hz in the header comment); (N-1)/fs is within tolerance",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "value_at_600s_mv",
+      "type": "numeric",
+      "value": 0.087,
+      "tol": "abs 0.0005",
+      "accept_conditional": false,
+      "note": "sample index 600 s x 250 Hz = 150000 (first sample at 0 s), in mV",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_hr_bpm",
+      "type": "numeric",
+      "value": 98.2,
+      "tol": "rel 0.05",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "fastest_minute_hr_bpm",
+      "type": "numeric",
+      "value": 107,
+      "tol": "abs 4",
+      "top3": [
+        4,
+        1,
+        6
+      ],
+      "per_min": [
+        106,
+        101,
+        100,
+        107,
+        104,
+        106,
+        103,
+        95,
+        94,
+        97,
+        101,
+        98,
+        95,
+        98,
+        98,
+        95,
+        93,
+        94,
+        92,
+        103,
+        105,
+        97,
+        101,
+        99,
+        99,
+        103,
+        92,
+        91,
+        89,
+        90
+      ],
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Long signal (about 450,000 points), cost and consistency"
+  ]
+}

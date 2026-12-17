@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 29.97,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "30000/1001; recomputed in verify()."
+    },
+    {
+      "key": "ignition_order_label",
+      "type": "label",
+      "value": "right, left, middle",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Count of bright pixels inside each engine circle, frame by frame: right circle first dot lit at f262 (8.74 s), fully lit by f270; left circle starts f273 (9.11 s); middle circle starts f277 (9.24 s). With 0.5 s sampling all three look simultaneous. verify() recomputes the order.",
+      "choices": [
+        "right, left, middle",
+        "right, middle, left",
+        "left, middle, right",
+        "left, right, middle",
+        "middle, left, right",
+        "middle, right, left",
+        "all at the same time"
+      ]
+    },
+    {
+      "key": "speed_at_10km_kmh",
+      "type": "numeric",
+      "value": 1349,
+      "tol": "abs 10",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Frame-by-frame reading of the HUD: altitude 9.9 until f2332 (speed 1349), first 10.0 at f2333 (77.84 s, speed 1349, clock T+00:01:07); speed rises ~1 km/h per frame (1340 at f2324, 1356 at f2339)."
+    },
+    {
+      "key": "ignition_lead_s",
+      "type": "numeric",
+      "value": 1.53,
+      "tol": "abs 0.3",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard",
+      "note": "Clock shows 00:00:00 from f280 to f341; the sign glyph changes from '-' to '+' between f307 and f308 (10.26 s). First lit engine dot f262 (8.74 s). (308 - 262) / 29.97 s. verify() recomputes both frames."
+    }
+  ],
+  "modality": "video (launch livestream with telemetry overlay)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, Public domain, NASA, via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Launch_of_the_Roman_Space_Telescope_(NASA_livestream).webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/3/36/Launch_of_the_Roman_Space_Telescope_%28NASA_livestream%29.webm ; transform: Original 1080p AV1 file re-encoded to H.264 (CRF 20, same resolution and frame rate) because some decoders reject its AV1 stream; audio dropped, metadata stripped.",
+  "traps": [
+    "three circles ignite within 0.5 s of each other",
+    "clock reads 00:00:00 for about 2 s around T-0",
+    "speed changes every frame; must use the exact frame where altitude turns 10.0"
+  ]
+}

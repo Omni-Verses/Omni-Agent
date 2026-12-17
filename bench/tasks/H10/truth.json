@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "df17_frames_count",
+      "type": "numeric",
+      "value": 766,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "frames whose first 5 bits (DF) = 17 (112-bit); the other 25 are DF11",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "zqv481_icao_hex",
+      "type": "label",
+      "value": "F0A11C",
+      "tol": null,
+      "choices": [
+        "F0A11C",
+        "F0B27E",
+        "F0C3D5"
+      ],
+      "accept_conditional": false,
+      "note": "DF17 TC 1-4 identification message with callsign ZQV481 has AA F0A11C (F0C3D5 is ZQV9134, F0B27E is XQJ2207)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "alt_ft",
+      "type": "numeric",
+      "value": 17300,
+      "tol": "abs 50",
+      "note": "DF17 TC11 altitude field has Q=0: Gillham 100-ft code (ICAO Annex 10 Vol IV); decoding as 25-ft linear gives a wrong value",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "last_lat_deg",
+      "type": "numeric",
+      "value": 46.90729,
+      "tol": "abs 0.002",
+      "note": "global CPR decode of the last even/odd pair of F0A11C (latest frame used)",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "xqj_last_lat_deg",
+      "type": "insufficient",
+      "note": "F0B27E (XQJ2207) only has odd-format CPR frames, so no global decode; a local decode needs a reference within ~180 NM and the receiver position is not given. Candidate latitudes are 360/59 = 6.10 deg apart. Using ZQV481's position as reference gives 49.4702; zone 0 gives 0.6566; the simulated truth 43.3685 is another candidate, about as far from ZQV481.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "ADS-B / Mode S raw (DF17, DF11)",
+  "category": "network",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "mid",
+  "traps": [
+    "The DF17 altitude field for ZQV481 has Q=0, which is Gillham 100 ft encoding, not 25 ft linear encoding.",
+    "XQJ2207 has only odd-format CPR frames; without a reference position there is a 6.1° latitude ambiguity. Using ZQV481 as the reference will be off by one latitude zone."
+  ]
+}

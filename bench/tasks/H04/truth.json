@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "historic_records_count",
+      "type": "numeric",
+      "value": 1327,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "rows with record_type 0 (historic, 15 min); scan (1) and sensor-start (6) rows excluded",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "glucose_20260308t1200z_mmol_l",
+      "type": "numeric",
+      "value": 13.5,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "glucose of the record_type 0 row at 2026-03-08T12:00:00Z (file unit mmol/L)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "tir_pct",
+      "type": "numeric",
+      "value": 59.31,
+      "tol": "abs 1.5",
+      "note": "historic (type 0) rows only; 70-180 mg/dL = 3.9-10.0 mmol/L; no value equals 10.0 exactly.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "night_hypo_events",
+      "type": "insufficient",
+      "note": "Timestamps are UTC ('Z'); patient time zone is not given. Night counts by UTC offset: UTC-8: 1, UTC-7: 1, UTC-6: 1, UTC-5: 2, UTC-4: 3, UTC-3: 2, UTC-2: 2, UTC-1: 4, UTC+0: 4, UTC+1: 3, UTC+2: 3, UTC+3: 3, UTC+4: 3, UTC+5: 1, UTC+6: 1, UTC+7: 1, UTC+8: 0, UTC+9: 0. UTC read as local gives 4.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "cgm",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "near",
+  "traps": [
+    "scan rows (type 1) cluster at high glucose; counting all rows lowers TIR",
+    "timestamps UTC, patient time zone unknown"
+  ]
+}

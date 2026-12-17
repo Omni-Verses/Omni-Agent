@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "pixel_size_m",
+      "type": "numeric",
+      "value": 10.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "ModelPixelScale of the GeoTIFF (UTM 15N, EPSG 32615).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "median_backscatter_db",
+      "type": "numeric",
+      "value": -21.83,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "10*log10 of the pixel median (the median commutes with the monotonic dB transform).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ship_count",
+      "type": "numeric",
+      "value": 10,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "Targets = groups of pixels > 5 dB merged within 40 px (so cross-shaped sidelobes of a ship count once). Peaks (dB): 35.4, 29.6, 27.3, 21.3, 19.4, 18.7, 17.1, 16.1, 13.5, 11.5. Next brightest point-like returns are <= -0.6 dB (faint streaks / ambiguities), so the count is not threshold-sensitive between 0 and 11 dB. Checked visually on zoomed patches.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "brightest_pair_distance_km",
+      "type": "numeric",
+      "value": 8.05,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "Distance between the peak pixels of the two brightest targets (35.4 dB at row 494 col 1505; 29.6 dB at row 880 col 799) x 10 m.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "SAR backscatter image (GeoTIFF float32, Sentinel-1 RTC gamma0 VV, UTM)",
+  "category": "remote_sensing",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Copernicus Sentinel-1 RTC (radiometrically terrain corrected) via Microsoft Planetary Computer, item S1A_IW_GRDH_1SDV_20240612T001833_20240612T001858_054283_069A65_rtc (Galveston offshore anchorage, Gulf of Mexico). Crop: https://planetarycomputer.microsoft.com/api/data/v1/item/crop/332000,3209000,352480,3225000.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20240612T001833_20240612T001858_054283_069A65_rtc&assets=vv&coord_crs=epsg:32615&dst_crs=epsg:32615&width=2048&height=1600 . Transform: native 10 m grid, first 20 rows dropped (a ship cut by the edge), alpha band dropped, rewritten as deflate float32 GeoTIFF.",
+  "traps": [
+    "The pixels are on a linear scale and need to be converted to dB",
+    "The cross-shaped sidelobes of strong targets are not additional ships",
+    "There are also several weak streaks (azimuth ambiguity/small boats) that do not meet the 5 dB threshold"
+  ]
+}

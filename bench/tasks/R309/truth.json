@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "key": "qrs_count_10s",
+      "type": "numeric",
+      "value": 8,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "The program detected 8 QRS complexes in the original 12-lead signals (times 0.30, 1.55, 2.48, 3.47, 4.95, 6.21, 7.15, 8.78 s); they were checked one by one against the rendered image when creating the question.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "ventricular_rate_bpm",
+      "type": "numeric",
+      "value": 49.5,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "note": "60 / average RR interval (RR irregular between 0.93–1.63 s); estimating by QRS count within 10 seconds ×6 gives 48, which is also within tolerance.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "rhythm",
+      "type": "label",
+      "value": "atrial fibrillation",
+      "choices": [
+        "sinus rhythm",
+        "atrial fibrillation",
+        "atrial flutter",
+        "ventricular tachycardia",
+        "third-degree AV block"
+      ],
+      "accept_conditional": false,
+      "note": "PTB-XL cardiologist annotation scp_codes = {'AFIB': 100} (validated_by_human); the image shows absolutely irregular RR intervals, no P waves, and fibrillatory waves visible in V1.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "v5_r_amplitude_mv",
+      "type": "numeric",
+      "value": 3.46,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "V5 shows the 7.5–10 s segment; R-peak raw value minus the median baseline from 80–250 ms before QRS.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "12-lead ECG rendered image (PNG)",
+  "category": "physio",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "PhysioNet PTB-XL v1.0.3 record 12542 (500 Hz) + ptbxl_database.csv label, https://physionet.org/files/ptb-xl/1.0.3/",
+  "traps": [
+    "In the 3×4 layout, each lead only shows 2.5 s",
+    "Atrial fibrillation with a slow ventricular rate; do not look only at heart rate",
+    "High voltage in V5"
+  ]
+}

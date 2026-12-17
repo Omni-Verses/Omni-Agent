@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "u2_void_count",
+      "type": "numeric",
+      "value": 81,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Column 4 (pore pressure u2) rows equal to its #COLUMNVOID -9999.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "qc_at_20m_mpa",
+      "type": "numeric",
+      "value": 15.259,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "Row with penetration length 20.00 m, column 2 (cone resistance, MPa).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "clay_qt_mpa",
+      "type": "numeric",
+      "value": 1.119,
+      "tol": "rel 0.05",
+      "note": "#ZID ground level +3.42 m NAP -> NAP -9..-10 m = penetration length 12.42-13.42 m. qt = qc + u2 (1 - a) with #MEASUREMENTVAR 3 net area ratio a = 0.58; u2 rows with #COLUMNVOID -9999 excluded. Column 4 is u2 (quantity number 6), column 5 is friction number.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sand_top_nap_m",
+      "type": "numeric",
+      "value": -13.05,
+      "tol": "abs 0.3",
+      "note": "qc rises from ~3 MPa (sandy clay) to > 12 MPa at penetration length 16.47 m = NAP -13.05 m (simulated layer boundary). Rule 2: no inclination column is recorded, so penetration length is used as depth; any realistic inclination (< 5 deg) shortens 16.5 m by < 0.06 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "clay_su_kpa",
+      "type": "insufficient",
+      "note": "su = (qt - sigma_v0) / Nkt needs the cone factor Nkt (10-20; Dutch practice often 15-20) and unit weights for sigma_v0 (not in the file). With qt ~ 1.12 MPa and sigma_v0 ~ 180-210 kPa (assumed unit weights): Nkt 15 -> ~61 kPa, Nkt 20 -> ~46 kPa, Nkt 10 -> ~92 kPa.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "modality": "piezocone penetration test (GEF-CPT-Report)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "#ZID ground level +3.42 m NAP vs penetration length",
+    "net area ratio a = 0.58 in #MEASUREMENTVAR 3",
+    "#COLUMNVOID u2 dropouts",
+    "no inclination column: depth invariant (rule 2)",
+    "su needs Nkt and unit weights"
+  ]
+}

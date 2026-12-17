@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "mlo_file",
+      "type": "label",
+      "value": "img_2.png",
+      "choices": [
+        "img_1.png",
+        "img_2.png"
+      ],
+      "accept_conditional": false,
+      "note": "Source file: img_2 = original MLO image; visual check: a triangular pectoralis major shadow is visible in the upper part of img_2, but not in img_1. The view-position letters on the original images have been covered.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mass_center_px",
+      "type": "numeric",
+      "value": [
+        94.5,
+        759.2
+      ],
+      "tol": "abs 50",
+      "accept_conditional": false,
+      "note": "CBIS-DDSM expert ROI mask centroid divided by downsampling factor 4; the mass bounding box is about 141×153 pixels. Tolerance is per component.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mass_margin",
+      "type": "label",
+      "value": "spiculated",
+      "choices": [
+        "circumscribed",
+        "obscured",
+        "indistinct",
+        "microlobulated",
+        "spiculated"
+      ],
+      "accept_conditional": false,
+      "note": "CBIS-DDSM description table: mass margins = SPICULATED (consistent across both views), mass shape = IRREGULAR, BI-RADS assessment 5.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pathology",
+      "type": "label",
+      "value": "malignant",
+      "choices": [
+        "benign",
+        "malignant"
+      ],
+      "accept_conditional": false,
+      "note": "CBIS-DDSM description table: pathology = MALIGNANT (biopsy confirmed).",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "Mammography PNG pair (CC + MLO)",
+  "category": "medical",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "TCIA CBIS-DDSM, Mass-Test P_00296 LEFT CC/MLO + ROI masks + mass_case_description_test_set.csv, https://www.cancerimagingarchive.net/collection/cbis-ddsm/",
+  "traps": [
+    "The view-position markers on the original images have been covered, so MLO must be identified from the pectoralis major.",
+    "The image has been downsampled by 4 times."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "unw_lines_count",
+      "type": "numeric",
+      "value": 640,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "EQA.dem_par nlines 640 (width 800); the .unw.geo file is 640 x 800 float32.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "unw_at_xa07_rad",
+      "type": "numeric",
+      "value": 8.5148,
+      "tol": "abs 0.02",
+      "accept_conditional": false,
+      "note": "Big-endian float32, row = (34.4381 - 34.452)/(-1.3888889e-4) = 100.1 -> 100, col = (108.7227 - 108.681)/1.3888889e-4 = 300.2 -> 300; value 8.5148 rad (neighbours 8.03-8.48).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "bowl_to_gnss_km",
+      "type": "numeric",
+      "value": 7.62,
+      "tol": "abs 0.3",
+      "note": "big-endian float32 800x640, row 0 = corner_lat (post_lat < 0, north first). Bowl centre ~ row 500.4, col 649.6 (34.3825N, 108.7712E); XA07 = row 100, col 300. Find the centre on a smoothed / coherence-masked field: the raw minimum is a low-coherence unwrapping-error island (-3 x 2pi) ~1.5 km away. Rule 2: sensor wavelength and incidence are not given but the location does not depend on them; GAMMA's pixel-centre corner convention vs a corner reading shifts by half a pixel (< 8 m).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "bowl_los_mm",
+      "type": "insufficient",
+      "note": "Referenced phase difference centre - XA07 = -23.45 rad (3.73 fringes). Converting to displacement needs the radar wavelength; neither the sensor nor radar_frequency is in the geocoded product / dem_par, and the 336-day span is a multiple of both the 12-day (Sentinel-1) and 14-day (ALOS-2) repeat. Rule 1: Sentinel-1 C-band (55.47 mm, the common default) -> 103.5 mm; ALOS-2 L-band (238.4 mm) -> 445 mm; TerraSAR-X / COSMO X-band (31.1 mm) -> 58.0 mm.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "bowl_vertical_rate_mmpa",
+      "type": "insufficient",
+      "note": "Needs the wavelength (as above) and the local incidence angle (no MLI/SLC par, no look-vector file given); span 20230111-20231213 = 336 days from the file name. Examples (vertical-only assumption): S1_C_inc31 131, S1_C_inc39 145, S1_C_inc45 159, ALOS2_L_inc31 564, ALOS2_L_inc39 622, ALOS2_L_inc45 684 mm/a.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "InSAR geocoded unwrapped interferogram (GAMMA .unw.geo / .cc.geo + EQA.dem_par)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "GAMMA raw float32 big-endian, width/nlines from dem_par, post_lat < 0 (north first)",
+    "longitude spacing shrinks by cos(lat) (pixels not square in km)",
+    "unwrapped phase has arbitrary offset + ramp: reference to GNSS; 0.0 = no data (reservoir)",
+    "low-coherence unwrapping-error island (-3 x 2pi) is the global phase minimum",
+    "wavelength / incidence not given: location invariant (rule 2)",
+    "LOS displacement needs the wavelength: Sentinel-1 default vs L/X band (rule 1)",
+    "vertical rate needs wavelength and incidence angle"
+  ]
+}

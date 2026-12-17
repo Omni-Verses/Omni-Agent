@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 30.0,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Samples / sample rate.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "event_order",
+      "type": "label",
+      "value": [
+        "cow mooing",
+        "church bells",
+        "glass breaking",
+        "rooster crowing"
+      ],
+      "choices": [
+        "cow mooing",
+        "dog barking",
+        "church bells",
+        "glass breaking",
+        "rooster crowing",
+        "car horn",
+        "thunder",
+        "knocking"
+      ],
+      "accept_conditional": false,
+      "note": "Construction from ESC-50 labels (cow, church_bells, glass_breaking, rooster) placed at 2.0, 8.0, 16.5, 23.0 s; the four events are separated by >= 2.5 s of -60 dBFS noise.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "third_event_onset_s",
+      "type": "time",
+      "value": 16.62,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Detected onset (peak-30 dB, gaps < 1.5 s merged) of the glass-breaking event; the clip's sound starts ~0.15 s after its placement at 16.5 s.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "first_to_last_onset_s",
+      "type": "numeric",
+      "value": 21.09,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Difference of detected onsets of the rooster and the cow events.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "audio",
+  "category": "audio",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "ESC-50 (Piczak 2015) clips 1-16568-A-3, 1-13571-A-46, 1-20133-A-39, 1-26806-A-1 from https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/ ; mixed by build_r1.py",
+  "traps": [
+    "The glass breaking sound has two bursts internally, with a pause of about 0.8 s in between, but it is still the same event.",
+    "The bells segment is already ringing at the very beginning and lasts about 5 seconds."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "key": "nuclei_count",
+      "type": "numeric",
+      "value": 23,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "Number of instances in the DSB2018 ground-truth mask (all instances are single connected regions).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "border_nuclei_count",
+      "type": "numeric",
+      "value": 7,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "GT instances touching the first/last row or column.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "nuclei_area_pct",
+      "type": "numeric",
+      "value": 10.9,
+      "tol": "abs 3",
+      "accept_conditional": false,
+      "note": "GT mask foreground fraction x100; Otsu threshold on the image gives a close value (checked in verify).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "fluorescence microscopy image (PNG)",
+  "category": "image",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Data Science Bowl 2018 nuclei, StarDist subset dsb2018.zip (https://github.com/stardist/stardist/releases/download/0.1.0/dsb2018.zip), test/43cf6b2ec0b0745ac2b87b4d8780f62e9050d3f5d50a1fcefa42d166191e84c6",
+  "traps": [
+    "The overall image is very dark",
+    "There are cell nuclei at the edge with only a small part visible"
+  ]
+}

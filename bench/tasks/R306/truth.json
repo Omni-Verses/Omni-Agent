@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "key": "slice_count",
+      "type": "numeric",
+      "value": 267,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of DICOM files = NumberOfSlices = 267.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "tumor_location",
+      "type": "label",
+      "value": "Left thigh",
+      "choices": [
+        "Left thigh",
+        "Right thigh",
+        "Pelvis",
+        "Abdomen",
+        "Thoracic cavity",
+        "Left upper arm",
+        "Right upper arm"
+      ],
+      "accept_conditional": false,
+      "note": "In the RTSTRUCT, the centroid of the GTV_Mass contour points in LPS = (70.9, 11.5, -789.2) mm; x>0 is the patient's left side, and z is in the proximal thigh below the bladder. When authoring the question, rendered axial slices were checked: cross-sections of both thighs are visible, and the ring-shaped high-uptake mass is in the thigh on the right side of the image (the patient's left side).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "decay_corrected_dose_mbq",
+      "type": "numeric",
+      "value": 292.3,
+      "tol": "rel 0.02",
+      "accept_conditional": false,
+      "note": "RadionuclideTotalDose=388.777 MBq, injection 10:35:00, SeriesTime 11:20:11 (interval 2711 s), half-life 6588 s: 388.777×2^(-2711/6588).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "tumor_suvmax_bw",
+      "type": "numeric",
+      "value": 7.91,
+      "tol": "rel 0.1",
+      "accept_conditional": false,
+      "note": "SUVbw = pixel value×RescaleSlope(varies by slice) × body weight(71 kg→g) / decay-corrected dose(Bq); take the maximum value within the rasterized polygon region of RTSTRUCT GTV_Mass. The whole-image maximum value 66.5 is in the bladder, not the mass.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "PET DICOM series (BQML)",
+  "category": "medical",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "TCIA Soft-tissue-Sarcoma collection, patient STS_001 PET AC + RTstruct_PET, via NBIA API https://services.cancerimagingarchive.net/nbia-api/services/v1/",
+  "traps": [
+    "RescaleSlope varies by slice",
+    "Decay correction is required",
+    "The whole-image maximum is in the bladder",
+    "The positive direction of the DICOM x-axis is the patient's left side"
+  ]
+}

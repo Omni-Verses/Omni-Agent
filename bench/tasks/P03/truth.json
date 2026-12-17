@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "key": "sig3_speed_rpm",
+      "type": "numeric",
+      "value": 1797,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "variable 'rpm' in sig_3.mat",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "sig1_duration_s",
+      "type": "numeric",
+      "value": 10.21425,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "sig_1.mat ch1 has 122571 samples; README sampling rate 12 kHz",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sig_1",
+      "type": "label",
+      "value": "ball",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "",
+      "choices": [
+        "ball",
+        "outer_race",
+        "inner_race"
+      ],
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sig_2",
+      "type": "label",
+      "value": "outer_race",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "",
+      "choices": [
+        "ball",
+        "outer_race",
+        "inner_race"
+      ],
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sig_3",
+      "type": "label",
+      "value": "inner_race",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "",
+      "choices": [
+        "ball",
+        "outer_race",
+        "inner_race"
+      ],
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": "CWRU Bearing Data Center, 12k drive-end, 0.007 in faults at 0 hp: 105 (IR), 118 (B), 130 (OR @6)",
+  "traps": [
+    "The rolling element fault feature is the weakest and is often misclassified",
+    "An envelope spectrum is needed"
+  ]
+}

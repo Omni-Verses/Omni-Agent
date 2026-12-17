@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "capture_duration_s",
+      "type": "numeric",
+      "value": 99.9901,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "ts_low is a 32-bit microsecond counter that wraps once (after packet 1989); unwrapped last - first = 99.990 s (seq x 10 ms gives 99.99 s too).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "csi_amp_first",
+      "type": "numeric",
+      "value": 644.44,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "csi[0, 0, k] with k the position of subcarrier -28 in the subcarrier_index attribute (k=0): re -642, im 56 -> |.| = 644.44.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "breath_rate_bpm",
+      "type": "numeric",
+      "value": 14.01,
+      "tol": "abs 1.0",
+      "note": "time axis from unwrapped ts_low (32-bit us) or seq*10 ms; effective packet rate 62.5 Hz, not 100 (median interval still 10 ms).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "apnea_duration_s",
+      "type": "numeric",
+      "value": 28.0,
+      "tol": "abs 4",
+      "note": "breathing motion stops at end of an exhale and resumes 28.0 s later (at 18 bpm).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "apnea_start_utc",
+      "type": "insufficient",
+      "note": "capture_start '2026-07-14 09:41:07.412' has no timezone; onset is 42.8 s after first packet. If UTC: 2026-07-14T09:41:50.230Z; UTC+1 (BST): 2026-07-14T08:41:50.230Z; UTC+2 (CEST): 2026-07-14T07:41:50.230Z; UTC+8: 2026-07-14T01:41:50.230Z.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "WiFi CSI (HDF5)",
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "bursty packet loss: nominal 100 Hz, median interval 10 ms, effective ~62 Hz",
+    "ts_low 32-bit us counter wraps ~31 s in; seq uint16 wraps",
+    "capture_start without timezone"
+  ]
+}

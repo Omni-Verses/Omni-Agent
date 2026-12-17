@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "key": "n_results_count",
+      "type": "numeric",
+      "value": 30,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of data rows in labs.csv (header excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_mg_dl",
+      "type": "numeric",
+      "value": 1.581,
+      "tol": "abs 0.02",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "1/4 of the rows have units of µmol/L and need to be converted using 88.4 (domain standard)"
+  ]
+}

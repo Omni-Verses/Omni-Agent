@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "n_frames_count",
+      "type": "numeric",
+      "value": 3200,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "binary block after the 'DATA' line: int16le interleaved x,y,z -> 19200 bytes / 6",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "z_at_frame100_g",
+      "type": "numeric",
+      "value": 0.83716,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "Z of frame 100 (0-based) / 4096 LSB/g (range +-8 g per header and datasheet)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "x_peak_g",
+      "type": "numeric",
+      "value": 1.85,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Binary data follows the text header; the ±8 g range corresponds to 4096 LSB/g; this is an answerable control question"
+  ]
+}

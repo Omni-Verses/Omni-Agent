@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "key": "top_country_2025",
+      "type": "label",
+      "value": "Lithuania",
+      "choices": [
+        "Uruguay",
+        "Ireland",
+        "Portugal",
+        "Spain",
+        "Lithuania",
+        "Kenya"
+      ],
+      "accept_conditional": false,
+      "note": "CSV 2025 values: Lithuania 44.9, Uruguay 40.6, Ireland 38.0, Portugal 26.7, Spain 20.4, Kenya 16.4.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "ireland_overtakes_portugal_year",
+      "type": "numeric",
+      "value": 2015,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "From CSV: Ireland < Portugal 2010-2014 (2011: 16.4 vs 17.7), 2015: 23.7 vs 22.7 -> first year 2015 (2016 falls back below: 20.6 vs 21.1). On the chart the two markers are ~9 px apart in 2015.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "lithuania_2016_pct",
+      "type": "numeric",
+      "value": 31.4,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "CSV value 31.405 %; chart has gridlines every 10 % only, no data labels.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "uruguay_rise_2019_2020_pp",
+      "type": "numeric",
+      "value": 10.8,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "CSV: 40.383 - 29.558 = 10.83 percentage points (two chart readings, tolerance for both).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "image (rendered multi-line chart)",
+  "category": "image",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Our World in Data grapher \"Share of electricity generation from wind\" (data: Ember), CC BY; PNG https://ourworldindata.org/grapher/share-electricity-wind.png?country=URY~IRL~PRT~ESP~LTU~KEN&time=2005..2025&tab=chart ; data CSV https://ourworldindata.org/grapher/share-electricity-wind.csv?country=URY~IRL~PRT~ESP~LTU~KEN&time=2005..2025&useColumnShortNames=true",
+  "transform": "site logo painted white (760, 8, 850, 60); footer with data source/URL cropped (0, 0, 850, 542); PNG RGB.",
+  "traps": [
+    "six crossing lines with similar hues",
+    "short-lived crossing (2015 only, then reverses in 2016)",
+    "no value labels, 10 % gridlines"
+  ]
+}

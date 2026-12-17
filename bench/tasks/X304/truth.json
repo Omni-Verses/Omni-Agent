@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "contour_interval_ft",
+      "type": "numeric",
+      "value": 40,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Bottom collar under the scale bars: \"CONTOUR INTERVAL 40 FEET\".",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "trinity_lake_elev_ft",
+      "type": "numeric",
+      "value": 12165,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Blue italic water-surface elevation inside the lake outline, box (3080, 4085, 3170, 4120) (~15 px tall digits). Read by the builder at 4x zoom; tesseract on the 4x crop also returns 12165.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "storm_king_peak_elev_ft",
+      "type": "numeric",
+      "value": 13752,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Black italic spot height left of the peak name, box (3235, 4445, 3330, 4485), printed over dense contour lines. Read by the builder at 4x zoom; matches the published 1929-datum summit elevation of 13,752 ft for this peak (tesseract drops the leading 1 because of the contour clutter).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "peak_above_lake_m",
+      "type": "numeric",
+      "value": 483.7,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "note": "(13752 - 12165) ft x 0.3048 = 483.7 m.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "image (scanned topographic map, 52 MP)",
+  "category": "image",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "USGS Historical Topographic Map Collection, 7.5-minute quadrangle, 1964 (public domain); https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CO/CO_Storm%20King%20Peak_234595_1964_24000_geo.tif",
+  "transform": "GeoTIFF (JPEG-in-TIFF, georeference tags and XMP) decoded to RGB and re-saved as baseline JPEG q90 at full resolution without metadata.",
+  "traps": [
+    "spot heights only ~15 px tall in a 6429x8108 scan",
+    "digits overprinted by contour lines",
+    "many similar lake/peak labels",
+    "feet vs metres"
+  ]
+}

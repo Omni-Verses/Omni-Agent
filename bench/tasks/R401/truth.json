@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 100.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "miniSEED header sampling_rate of all three HH channels.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "p_arrival_time",
+      "type": "time",
+      "value": "2024-11-14T02:40:44.550",
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "ISO 8601 UTC. Visual pick on HHZ (plot) cross-checked by AIC picker on 2-20 Hz band-passed HHZ (searching +-1.5 s around the visual onset); verify() re-runs the picker.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "epicentral_distance_km",
+      "type": "numeric",
+      "value": 54.8,
+      "tol": "rel 0.2",
+      "accept_conditional": false,
+      "note": "Great-circle distance between the USGS ComCat epicentre (nn00887532) and the station coordinates in station.xml. Observed S-P = 6.81 s (S picked by AIC on horizontals); S-P x 8 km/s = 54.5 km, inside tolerance.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pgv_z_mm_s",
+      "type": "numeric",
+      "value": 0.336,
+      "tol": "rel 0.15",
+      "accept_conditional": false,
+      "note": "Max |v| of HHZ after obspy remove_response(output=VEL, pre_filt=0.05/0.1/40/45 Hz) with station.xml; dividing by overall sensitivity gives the same within tolerance.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "seismic waveform (miniSEED, 3C broadband, 100 Hz) + StationXML",
+  "category": "geo",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "EarthScope/IRIS FDSN dataselect + station services (NN.SLVR, HH?), event from USGS ComCat nn00887532 (ML 4.3, Nevada, 2024-11-14). https://service.iris.edu/fdsnws/dataselect/1/query?net=NN&sta=SLVR&cha=HH%3F&starttime=2024-11-14T02:39:50&endtime=2024-11-14T02:43:50 ; https://service.iris.edu/fdsnws/station/1/query?net=NN&sta=SLVR&cha=HH%3F&starttime=2024-11-14T02:39:50&endtime=2024-11-14T02:43:50&level=response ; https://earthquake.usgs.gov/fdsnws/event/1/query?format=text&eventid=nn00887532 . Transform: network/station codes replaced by XX/ST01 in miniSEED and StationXML, site name removed; times and samples unchanged.",
+  "traps": [
+    "Both P and S are very clear, but the S wave needs to be distinguished from the P-wave coda; estimating the epicentral distance requires domain experience (S-P time conversion).",
+    "The peak velocity requires removing the instrument response; using counts directly will be wrong by several orders of magnitude."
+  ]
+}

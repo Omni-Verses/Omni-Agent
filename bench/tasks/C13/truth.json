@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "key": "tone_count",
+      "type": "numeric",
+      "value": 3,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "20 ms RMS envelope: three separated segments (RMS 0.14/0.42/0.21) above a 0.01 noise floor",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 6.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "132300 frames at 22050 Hz (WAV header)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "loudest_freq_hz",
+      "type": "numeric",
+      "value": 1318.5,
+      "tol": "abs 5",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "loudest_start_s",
+      "type": "numeric",
+      "value": 2.3,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "easy"
+    }
+  ],
+  "category": "audio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev"
+}

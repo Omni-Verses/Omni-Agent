@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "posterior_view_file",
+      "type": "label",
+      "value": "NM000001.dcm",
+      "tol": null,
+      "choices": [
+        "NM000001.dcm",
+        "NM000002.dcm"
+      ],
+      "accept_conditional": false,
+      "note": "DetectorInformationSequence > ViewCodeSequence CodeValue: NM000001 = POST, NM000002 = ANT.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "nm000002_total_counts",
+      "type": "numeric",
+      "value": 187860,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Sum of all pixel values of NM000002.dcm (256 x 256 uint16, single frame).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "left_split_function_pct",
+      "type": "numeric",
+      "value": 32.0,
+      "tol": "abs 4",
+      "note": "(T4 rule 2) Geometric mean of background-subtracted ANT and POST kidney counts; depth, attenuation coefficient, body thickness, administered activity, decay and camera sensitivity (none fully given) all cancel. View from DetectorInformationSequence/ViewCodeSequence; PatientOrientation ANT=L\\F (patient left = image right), POST=R\\F (patient left = image left). Kidney depths differ (L 5.0 cm, R 7.5 cm from the back).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "left_absolute_uptake_pct",
+      "type": "insufficient",
+      "note": "Needs system sensitivity (cps/MBq) or a counted standard, and body thickness / kidney depth for attenuation; only the administered activity (80 MBq at 09:15, decay factor 0.703) is recorded. With mu=0.12/cm: S=95 cps/MBq, T=20 cm -> 13.4%; S=70 -> 18.2%; S=150 -> 8.5%; S=95, T=16 cm -> 10.6%; no attenuation correction (S=95) -> 4.0%.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "renal scintigraphy (NM DICOM static ANT/POST, 99mTc-DMSA)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "view only in ViewCodeSequence; file names do not say which",
+    "POST image stored as seen from behind (PatientOrientation R\\F)",
+    "kidneys at different depths: posterior-only / anterior-only biased",
+    "absolute uptake needs sensitivity and depth"
+  ]
+}

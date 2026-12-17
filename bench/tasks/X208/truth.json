@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 23.976,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "24000/1001; recomputed in verify()."
+    },
+    {
+      "key": "removed_train_label",
+      "type": "label",
+      "value": "REGIONAL -> WASHINGTON",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Close-up shot 33.07-57.35 s (hard cuts at f793 and f1375). First frame f796 rows (name / TO / FROM / status): REGIONAL NEW YORK WASHINGTON BOARDING; REGIONAL WASHINGTON NEW YORK BOARDING; REGIONAL WASHINGTON NEW YORK ON TIME; ACELA EXPRESS BOSTON; KEYSTONE NEW YORK; CAROLINIAN CHARLOTTE; KEYSTONE HARRISBURG. Last frame f1371: REGIONAL NEW YORK (BOARDING); REGIONAL WASHINGTON (ON TIME); ACELA EXPRESS BOSTON; KEYSTONE NEW YORK; CAROLINIAN CHARLOTTE; KEYSTONE HARRISBURG; ACELA EXPRESS WASHINGTON (new). One of the two REGIONAL -> WASHINGTON rows is gone. Name and TO columns are offset by one row in the image because of perspective (pair CAROLINIAN with CHARLOTTE).",
+      "choices": [
+        "REGIONAL -> WASHINGTON",
+        "REGIONAL -> NEW YORK",
+        "ACELA EXPRESS -> BOSTON",
+        "KEYSTONE -> NEW YORK",
+        "CAROLINIAN -> CHARLOTTE",
+        "KEYSTONE -> HARRISBURG",
+        "ACELA EXPRESS -> WASHINGTON"
+      ]
+    },
+    {
+      "key": "last_flap_stop_s",
+      "type": "numeric",
+      "value": 56.29,
+      "tol": "abs 1.0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Frame differences inside the close-up (pixels changing by >40 grey levels): flipping starts f800 (33.37 s) in the upper rows, moves down the board, bottom row settles ~53.9 s except the 'X' flap of EXPRESS, which keeps cycling letters until f1349; no change from f1350 (56.31 s) to the cut at 57.35 s. verify() recomputes."
+    },
+    {
+      "key": "acela2109_after_carolinian_min",
+      "type": "numeric",
+      "value": 19,
+      "tol": "abs 0",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium",
+      "note": "Time-table shot 17.68-20.90 s: 8:50 600 KEYSTONE; 8:54 79 CAROLINIAN; 8:56 641 KEYSTONE; 9:13 2109 ACELA EXPRESS (lower rows flipping). 9:13 - 8:54 = 19 min."
+    }
+  ],
+  "modality": "video (station hall b-roll, split-flap board text)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, CC BY 3.0, Jack Ramsdale Photography (YouTube) via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:Amtrak_Flipboard_Philadelphia_video.webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/e/e3/Amtrak_Flipboard_Philadelphia_video.webm ; transform: Original 1080p VP9 file stream-copied, audio dropped, metadata stripped.",
+  "traps": [
+    "perspective offsets the name column against the TO/FROM columns by one row",
+    "two REGIONAL -> WASHINGTON rows, only one disappears",
+    "a single flap keeps cycling after the rest stopped",
+    "board text also visible in other, shorter shots"
+  ]
+}

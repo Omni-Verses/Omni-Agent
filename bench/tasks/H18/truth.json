@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "gga_count",
+      "type": "numeric",
+      "value": 1380,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of $GPGGA sentences in es_0907.nmea.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "first_fix_lat_deg",
+      "type": "numeric",
+      "value": 29.223533,
+      "tol": "abs 0.00005",
+      "accept_conditional": false,
+      "note": "First GGA latitude field 2913.4120,N (ddmm.mmmm) -> 29 + 13.4120/60 = 29.223533 deg.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "l1_max_depth_m",
+      "type": "numeric",
+      "value": 26.63,
+      "tol": "abs 0.25",
+      "note": "DBT only has feet/fathom fields; the echo sounder calculates depth using a fixed 1500 m/s, so it needs to be corrected using the sound velocity profile (about 1428 m/s); then add the draft of boat 1, 0.62 m",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "l2_max_depth_m",
+      "type": "insufficient",
+      "note": "L2 was measured with a side-mounted transducer on boat 2, and the draft was not recorded (nor set in the echo sounder). Using the draft of boat 1, 0.62 m, gives 21.62 m; without adding draft gives 21.00 m; without sound velocity correction and without adding draft gives 22.07 m; common side-mount draft is 0.3-0.5 m (0.35 m was used when generating it, giving 21.35 m)",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "single-beam echosounder (NMEA)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "The DBT meter field is empty; only feet and fathoms are present",
+    "The echo sounder uses a fixed sound velocity of 1500 m/s, while the measured value is about 1428 m/s",
+    "Draft was not set in the echo sounder",
+    "L2 changes boats, and the draft is unknown"
+  ]
+}

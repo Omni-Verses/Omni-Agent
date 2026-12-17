@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 25.0,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "25/1; recomputed in verify()."
+    },
+    {
+      "key": "wagon_count",
+      "type": "numeric",
+      "value": 58,
+      "tol": "abs 1",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Camera static from ~106 s (pole fixed). Slit-scan of image column x=1200 (rows 250-560) over 100-175 s, printed in 12.5 s rows and counted band by band: 2-section locomotive 101.5-106.3 s, wagons start at 106.4/107.8/109.0/110.1/111.4/112.6/113.8/115.0/116.2 s (9), then 25 covered hoppers 117.5-147.1 s (matches 25 automatic background-difference runs at 117.52..146.08 s), then 147.0/148.1/149.3 (hoppers), 150.7/151.6 (red cars), 152.6/153.9/155.0 (red box cars), 156.4/157.5/158.6/159.8/160.9/162.0/163.1 (brown hoppers), 164.3/165.2/166.2/167.2 (yellow tanks), 168.0 (hopper), 169.1/170.0/171.0/171.9 (tanks; last vehicle an orange tank, gone by 173 s) = 9+25+3+5+7+4+1+4 = 58. tol 1 for the boundary next to the locomotive."
+    },
+    {
+      "key": "tank_car_count",
+      "type": "numeric",
+      "value": 8,
+      "tol": "abs 0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Frames every 0.5 s 163-175 s plus slit-scan: 4 yellow tanks with black band (164.3-167.9 s), one brown hopper, then cream / yellow / cream / orange tanks (169.1-172.7 s). All other wagons are hoppers or box cars."
+    },
+    {
+      "key": "train_speed_kmh",
+      "type": "numeric",
+      "value": 42.4,
+      "tol": "rel 0.12",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard",
+      "note": "Covered hoppers (majority type) pass column x=1200 every 1.190 s (24 periods 117.52-146.08 s, automatic run starts; verify() recomputes); 14 m / period * 3.6. Using the mean period over the whole train (1.15 s) gives 43.9 km/h, inside tolerance."
+    }
+  ],
+  "modality": "video (static camera, long freight train)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, CC BY 3.0, Валерий Николаевич (YouTube) via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:2TE10U-0225_with_freight_train.webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/d/d8/2TE10U-0225_with_freight_train.webm ; transform: Original 720p VP9 file stream-copied, audio dropped, metadata stripped.",
+  "traps": [
+    "first 100 s show only the distant approach",
+    "loco has two sections",
+    "tank cars come in two groups separated by a hopper",
+    "last car is a differently coloured tank"
+  ]
+}

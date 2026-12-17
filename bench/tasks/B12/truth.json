@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "key": "n_bands_count",
+      "type": "numeric",
+      "value": 64,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ENVI header bands",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "refl_l60_s50_600nm",
+      "type": "numeric",
+      "value": 0.0563,
+      "tol": "abs 0.0005",
+      "accept_conditional": false,
+      "note": "BIL, big-endian uint16 (data type 12, byte order 1), reflectance x 10000; line 60, sample 50 (0-based), band with wavelength 600.0 nm (band index 26)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "peak_nm",
+      "type": "numeric",
+      "value": 612,
+      "tol": "abs 10",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "area_px",
+      "type": "numeric",
+      "value": 877,
+      "tol": "rel 0.15",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "image",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "BIL interleave, big-endian uint16, non-uniform wavelengths"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "key": "n_frames_count",
+      "type": "numeric",
+      "value": 8,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "adc.npy complex64 (8, 64, 4, 256); 64 chirps x 4 rx x 256 samples per frame from the config",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "range_m",
+      "type": "numeric",
+      "value": 4.2,
+      "tol": "abs 0.25",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "radial_velocity_mps",
+      "type": "numeric",
+      "value": 1.5,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "other",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": null,
+  "traps": [
+    "Array axis order (frame, chirp, rx, sample) is not specified",
+    "The echo from the stationary target at 7.0 m is stronger",
+    "Velocity sign convention"
+  ]
+}

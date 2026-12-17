@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "key": "channels_count",
+      "type": "numeric",
+      "value": 2,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "most_frequent_animal",
+      "type": "label",
+      "value": "sheep",
+      "choices": [
+        "sheep",
+        "cow",
+        "pig",
+        "rooster",
+        "hen",
+        "crow",
+        "dog",
+        "horse",
+        "duck"
+      ],
+      "accept_conditional": false,
+      "note": "Construction: ESC-50 labeled clips, sheep 5 bouts (1 call each), each other animal ≤2 bouts (≤3 calls each)",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "rooster_onset_s",
+      "type": "time",
+      "value": 53.6,
+      "tol": "abs 1.5",
+      "accept_conditional": false,
+      "note": "Start time where the rooster crowing clip is placed",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "top_animal_first_last_gap_s",
+      "type": "numeric",
+      "value": 92.2,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "Difference between the start times of the last and first sheep bleats",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio (flac stereo, long environmental mixture)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "ESC-50 labelled clips (https://github.com/karoldvl/ESC-50) over real wind and insect ambience",
+  "traps": [
+    "Both cow and sheep calls are relatively long",
+    "A hen call overlaps the cow call",
+    "The crow call appears in the final section"
+  ]
+}

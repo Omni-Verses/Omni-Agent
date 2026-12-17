@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "fps_hz",
+      "type": "numeric",
+      "value": 10.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "ffprobe r_frame_rate of the msmpeg4v3 AVI.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "frame_count",
+      "type": "numeric",
+      "value": 795,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe -count_frames (decoded frames).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "people_frame200_count",
+      "type": "numeric",
+      "value": 7,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "Manual count on the full-resolution PNG of frame 200 (and frames 195/205, count unchanged): woman with light jacket left, man centre-left, man near sign post, two people by the van top right, two men right of centre.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "mean_people_count",
+      "type": "numeric",
+      "value": 4.75,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Manual counts on full-resolution frames: frame 0 -> 3, 200 -> 7, 400 -> 3, 600 -> 6 (zoomed crops checked for small far-field people and edge cases); mean = 19/4.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "video",
+  "category": "video",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "OpenCV sample data vtest.avi, https://raw.githubusercontent.com/opencv/opencv/5.x/samples/data/vtest.avi",
+  "traps": [
+    "The frame rate in the container is 10 fps, not the common 25/30",
+    "People in the distance and people partially obscured by lamp posts or signs are easy to miss"
+  ]
+}

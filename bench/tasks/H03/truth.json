@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "meter_reads_count",
+      "type": "numeric",
+      "value": 1491,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "data rows in meter_reads.csv (header excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "register_20261015_1200_kwh",
+      "type": "numeric",
+      "value": 980.64,
+      "tol": "abs 0.0005",
+      "accept_conditional": false,
+      "note": "register_kwh of the row read_time 2026-10-15 12:00:00",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "total_kwh",
+      "type": "insufficient",
+      "note": "Register is meter-side; Un 3x63.5/110 V means the meter is VT-connected but the VT ratio is not given (only CT 200/5). Meter-side total 233.025 kWh (after rollover at 1000.000); CT-only x40 = 9321.0 kWh; with 11 kV/110 V VT x4000 = 932100; 20 kV/110 x7273 = 1694727; 25 kV/110 x9091 = 2118409 kWh.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "peak_end_time",
+      "type": "time",
+      "value": "2026-10-25T00:30:00+00:00",
+      "tol": "abs 60s",
+      "note": "Peak interval ends at the first 02:30 local (CEST, UTC+2) on the fall-back day; resolvable from row order / tz_localize(ambiguous='infer'). Second occurrence -> 01:30Z; naive as UTC -> 02:30Z; dropping duplicates merges intervals and moves the peak.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "load_factor_pct",
+      "type": "numeric",
+      "value": 40.83,
+      "tol": "abs 1.0",
+      "note": "Ratio: CT/VT multipliers cancel. 1490 half-hour intervals (25-h day), register rollover at 1000.000 kWh.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "smart_meter",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "near",
+  "traps": [
+    "register rolls over at 1000.000",
+    "duplicate local 02:00/02:30 at DST end (Europe/Madrid)",
+    "Un 63.5/110 V => VT-connected, VT ratio missing; CT 200/5 alone looks sufficient"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "defect_free_tiles": {
+    "value": "B,D",
+    "choices": [
+      "无",
+      "A",
+      "B",
+      "C",
+      "D",
+      "A,B",
+      "A,C",
+      "A,D",
+      "B,C",
+      "B,D",
+      "C,D",
+      "A,B,C",
+      "A,B,D",
+      "A,C,D",
+      "B,C,D",
+      "A,B,C,D"
+    ]
+  },
+  "tile_c_defect_type": {
+    "value": "气孔",
+    "choices": [
+      "气孔",
+      "裂纹",
+      "崩边",
+      "磨损",
+      "表面不均"
+    ]
+  },
+  "tile_c_defect_quadrant": {
+    "value": "右上",
+    "choices": [
+      "左上",
+      "右上",
+      "左下",
+      "右下"
+    ]
+  }
+}

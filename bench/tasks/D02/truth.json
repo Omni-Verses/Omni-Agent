@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "ascan_window_us",
+      "type": "numeric",
+      "value": 6.4,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "header [Digitizer] Samples 640 / SampleRate_MHz 100",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "raw_i20_s48_k93_count",
+      "type": "numeric",
+      "value": 102,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "int8 volume in DataOrder Index,Scan,Sample = (40, 96, 640); element [20, 48, 93]",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "delamination_depth_mm",
+      "type": "numeric",
+      "value": 7.4,
+      "tol": "abs 0.2",
+      "note": "[class 4 pinned by data] No velocity for the metal anywhere. Echoes per A-scan: coating surface, coating/metal interface, (delamination), backwall. Backwall - interface = 3.780 us over the measured 12.00 mm pins v = 6350 m/s, so depth = 12.00 x (t_flaw - t_int)/(t_bw - t_int). Water velocity/temperature, digitiser delay and gain cancel (only differences after the interface echo are used). Wrong: steel 5920 m/s -> steel_5920 6.90, from_coating_surface_with_metal_v 9.02, coating_surface_to_backwall_as_12mm 7.95 mm.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "coating_thickness_um",
+      "type": "insufficient",
+      "note": "Coating round trip 511 ns is measurable but the coating velocity is neither given nor recoverable (no uncoated reference, impedance alone does not fix velocity). 1800 m/s -> 460 um, 2000 m/s -> 511 um, 2350 m/s -> 600 um, 2500 m/s -> 638 um, 2700 m/s -> 689 um (polyurethane ~1800-2000, epoxy ~2400-2700). Look-alike of item 1, which the backwall does pin.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "delamination_area_mm2",
+      "type": "numeric",
+      "value": 86.5,
+      "tol": "rel 0.15",
+      "note": "[class 2 standard reading] Area of a planar flaw larger than the beam in a C-scan = -6 dB drop contour of the flaw-gate amplitude (EN ISO 16827 / ASTM practice); pixel = ScanStep 0.5 mm x IndexStep 1.0 mm. -6 dB area 86.5 mm^2 (geometric area of the synthetic flaw 88.2). Non-standard: -12 dB or 'any echo above noise' (larger), square pixels 0.5x0.5 (x0.5) or 1x1 (x2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "ultrasonic NDT water-immersion C-scan (INI header + int8 RF A-scan volume)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "metal velocity unstated, pinned by backwall with given 12.00 mm (steel default wrong)",
+    "depth from coating/metal interface echo, not coating surface or trigger",
+    "coating velocity unknown -> coating thickness insufficient",
+    "-6 dB drop sizing",
+    "non-square scan grid 0.5 x 1.0 mm",
+    "tilted plate: water path varies per A-scan"
+  ]
+}

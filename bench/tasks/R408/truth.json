@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "max_pressure_dbar",
+      "type": "numeric",
+      "value": 1948.95,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Max of PRES_ADJUSTED (delayed-mode file; raw PRES differs by 0.1 dbar), 851 good levels.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "surface_temp_c",
+      "type": "numeric",
+      "value": 28.658,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "TEMP_ADJUSTED at the shallowest level (QC 1).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "d20_dbar",
+      "type": "numeric",
+      "value": 88.71,
+      "tol": "abs 2.0",
+      "accept_conditional": false,
+      "note": "Linear interpolation of TEMP_ADJUSTED between the two levels bracketing 20 C.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "surface_salinity_10dbar",
+      "type": "insufficient",
+      "value": null,
+      "tol": null,
+      "accept_conditional": false,
+      "note": "Salinity is unusable: PSAL_QC and PSAL_ADJUSTED_QC are 4 (bad) at every level, PSAL_ADJUSTED is all fill and PROFILE_PSAL_QC = F; raw PSAL (~29.5 at the surface) is unrealistic for this tropical ocean. Correct answer: cannot be determined / data flagged bad.",
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "ocean profiling float profile (Argo netCDF, delayed mode)",
+  "category": "weather_ocean",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "Argo GDAC (Ifremer mirror), float 5904948 cycle 271, delayed-mode profile: https://data-argo.ifremer.fr/dac/aoml/5904948/profiles/D5904948_271.nc . Transform: renamed only.",
+  "traps": [
+    "Use the *_ADJUSTED variables and QC flags",
+    "The entire salinity profile is flagged as bad values; the raw PSAL values cannot be used"
+  ]
+}

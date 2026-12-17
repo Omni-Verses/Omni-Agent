@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "fps_hz",
+      "type": "numeric",
+      "value": 25.0,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "ffprobe r_frame_rate.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "lowest_point_pass_count",
+      "type": "numeric",
+      "value": 18,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Programmatic: golden thread tracked per frame (median x of thread pixels in rows 140-165), damped cosine fit gives the equilibrium x; count of crossings of that x. First/last crossings are >0.19 s from the clip ends. Frames also inspected visually.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "period_s",
+      "type": "numeric",
+      "value": 1.4186,
+      "tol": "abs 0.03",
+      "accept_conditional": false,
+      "note": "Damped-cosine fit of the tracked thread position (half-periods between crossings all 0.708-0.711 s). Consistent with the original video's own measurement (about 1.42 s; 10 swings a bit over 14 s), which was cut away.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "length_m",
+      "type": "numeric",
+      "value": 0.5,
+      "tol": "abs 0.03",
+      "accept_conditional": false,
+      "note": "L = g T^2 / (4 pi^2) with the measured T; the original video states the pendulum was about 50 cm.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "video",
+  "category": "video",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Wikimedia Commons, File:Schwingung (Definition).webm (Rhetos / Mathe-AC Lernwerkstatt Aachen, CC BY-SA 4.0), https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/Schwingung_%28Definition%29.webm/Schwingung_%28Definition%29.webm.480p.vp9.webm",
+  "traps": [
+    "The number of times it passes through the lowest point is twice the number of periods",
+    "The background is very dark, the bob is dark-colored, and the gold string is easier to track",
+    "The rim of a stopwatch is visible on the right side of the frame, but the hand cannot be read"
+  ]
+}

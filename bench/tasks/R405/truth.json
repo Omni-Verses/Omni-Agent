@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "min_bt_k",
+      "type": "numeric",
+      "value": 192.31,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Min of CMI after netCDF scale_factor/add_offset decoding.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "eye_lat_deg",
+      "type": "numeric",
+      "value": 13.965,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "Eye = warm (BT > 260 K) pixel cluster inside the cold central dense overcast, pixel rows 325.9 / cols 330.1 (checked on a rendered image: single clear round eye ~25 km wide). Lat/lon from the GOES fixed-grid geostationary projection (goes_imager_projection + x/y scan angles).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "eye_lon_deg",
+      "type": "numeric",
+      "value": -120.989,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "Longitude of the same eye centroid (degrees east, negative = west).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cold_fraction_below_210k_pct",
+      "type": "numeric",
+      "value": 7.94,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "Share of all 500x500 pixels with BT < 210 K (no fill values in this file).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "geostationary IR imagery (netCDF4, GOES-R ABI L2 CMIP mesoscale, band 13)",
+  "category": "weather_ocean",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "NOAA GOES-18 on AWS (noaa-goes18), ABI-L2-CMIPM1 band 13, 2024-10-24 18:00 UTC: https://noaa-goes18.s3.amazonaws.com/ABI-L2-CMIPM/2024/298/18/OR_ABI-L2-CMIPM1-M6C13_G18_s20242981800294_e20242981800363_c20242981800428.nc . Transform: renamed only.",
+  "traps": [
+    "CMI is stored as int16 + scale_factor/add_offset (_Unsigned)",
+    "Latitude and longitude must be converted from fixed grid scan angles using the geostationary satellite projection"
+  ]
+}

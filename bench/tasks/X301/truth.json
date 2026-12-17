@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "sample_size_count",
+      "type": "numeric",
+      "value": 1500,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Typed answer of \"Sample Size\" (FUNSD entity 64 \"1. 500\" = 1,500).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "planned_start_date",
+      "type": "time",
+      "value": "1987-09-07",
+      "tol": "abs 0 d",
+      "accept_conditional": false,
+      "note": "Handwritten margin note (FUNSD entity 70): \"Actual start date on the part of supplier. Technically was due to start 9/7 (the 10 week post-intro period)\"; year 1987 from all other dates on the form. ISO 8601 date.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "approval_date",
+      "type": "time",
+      "value": "1987-10-13",
+      "tol": "abs 0 d",
+      "accept_conditional": false,
+      "note": "Handwritten date to the right of the first \"Approved By\" signature (FUNSD entity 86 \"10/13/87\", linked to the second \"Date\" key). Distractor: the \"Submitted By\" handwritten date is 10/9/87. ISO 8601 date.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "start_delay_days",
+      "type": "numeric",
+      "value": 16,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Typed Field Start 9/23/87 (entity 49) minus handwritten planned start 9/7/87 = 16 days.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "image (scanned form, typed + handwritten)",
+  "category": "document",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "FUNSD form understanding dataset, training image 0012529295 (https://guillaumejaume.github.io/FUNSD/dataset.zip)",
+  "transform": "PNG re-encoded as 8-bit grayscale, renamed; content unchanged.",
+  "traps": [
+    "two handwritten dates (submitted 10/9/87 vs approved 10/13/87)",
+    "planned start date only appears inside the cursive margin note",
+    "low-resolution grayscale scan (771x1000)"
+  ]
+}

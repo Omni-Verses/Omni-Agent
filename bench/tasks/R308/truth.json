@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 1805.56,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "650000 sample points / 360 Hz.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "ch1_value_mv",
+      "type": "numeric",
+      "value": -0.785,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "Format 212 (stores two 12-bit samples every 3 bytes), (adc-baseline 1024)/gain 200.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "pvc_count",
+      "type": "numeric",
+      "value": 444,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "After decoding the MIT annotation format, the count of annotation code 5 (V, premature ventricular contraction); consistent with the wfdb.rdann result.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "bigeminy_total_s",
+      "type": "numeric",
+      "value": 235.3,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "Sum the durations from the start of a rhythm annotation (annotation code 28, aux text '(B') to the next rhythm annotation, then divide by 360 Hz.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "ECG WFDB (format 212 + MIT annotation)",
+  "category": "physio",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "PhysioNet MIT-BIH Arrhythmia Database v1.0.0 record 119, https://physionet.org/files/mitdb/1.0.0/",
+  "traps": [
+    "Format 212 requires bit-level unpacking",
+    "baseline=1024",
+    "Rhythms are in the aux field and start with '('",
+    "The annotation file contains special codes such as SKIP/AUX"
+  ]
+}

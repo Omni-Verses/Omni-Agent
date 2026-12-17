@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 44100,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ffprobe (AAC/m4a)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "sentence_at_time",
+      "type": "label",
+      "value": "They obeyed him, and went here and there at his commands.",
+      "choices": [
+        "He seemed to fill it with his tremendous vitality.",
+        "So unexpected was my charge that I knocked him off his feet.",
+        "They obeyed him, and went here and there at his commands.",
+        "She was trying to pass the apron-string around him.",
+        "Encouraged by my conduct, Big-Face became a sudden ally."
+      ],
+      "accept_conditional": false,
+      "note": "Construction: sentence 11 (ARCTIC arctic_a0341) covers 34.02–36.88 s; the other options are sentences read at other times in the same recording",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "three_digit_number",
+      "type": "numeric",
+      "value": 750,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "ARCTIC awb transcription a0350: 'They only lifted seven hundred and fifty.'; no other sentences in the recording contain numbers",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "number_sentence_index",
+      "type": "numeric",
+      "value": 6,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "The ordinal position in the reading order of the sentence containing this number (pauses between sentences 0.7–1.2 s)",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio (m4a aac, read speech)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "CMU ARCTIC speaker awb (Scottish English), http://festvox.org/cmu_arctic/",
+  "traps": [
+    "All options appear in the recording, just at different times",
+    "Scottish accent",
+    "Need to segment the sentences first and then count the sequence number"
+  ]
+}

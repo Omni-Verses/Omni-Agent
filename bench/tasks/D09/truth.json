@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "sample_interval_ns",
+      "type": "numeric",
+      "value": 0.2,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "TOTAL TIME WINDOW 102.4 ns / NUMBER OF PTS/TRC 512 in LINE07.HD",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "trace201_sample100_raw",
+      "type": "numeric",
+      "value": -36,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "DT1: 400 traces x (128-byte header + 512 little-endian int16); trace 201 (header trace number 201, position 10.00 m), sample index 100",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pipe_top_depth_m",
+      "type": "numeric",
+      "value": 1.15,
+      "tol": "abs 0.10",
+      "note": "[C4 data-determined] No velocity or permittivity in the files, but the pipe (and a stone at 14.2 m) give diffraction hyperbolae that pin v = 0.125 m/ns (eps ~5.8, dry sand). Times count from TIMEZERO AT POINT = 38 (dt = 102.4/512 = 0.2 ns); common-offset geometry with ANTENNA SEPARATION 0.38 m: t(x) = [sqrt((x-s/2-x0)^2+z^2) + sqrt((x+s/2-x0)^2+z^2)]/v. Apex at 18.65 ns after time zero. Ignoring the 0.38 m offset changes z by < 2 cm; the 1- vs 0-based reading of TIMEZERO (0.2 ns) by ~1 cm. Wrong: default 0.1 m/ns -> ~0.93 m; times from sample 1 -> ~1.6 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "water_table_depth_m",
+      "type": "numeric",
+      "value": 2.4,
+      "tol": "abs 0.12",
+      "note": "[C4 data-determined] Flat reflection at 38.52 ns after time zero; above it the material is the same dry sand whose velocity the hyperbolae give (0.125 m/ns): z = sqrt((v t/2)^2 - (s/2)^2) = 2.4 m. Wrong: 0.1 m/ns -> 1.93 m; no time-zero correction -> 2.87 m.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "bedrock_depth_m",
+      "type": "insufficient",
+      "note": "[Insufficient; C4 contrast: velocity of a different layer] Bedrock reflection at 86.96 ns lies below the water table; the 48.44 ns between the two reflections are travelled in saturated sand whose velocity is not in the files and cannot be fitted (no diffraction below the water table, single offset). Using the dry-sand velocity for the whole column (the tempting default) gives 5.43 m; realistic saturated-sand velocities 0.055 m/ns -> 3.73 m, 0.06 m/ns -> 3.85 m, 0.07 m/ns -> 4.10 m, 0.075 m/ns -> 4.22 m (the model uses 0.064 -> 3.95 m).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "ground-penetrating radar profile (Sensors & Software style .HD + .DT1)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "TIMEZERO AT POINT = 38: times must be counted from sample 38",
+    "common-offset antenna separation 0.38 m",
+    "flat reflectors and direct waves mask the pipe hyperbola (background removal)",
+    "128-byte DT1 trace headers before int16 samples",
+    "velocity from diffraction hyperbolae (C4)",
+    "saturated-zone velocity not determinable -> bedrock depth insufficient"
+  ]
+}

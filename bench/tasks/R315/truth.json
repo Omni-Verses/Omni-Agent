@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 125.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "The time_s step is 0.008 s.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "breath_count",
+      "type": "numeric",
+      "value": 20,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "Two annotators in the dataset manually annotated breaths on the impedance respiration waveform; in this 60 s window, both counted 20 breaths.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_hr_bpm",
+      "type": "numeric",
+      "value": 81.7,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "R-peak detection after 5–20 Hz bandpass filtering of lead II (654 peaks), 60/mean RR; consistent with the monitor value HR included with the raw data (about 82).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ecg_to_ppg_delay_ms",
+      "type": "numeric",
+      "value": 590.0,
+      "tol": "abs 40",
+      "accept_conditional": false,
+      "note": "For each R peak, take the time difference to the first PLETH peak afterward (after bandpass detection, taking the maximum in the raw waveform within ±60 ms) and average it; SD 11 ms. This delay includes the monitoring device’s signal delay. The ABP peak is about 320 ms after R and must not be mixed up.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "ICU multi-waveform CSV (ECG + PPG + ABP + CVP + RESP)",
+  "category": "combo",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "PhysioNet BIDMC PPG and Respiration Dataset v1.0.0, record bidmc06 + .breath, https://physionet.org/files/bidmc/1.0.0/",
+  "traps": [
+    "Multichannel waveforms need to be aligned on the same time axis.",
+    "PLETH and ABP peak times are different.",
+    "The ECG amplitude is very small, and the T wave is relatively wide."
+  ]
+}

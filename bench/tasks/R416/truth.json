@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "key": "image_time",
+      "type": "time",
+      "value": "2024-09-26T23:10:28",
+      "tol": "abs 60",
+      "accept_conditional": false,
+      "note": "time_coverage_start global attribute (scan start; the mesoscale scan lasts ~7 s).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "buoy_wspd_at_image_time",
+      "type": "numeric",
+      "value": 30.3,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "WSPD of the buoy record nearest to the image time (2024-09-26 23:10:00); neighbouring records differ by >1 m/s, so the time alignment matters.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "medium"
+    },
+    {
+      "key": "eye_direction_from_buoy",
+      "type": "label",
+      "value": "East",
+      "tol": null,
+      "accept_conditional": false,
+      "note": "Eye = BT > 250 K cluster inside the CDO at pixel row 130.0 col 356.0, lat 28.452 lon -84.149 via the GOES fixed-grid projection; azimuth from buoy 99 deg (stable 97-100 deg for 230-270 K thresholds). Checked on a rendered image (clear warm eye just east of the buoy).",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "medium",
+      "choices": [
+        "North",
+        "Northeast",
+        "East",
+        "Southeast",
+        "South",
+        "Southwest",
+        "West",
+        "Northwest"
+      ]
+    },
+    {
+      "key": "eye_distance_km",
+      "type": "numeric",
+      "value": 35.2,
+      "tol": "abs 12",
+      "accept_conditional": false,
+      "note": "Great-circle distance buoy -> image eye centroid (apparent cloud-top position; parallax not corrected, consistent with the question wording \"in the image\"). Buoy minimum pressure occurs at the same record time, consistent with closest approach.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "geostationary IR image (netCDF4) + buoy met time series (NDBC text)",
+  "category": "combo",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "NOAA GOES-16 ABI-L2-CMIPM1 band 13 on AWS, 2024-09-26 23:10 UTC (Hurricane Helene): https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPM/2024/270/23/OR_ABI-L2-CMIPM1-M6C13_G16_s20242702310282_e20242702310351_c20242702310421.nc ; NOAA NDBC stdmet 42036 https://www.ndbc.noaa.gov/data/historical/stdmet/42036h2024.txt.gz (station position from https://www.ndbc.noaa.gov/station_page.php?station=42036). Transform: netCDF renamed only; buoy rows 2024-09-26 12:00 to 2024-09-27 12:00 kept, real times (not shifted).",
+  "traps": [
+    "The times of the two datasets need to be aligned to the nearest record",
+    "The eye position must be converted from the stationary satellite projection to latitude and longitude"
+  ]
+}

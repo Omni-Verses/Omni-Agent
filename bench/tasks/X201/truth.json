@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "key": "frame_rate_fps",
+      "type": "numeric",
+      "value": 25.0,
+      "tol": "abs 0.01",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy",
+      "note": "ffprobe r_frame_rate 25/1; recomputed in verify()."
+    },
+    {
+      "key": "max_displayed_actual_speed_kmh",
+      "type": "numeric",
+      "value": 116,
+      "tol": "abs 0",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "KLUB-type display: green 3-digit = actual speed, red = permitted speed (145 constant). Display is in view 5 times; frame-by-frame readings (0.5 s steps, crop x>=760): 5.5-10.5 s 101 then 102 (switch ~9.5 s); 49.5-55 s 109 (50.0 s) then 110; 91-100 s 115 (91.0 s) then 116 stable 91.5-100 s; 131.5-135 s 116 then 115 (~134 s); 155.5-160 s 113. Maximum actual = 116. Distractor: permitted speed 145. A separate small green text panel (20-24 s, 181-188 s) shows Vф=104 and Vф=110 (last digit hard to read, 0 vs 8), so the question is restricted to the large-digit display."
+    },
+    {
+      "key": "oncoming_loco_passing_time_s",
+      "type": "numeric",
+      "value": 148.8,
+      "tol": "abs 1.5",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard",
+      "note": "Oncoming train headlight visible from ~140 s; frame-by-frame (every 2 frames 148.0-149.2 s): red locomotive fills left side and its front leaves the left edge of the windshield at ~148.80 s (f3720); blue coaches pass 149.0-152.2 s. verify() checks the left-region motion burst starts within 148.3-149.6 s."
+    },
+    {
+      "key": "distance_96s_to_passing_m",
+      "type": "numeric",
+      "value": 1701.3,
+      "tol": "rel 0.06",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard",
+      "note": "= 116 km/h (display at 96 s) / 3.6 * (148.8 - 96.0) s. Needs both the display reading at 96 s and the passing time."
+    }
+  ],
+  "modality": "video (cab-ride, in-frame digital display)",
+  "category": "video",
+  "origin": "real",
+  "part": "hard",
+  "split": "dev",
+  "source": "Wikimedia Commons, CC BY 3.0, TrainTrip (YouTube) via Wikimedia Commons. Page: https://commons.wikimedia.org/wiki/File:ChS6-005_cab_ride,_Okulovka_-_Uglovka.webm ; downloaded file: https://upload.wikimedia.org/wikipedia/commons/transcoded/0/03/ChS6-005_cab_ride%2C_Okulovka_-_Uglovka.webm/ChS6-005_cab_ride%2C_Okulovka_-_Uglovka.webm.720p.vp9.webm ; transform: Commons 720p VP9 derivative (216 s, 25 fps) re-encoded to H.264 at ~1.45 Mbit/s (size limit; display digits checked legible), audio dropped, metadata stripped. No trimming: frame indices identical to the source.",
+  "traps": [
+    "red permitted-speed number (145) is larger than the actual speed",
+    "display is only visible in 5 short pans; must scan the whole 216 s",
+    "a second small green text panel (20-24 s, 181-188 s) also lists speeds; question targets the large-digit display"
+  ]
+}

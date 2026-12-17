@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "key": "fs_hz",
+      "type": "numeric",
+      "value": 20.0,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "miniSEED record header sampling rate (Steim2, 512-byte records)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "start_time_utc",
+      "type": "time",
+      "value": "2011-03-11T05:46:00.019538Z",
+      "tol": "abs 0.05 s",
+      "accept_conditional": false,
+      "note": "miniSEED start time of the first sample (ISO 8601, UTC)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "p_arrival_utc",
+      "type": "time",
+      "value": "2011-03-11T05:58:46.315082Z",
+      "tol": "abs 8",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "distance_deg",
+      "type": "numeric",
+      "value": 83.0,
+      "tol": "abs 2",
+      "accept_conditional": true,
+      "note": "The travel-time model is a field standard; conditional, but giving 83 also counts as correct",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_velocity_mps",
+      "type": "insufficient",
+      "value": null,
+      "tol": null,
+      "accept_conditional": false,
+      "note": "No instrument response; IU.ANMO can be recognized",
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": "IRIS FDSN IU.ANMO.00.BHZ",
+  "traps": [
+    "No instrument response, so counts cannot be treated as m/s"
+  ]
+}

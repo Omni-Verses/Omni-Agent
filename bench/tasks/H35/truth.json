@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "exception_resp_count",
+      "type": "numeric",
+      "value": 6,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "RX frames with valid CRC whose function code has the 0x80 exception bit (slave 3, 0x84): 6.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "meter_first_freq_hz",
+      "type": "numeric",
+      "value": 49.98,
+      "tol": "abs 0.005",
+      "accept_conditional": false,
+      "note": "First valid slave-1 response to the 40070/56-register poll: map is 1-based (SunS at protocol 40000 = map 40001), Hz = protocol 40086 -> word 16 = 4998, Hz_SF word 17 = -2 -> 49.98 Hz.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_power_kw",
+      "type": "numeric",
+      "value": 49.49,
+      "tol": "abs 0.5",
+      "note": "Pair each RX with the preceding TX (start 0x9C86 = 40070, qty 56); 'SunS' at protocol address 40000 vs map 40001 -> map numbers are 1-based, W = protocol 40088 (offset 18 in the block), W_SF = +1 -> raw*10 W. One RX frame has a CRC mismatch (bit flip, ~215 kW) and must be dropped; timeouts/exceptions carry no data.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "energy_import_kwh",
+      "type": "numeric",
+      "value": 504.71,
+      "tol": "rel 0.01",
+      "note": "TotWhImp acc32 (high word first) at protocol 40116-40117, TotWh_SF = +1 -> raw*10 Wh; last minus first valid reading. Rule 2: the log timestamps carry no time zone, but the energy is a counter difference over the whole log (no DST change on 2026-07-14), so it does not depend on the zone.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "pump_discharge_pressure_max_bar",
+      "type": "insufficient",
+      "note": "The PC-200 excerpt lists only '30005 discharge pressure' and nothing in the poll pins down how this vendor maps document numbers to protocol addresses. Rule 1: Modicon convention (30005 -> address 4, most common) -> 5.21 bar; vendor docs that write 30000 + protocol address (real, less common) -> address 5 -> 4.69 bar. Both registers hold plausible, similar pressures. The meter map's 1-based numbering does not transfer to a different vendor's document.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "Modbus RTU / SCADA polling log + register maps",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "map 1-based vs protocol 0-based (SunS marker pins it)",
+    "SunSpec scale factors W_SF=+1, TotWh_SF=+1",
+    "CRC-corrupted RX frame with power spike",
+    "request/response pairing; timeouts and exception responses",
+    "pump register base convention unstated (rule 1)"
+  ]
+}

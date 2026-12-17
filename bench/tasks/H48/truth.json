@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "key": "n_slices_count",
+      "type": "numeric",
+      "value": 16,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Analyze header dim = (4, 128, 96, 16, 1): 16 slices (big-endian header).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "t2_x64_y48_z8_ms",
+      "type": "numeric",
+      "value": 46.0,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Big-endian int16, x fastest; voxel (x=64, y=48, z=8) raw 184 x SPM scale funused1 0.25 = 46.0 ms.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "infarct_volume_mm3",
+      "type": "numeric",
+      "value": 164.1,
+      "tol": "rel 0.1",
+      "note": "(T5 rule 2) Header big-endian; pixdim 1.5/1.5/10.0 is the x10 SPM rodent convention (brain ~140 x 92 header-mm, a rat brain is ~14 x 9 mm) -> voxel 0.15 x 0.15 x 1.0 mm = 0.0225 mm3. Lesion = T2 ~80 ms region in one hemisphere (tissue ~44-49 ms, CSF ~175 ms excluded); thresholds 60-70 ms agree. Left/right convention is not recorded but the volume does not depend on it.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "infarct_side",
+      "type": "insufficient",
+      "note": "(T5 rule 1) Lesion is in the low-x half of the array. Analyze 7.5 has no reliable orientation (orient=0, no qform/sform; rodent prone/supine and head-first conventions also vary). Most common reading (FSL/SPM/nibabel radiological default for Analyze, x index increasing towards the left) -> right hemisphere; neurological storage (e.g. ParaVision-style RAS export) -> left. Data are left-right symmetric apart from the lesion, so nothing in the file pins it; the surgery side is not stated.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "infarct_t2_ms",
+      "type": "numeric",
+      "value": 79.9,
+      "tol": "abs 3",
+      "note": "SPM scale factor funused1 (byte 112) = 0.25: T2 (ms) = raw * 0.25 (raw mean ~320). Mean over lesion voxels excluding ventricles (including both ventricles adds ~+4.5 ms).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "preclinical rat brain T2 relaxometry map (Analyze 7.5 .hdr/.img)",
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "big-endian Analyze header and int16 data",
+    "SPM funused1 scale factor 0.25 (raw is not ms)",
+    "pixdim x10 rodent-in-SPM convention",
+    "bright CSF in ventricles on T2 map",
+    "left/right orientation not recorded (rule 1); volume invariant (rule 2)"
+  ]
+}

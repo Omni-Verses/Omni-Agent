@@ -1,0 +1,26 @@
+{
+  "shape_a_category": {
+    "value": "台灯",
+    "choices": [
+      "吉他",
+      "小提琴",
+      "台灯",
+      "凳子",
+      "长椅",
+      "浴缸",
+      "马桶",
+      "花瓶"
+    ]
+  },
+  "bathtub_file": {
+    "value": "shape_d",
+    "choices": [
+      "shape_a",
+      "shape_b",
+      "shape_c",
+      "shape_d",
+      "shape_e",
+      "都不是"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "key": "record_fs_hz",
+      "type": "numeric",
+      "value": 360.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "The interval in the CSV time column is 1/360 s",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "strip_record",
+      "type": "label",
+      "value": "record_B.csv",
+      "choices": [
+        "record_A.csv",
+        "record_B.csv",
+        "record_C.csv",
+        "record_D.csv"
+      ],
+      "accept_conditional": false,
+      "note": "Construction: the strip was taken from MIT-BIH 119 (= record_B, starting at 741.5 s in the original record for 10 s), rhythm NNNVNVNNNVNV (including 4 PVCs); using the dataset beat-by-beat annotations (RR + beat type) for sliding-window comparison across the 4 records, the gap to the second-best match is significant (score 0.59 vs 0)",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "strip_start_s",
+      "type": "numeric",
+      "value": 261.5,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "The left edge of the strip waveform (after the calibration pulse) corresponds to t_s in record_B; tolerance ±0.3 s (RR about 0.5–1.0 s)",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "hr_60s_before_strip_bpm",
+      "type": "numeric",
+      "value": 66.0,
+      "tol": "abs 3",
+      "accept_conditional": false,
+      "note": "Dataset-annotated heartbeats (including PVCs) in record_B over [t0-60, t0), 60/mean RR",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "image+ecg-timeseries",
+  "category": "physio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "MIT-BIH Arrhythmia Database (PhysioNet mitdb 1.0.0) records 106/119/213/208, MLII, 5-min excerpts: https://physionet-open.s3.amazonaws.com/mitdb/1.0.0/<rec>.dat|.atr",
+  "traps": [
+    "All 4 records have PVCs; segments A and D have many bigeminy/trigeminy rhythms",
+    "The same pattern in segment B (alternating normal + PVC) appears multiple times, so the full 10 s RR and morphology must be considered",
+    "The photo has a 1.3° tilt and uneven lighting"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "key": "sample_rate_hz",
+      "type": "numeric",
+      "value": 100.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "The time_s step size is 0.01 s.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "clap_count",
+      "type": "numeric",
+      "value": 18,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "Number of continuous segments with code 77 (clapping) in the dataset activity labels; program check: there are 18 burst clusters where the left-wrist resultant acceleration is >4.5 g (clustered with gaps >3 s), matching the labels one-to-one.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "first_clap_s",
+      "type": "numeric",
+      "value": 18.77,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "The start of the first code 77 label segment (shifted time_s).",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "walking_cadence_spm",
+      "type": "numeric",
+      "value": 121.1,
+      "tol": "rel 0.08",
+      "accept_conditional": false,
+      "note": "Peak count after band-pass filtering the left-ankle resultant acceleration at 0.5–5 Hz (each peak = one stride) ×2 / duration; consistent with the left-hip power-spectrum main peak of 120.1 steps/min. The labels for this segment are all walking.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "Wearable accelerometry CSV (4 sites x 3 axes, 100 Hz)",
+  "category": "physio",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "PhysioNet Labeled raw accelerometry (walk/climb/drive) v1.0.0, id9603e9c3.csv, https://physionet.org/files/accelerometry-walk-climb-drive/1.0.0/",
+  "traps": [
+    "Cadence needs to convert strides to steps",
+    "There are also wrist spikes during stair ascent/descent, which need to be distinguished from clapping"
+  ]
+}

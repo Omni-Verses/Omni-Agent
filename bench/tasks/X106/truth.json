@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "peak_dbfs",
+      "type": "numeric",
+      "value": -3.0,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "After decoding, take max|x| and compute 20·log10",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "speaker_count",
+      "type": "numeric",
+      "value": 4,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Construction: 4 CMU ARCTIC readers (bdl and rms are American male voices, clb and slt are American female voices) each speak 3–4 sentences, for a total of 13 sentences, with one overlap between two female voices",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "first_speaker_second_turn_s",
+      "type": "time",
+      "value": 20.85,
+      "tol": "abs 1.0",
+      "accept_conditional": false,
+      "note": "The start point of the sentence where the speaker of the first sentence (bdl) appears for the second time; there is an intervening rms, also an American male voice",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "female_share_pct",
+      "type": "numeric",
+      "value": 46.3,
+      "tol": "abs 6",
+      "accept_conditional": false,
+      "note": "Sum of the effective speech durations of the female voices (clb+slt) for each sentence ÷ sum of the durations of all sentences × 100 (sentence length is the length after energy-based trimming)",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "audio (flac, constructed multi-speaker speech)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "CMU ARCTIC speakers bdl, rms, clb, slt (http://festvox.org/cmu_arctic/), utterances concatenated",
+  "traps": [
+    "The two American male voices have similar timbres",
+    "The two American female voices have similar timbres and have one overlap",
+    "Everyone is reading the same type of written sentences, so they cannot be distinguished by content"
+  ]
+}

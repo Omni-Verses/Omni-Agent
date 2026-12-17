@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "key": "pressure_scale_max_bar",
+      "type": "numeric",
+      "value": 25,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Largest numeral printed on the lower gauge dial (0, 5, 10, 15, 20, 25 bar).",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "pressure_reading_bar",
+      "type": "numeric",
+      "value": 10.3,
+      "tol": "abs 0.35",
+      "accept_conditional": false,
+      "note": "Black needle angle by line fit through needle pixels (passes through the pivot), compared with tick angles from a dark-run scan of the tick ring: 10 bar at -34.45 deg, 10.5 bar at -28.8 deg, needle -30.6 deg -> 10.34 bar. Visual check: tip sits between the long 10 tick and the next 0.5-bar tick. The red pointer (~18.5 bar) is a drag/set pointer and is a distractor. Tolerance covers parallax.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "liquid_mass_kg",
+      "type": "numeric",
+      "value": 3090,
+      "tol": "abs 100",
+      "accept_conditional": false,
+      "note": "Upper dial is a differential-pressure contents gauge labelled \"x1000 kg\"; needle at 31.5 deg vs ticks 3.0 at 27.05 deg and 3.1 at 32.12 deg -> 3.09 x1000 kg (robust to pivot choice +-15 px). Visual check: tip just past the \"3\" tick, before the first minor tick.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "fill_fraction_pct",
+      "type": "numeric",
+      "value": 83.5,
+      "tol": "abs 4",
+      "accept_conditional": false,
+      "note": "Medium is oxygen: lower gauge face is printed \"oxygen\" and \"EN 12300 O2\". Upper dial prints full-tank marks N2 2,6 / O2 3,7 / Ar 4,5 (x1000 kg). 3.09 / 3.7 = 83.5 %. Using N2 (>100 %) or Ar (69 %) is wrong.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "image (photo of analog gauges)",
+  "category": "image",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "Wikimedia Commons, \"Gauges Koskela Senior Centre.jpg\", CC BY 4.0, Antti T. Leppänen (https://commons.wikimedia.org/wiki/File:Gauges_Koskela_Senior_Centre.jpg)",
+  "transform": "handwritten personal names/phone numbers on the operator sticker blurred (box (2330, 3380, 2700, 4000)), then cropped to box (0, 300, 2700, 4000) of the 3076x4636 original, re-encoded JPEG q93 without EXIF.",
+  "traps": [
+    "red drag pointer vs black working needle",
+    "x1000 kg multiplier",
+    "three different full-tank marks (N2/O2/Ar)",
+    "gas identity only from small print on the lower dial"
+  ]
+}

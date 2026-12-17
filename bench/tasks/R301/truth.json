@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "key": "slice_spacing_mm",
+      "type": "numeric",
+      "value": 2.0,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "Obtained from the z differences in ImagePositionPatient (20 slices, -804.5 to -766.5, step size 2 mm); the SliceThickness tag is 3 mm (overlapping reconstruction), and answering 3 should be considered incorrect.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "hu_at_pixel",
+      "type": "numeric",
+      "value": 89.0,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "After JPEG 2000 lossless decoding, pixel value * RescaleSlope + RescaleIntercept (-1024); locate the slice by the z coordinate, with row and column counted from 0.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "body_region",
+      "type": "label",
+      "value": "upper abdomen",
+      "choices": [
+        "head and neck",
+        "chest",
+        "upper abdomen",
+        "pelvis",
+        "lower limbs"
+      ],
+      "accept_conditional": false,
+      "note": "When creating the task, each slice was rendered and checked: the liver, spleen, stomach, abdominal aorta, and pancreatic region are visible across slices, with only a small amount of lung base posteriorly on the first slice; the main labels in the segmentation file are liver/spleen/stomach/pancreas/adrenal gland.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "easy"
+    },
+    {
+      "key": "aorta_mean_hu",
+      "type": "numeric",
+      "value": 150.2,
+      "tol": "abs 20",
+      "accept_conditional": false,
+      "note": "Reference value = mean of the TotalSegmentator aorta label (52) on that slice after eroding by 1 pixel and removing calcification (HU>=300) (463 pixels); seeded region growing (100<HU<300) gives 154.2. There is obvious calcification on the posterior aortic wall (400-1100 HU); including the calcified wall gives about 191, outside the tolerance.",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "CT DICOM series (JPEG2000 lossless)",
+  "category": "medical",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "TotalSegmentator test reference files (example_ct_dicom + example_seg_dicom.nii.gz), https://raw.githubusercontent.com/wasserth/TotalSegmentator/master/tests/reference_files/example_ct_dicom",
+  "traps": [
+    "SliceThickness (3 mm) differs from the actual slice spacing (2 mm)",
+    "File name order is unrelated to anatomical order",
+    "The pixel data is JPEG 2000 compressed",
+    "RescaleIntercept=-1024",
+    "Aortic wall calcification is not part of the lumen"
+  ]
+}

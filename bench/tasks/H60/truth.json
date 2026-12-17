@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "n_points_count",
+      "type": "numeric",
+      "value": 36291,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Data rows of the .ang file (HexGrid, NROWS 181 alternating 201/200 columns: 91x201 + 90x200).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "phi_at_x60_y43_deg",
+      "type": "numeric",
+      "value": 46.56,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "Row with x = 60.00000, y = 43.30127: Euler angles stored in radians; Phi = 0.81262 rad = 46.56 deg.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "austenite_area_pct",
+      "type": "numeric",
+      "value": 41.4,
+      "tol": "abs 1.5",
+      "note": "Phase 2 = Iron (Gamma). HexGrid points each represent XSTEP*YSTEP. Exclude low-CI points (CI <= 0.05; good points CI >= 0.3, so any filter 0.06-0.25 is equivalent): they are misindexed and all carry Phase 1. Counting them gives ~36.6 %. Neighbour-dilation cleanup gives the same within 0.5 %.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ferrite_mean_ecd_um",
+      "type": "numeric",
+      "value": 9.21,
+      "tol": "rel 0.1",
+      "note": "44 interior ferrite grains; grains from CI-filtered points (hex 6-neighbourhood, same phase, misorientation below tolerance). Same-phase neighbour grains differ by > 20 deg and intragranular spread is < 1 deg, so any tolerance 2-15 deg and min-size cleanup 2-10 points give the same grains (T6 rule 2). Area per point = XSTEP*YSTEP = 0.2165 um^2. Filling low-CI holes (cleanup) raises ECD ~5 %. Without the CI filter, misindexed points form hundreds of 1-point ferrite grains.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "austenite_mean_ecd_um",
+      "type": "insufficient",
+      "note": "Austenite grains contain annealing twin lamellae (60 deg <111>, Sigma3). With every boundary > 15 deg counted (EBSD software default) mean ECD = 4.55 um (107 grains); with twin boundaries ignored as in ASTM E112 / E2627 practice = 8.80 um (28 grains). The question does not say which. (T6 rule 1)",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "duplex stainless steel EBSD orientation map (EDAX/TSL OIM .ang, HexGrid)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "HexGrid: alternating 201/200 points per row, half-step offset",
+    "Euler angles in radians",
+    "Phase 1 = Iron (Alpha), Phase 2 = Iron (Gamma)",
+    "low-CI misindexed points (all Phase 1, random orientation): phase fraction and one-point grains",
+    "grain tolerance angle unstated: ferrite ECD invariant (rule 2)",
+    "austenite annealing twins: grain size with vs without Sigma3 boundaries (rule 1)"
+  ]
+}

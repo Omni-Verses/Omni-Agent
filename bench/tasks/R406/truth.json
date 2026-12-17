@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "sweep_count",
+      "type": "numeric",
+      "value": 21,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Number of distinct elevation numbers in Message-31 radials (VCP 212, split cuts and SAILS repeats are separate sweeps).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ref_gate_spacing_m",
+      "type": "numeric",
+      "value": 250,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "REF data-moment block of the lowest sweep: gate spacing 250 m, first gate 2125 m.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "core_azimuth_deg",
+      "type": "numeric",
+      "value": 333.0,
+      "tol": "abs 8",
+      "accept_conditional": false,
+      "note": "Lowest sweep (mean elevation 0.45 deg): 8-connected >=50 dBZ regions in polar space, largest by area (184 km2) has area-weighted centroid az 333.0 deg, range 146.4 km. PPI rendered and checked: a long NNW convective line with the strongest cores. Trap: the single-pixel global max (71.5 dBZ at az 242.7, 41.1 km) is an isolated spike in clear air, not the storm.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "beam_height_km",
+      "type": "numeric",
+      "value": 2.4,
+      "tol": "abs 0.4",
+      "accept_conditional": false,
+      "note": "h = sqrt(r^2 + ke^2 + 2 r ke sin(el)) - ke, ke = 4/3*6371 km, r = centroid range 146.4 km, el = 0.45 deg (tolerance covers +-15 km range error and nominal 0.5 deg).",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "weather radar volume (NEXRAD Archive Level II, bzip2 Message 31)",
+  "category": "weather_ocean",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "NOAA NEXRAD Level II on AWS (unidata-nexrad-level2), KDDC 2024-06-15 01:33 UTC: https://unidata-nexrad-level2.s3.amazonaws.com/2024/06/15/KDDC/KDDC20240615_013307_V06 . Transform: renamed only.",
+  "traps": [
+    "Long-tail binary format; need to decode the bzip2 blocks and Message 31 yourself",
+    "The global maximum reflectivity is an isolated clutter point, not the storm core",
+    "VCP 212 has split cuts and SAILS repeated low-elevation scans"
+  ]
+}

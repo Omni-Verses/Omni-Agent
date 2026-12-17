@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "log_duration_s",
+      "type": "numeric",
+      "value": 2759.82,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "candump -l timestamps: last 1791959591.823 - first 1791956832.003 = 2759.82 s.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "max_coolant_c",
+      "type": "numeric",
+      "value": 88.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "J1939 PGN 65262 (ET1, ID 18FEEE00) byte 1 = SPN 110 engine coolant temperature, 1 degC/bit, offset -40: raw max 128 -> 88 C.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "trip_distance_km",
+      "type": "numeric",
+      "value": 41.01,
+      "tol": "rel 0.03",
+      "note": "Generator distance. From the log: PGN 65217 (VDHR, SA 0xEE) high-resolution total vehicle distance (bytes 1-4, 5 m/bit, little-endian): last - first valid (first frames are 0xFFFFFFFF = not available), or integrate CCVS wheel-based speed (1/256 km/h). The trip-distance SPN (bytes 5-8) is since the last reset (~702 km before this log).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "fuel_l_per_100km",
+      "type": "numeric",
+      "value": 36.86,
+      "tol": "rel 0.06",
+      "note": "Generator fuel / distance. From the log: PGN 65257 (LFC) total fuel used (bytes 5-8, 0.5 L/bit) difference, or integrate PGN 65266 (LFE) fuel rate (0.05 L/h) at the real 5 Hz timestamps; divide by the distance. LFE average fuel economy (bytes 5-6, 1/512 km/L) and LFC trip fuel / VDHR trip distance are since the last reset and give ~35 L/100 km.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "engine_peak_power_kw",
+      "type": "insufficient",
+      "note": "EEC1 gives actual engine percent torque (byte 3, offset -125) and speed; power needs the Engine Reference Torque (SPN 544, PGN 65251 EC1, sent on request / at low rate), which is not in the log. Max(%torque x rpm) corresponds to 0.0976 kW per N m: a 2000 N m reference gives 195 kW, 2600 N m gives 254 kW (both common for 12-13 L engines).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "heavy-truck J1939 CAN log (candump -l, no DBC)",
+  "category": "industrial",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "29-bit ID -> PGN / source address (PDU2)",
+    "SPN scaling and little-endian multi-byte values",
+    "0xFFFFFFFF not-available values at key-on",
+    "trip fuel / trip distance / average fuel economy are since the last reset, not this log",
+    "fuel-rate integration must use the real 5 Hz timestamps",
+    "engine power needs Engine Reference Torque (EC1) not in the log"
+  ]
+}

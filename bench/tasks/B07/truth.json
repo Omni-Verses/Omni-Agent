@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "image_width_px",
+      "type": "numeric",
+      "value": 640,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "PNG width (grayscale 8-bit, 640 x 512)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "pixel_r256_c320",
+      "type": "numeric",
+      "value": 35,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "8-bit gray value at row 256, column 320 (0-based, origin top-left)",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "mean_diameter_um",
+      "type": "insufficient",
+      "value_px": 36.6,
+      "note": "Pixel size depends on the camera and optical path, and the file does not provide it; a pixel value or a conditional value may be given",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "easy"
+    }
+  ],
+  "category": "image",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "Default value of about 0.16 µm/px for the common pixel size of a 40x objective"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "n1_last_pixel_wl_nm",
+      "type": "numeric",
+      "value": 881.624,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "CTYPE1 AWAV-LOG (FITS WCS Paper III): lambda = CRVAL1 exp(CDELT1 (p - CRPIX1) / CRVAL1) = 480 exp(0.0096 x 30399 / 480) nm at p = NAXIS1 = 30400 (a linear reading gives 771.8 nm).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "n2_last_pixel_wl_a",
+      "type": "numeric",
+      "value": 8849.8,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "CTYPE1 LINEAR, CRVAL1 8400 A, CDELT1 0.2, CRPIX1 1, NAXIS1 2250 -> 8400 + 0.2 x 2249 = 8849.8 A.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "rv_night1_kms",
+      "type": "numeric",
+      "value": -37.42,
+      "tol": "abs 3",
+      "note": "CTYPE1='AWAV-LOG' (air wavelengths, logarithmic axis, CUNIT nm), SPECSYS='TOPOCENT': measure line shifts against air rest wavelengths, then add the barycentric correction (+30.29 km/s at mid-exposure) from DATE-OBS/RA/DEC/OBSGEO. Rule 2: OBSGEO-H (site altitude) is not given; any altitude 0-5000 m changes the correction by < 0.001 km/s; using DATE-OBS (start) instead of mid-exposure changes it by < 0.05 km/s; barycentric vs heliocentric < 0.02 km/s.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "delta_rv_kms",
+      "type": "insufficient",
+      "note": "Night 2 is IRAF-style CTYPE1='LINEAR' with no air/vacuum statement (no AWAV/WAVE, no AIRORVAC) and only the Ca II triplet, so the medium cannot be checked from the data. Air (IRAF/arc-lamp convention, the usual assumption) -> RV2 = 76.80, delta = 114.22 km/s; vacuum (as written by several modern pipelines; used in the simulation) -> RV2 = -5.56, delta = 31.86 km/s. Barycentric correction night 2 = +12.87 km/s (stated as not applied).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "astronomical 1-D spectrum (FITS + spectral WCS)",
+  "category": "astro",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "CTYPE1 AWAV: air rest wavelengths (vacuum gives ~-83 km/s)",
+    "-LOG axis (CDELT/CRVAL = dlnlambda), CUNIT1 nm",
+    "SPECSYS TOPOCENT: barycentric correction not applied (~+30 km/s)",
+    "night-2 air/vacuum unstated (rule 1)"
+  ]
+}

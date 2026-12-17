@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "key": "labevents_rows_count",
+      "type": "numeric",
+      "value": 107727,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "rows of labevents.csv.gz (header excluded)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "admittime_22942076",
+      "type": "time",
+      "value": "2111-11-13T23:39:00",
+      "tol": "abs 60 s",
+      "accept_conditional": false,
+      "note": "admissions.admittime for hadm_id 22942076 (no time zone, as stored)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "aki_22942076",
+      "type": "label",
+      "value": true,
+      "tol": null,
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "first_met_22942076",
+      "type": "time",
+      "value": "2111-11-14T17:10:00Z",
+      "tol": "abs 60",
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "aki_20764029",
+      "type": "label",
+      "value": false,
+      "tol": null,
+      "accept_conditional": false,
+      "note": "",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "medical",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "source": "MIMIC-IV Clinical Database Demo 2.2 (hosp), creatinine itemid 50912",
+  "traps": [
+    "Need to find serum creatinine (50912) in d_labitems, distinguishing it from urine creatinine, etc.",
+    "20764029 is a recovery-phase decrease; using max/min would incorrectly judge it as AKI.",
+    "Both patients have out-of-hospital lab tests with hadm_id empty, which should not be included."
+  ]
+}

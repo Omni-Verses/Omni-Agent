@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "key": "cycles_per_well_count",
+      "type": "numeric",
+      "value": 40,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "max Cycle per well in [Amplification Data] of plate2_amplification.csv (all 36 wells equal)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "e1_cycle25_rn",
+      "type": "numeric",
+      "value": 1.98387,
+      "tol": "abs 0.001",
+      "accept_conditional": false,
+      "note": "Rn of well position E1 at Cycle 25 in plate2_amplification.csv",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "fold_change_ratio",
+      "type": "numeric",
+      "value": 10.96,
+      "tol": "rel 0.15",
+      "note": "[class 4 pinned by data + class 1 cancellation] Efficiencies are not stated but the 5-point 10-fold standard curves pin them (GENE-X slope -3.72 -> 86 %, REF-1 slope -3.39 -> 97 %). Pfaffl: E_GX^dCt_GX / E_REF^dCt_REF. The threshold/baseline settings are not exported, but within-gene dCt is the same for any threshold in the exponential phase (curves of one gene are shifted copies), so the ratio is threshold-free. Wrong: 2^-ddCt (100 % assumed) = 14.8 (+35 %).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "efficiency_pct",
+      "type": "numeric",
+      "value": 86.0,
+      "tol": "abs 4",
+      "note": "[class 4 pinned by data] E = 10^(-1/slope) - 1 from the GENE-X standard wells C1-C5, D1-D5 (Quantity 1 ... 1e-4, relative units suffice; slope is independent of the absolute standard concentration and of the threshold).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "ct_ref_ctrl_cycles",
+      "type": "insufficient",
+      "note": "[class 1 partner] A Ct value is defined only for a given threshold (and baseline window); neither is in the export (raw Rn only). REF-1 CTRL Ct at dRn threshold 0.05: 17.49, 0.1: 18.51, 0.2: 19.53, 0.3: 20.13, 0.5: 20.88; instrument auto-thresholds differ again. Spread >2 cycles, while every dCt used in item 1 is unchanged.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "real-time qPCR (SYBR Green raw Rn amplification export + plate setup CSV)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "amplification efficiencies != 100 %, pinned by standard curves (2^-ddCt wrong)",
+    "threshold/baseline not exported: Ct insufficient, dCt invariant",
+    "per-well baseline offset and drift in Rn",
+    "NTC primer-dimer late signal"
+  ]
+}

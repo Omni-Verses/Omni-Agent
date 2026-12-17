@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "key": "green_on_video_s",
+      "type": "time",
+      "value": 14.12,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "note": "Programmatic colour count in the signal-head region (frames 30 fps): first green frame 424 (t=14.133 s), last red+amber frame 422/423; value = midpoint. Key frames viewed: red, red+amber, green, blink-off, amber, red. Seconds from video start.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "medium"
+    },
+    {
+      "key": "matching_green_timestamp",
+      "type": "label",
+      "value": "07:41:19.347",
+      "choices": [
+        "07:38:54.547",
+        "07:40:07.747",
+        "07:41:19.347",
+        "07:42:27.647",
+        "07:43:35.447"
+      ],
+      "accept_conditional": false,
+      "note": "Video: red+amber 12.117 s, green 14.117 s, green blinks x4 from 29.116 s, amber 33.116 s, red 36.116 s -> steady green 15.0 s. Only one K1 cycle in the log has a 15.0 s steady green (others 19-26 s).",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "video_t0_controller_time",
+      "type": "time",
+      "value": "07:41:05.231",
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "note": "Constructed offset (controller = video t + 07:41:05.230); recomputed as the mean difference over the four matched K1 transitions. ISO-style time of day HH:MM:SS.sss.",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "red_before_green_s",
+      "type": "numeric",
+      "value": 41.6,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "From the log: RED_AMBER minus preceding RED of the matched cycle.",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "video+text log",
+  "category": "combo",
+  "origin": "real",
+  "part": "real",
+  "split": "dev",
+  "source": "Wikimedia Commons, File:Ampel-Wien-01.ogv (Priwo, public domain), https://upload.wikimedia.org/wikipedia/commons/c/c3/Ampel-Wien-01.ogv ; controller log synthesised by build_r1.py",
+  "traps": [
+    "Austrian traffic lights flash 4 times before the end of green",
+    "The phase where red+amber are lit together is the preparation before green, not amber",
+    "The log also contains the pedestrian signal group F1",
+    "The theora stream avg_frame_rate is 0/0; use r_frame_rate or timestamps for the frame rate",
+    "The video already starts with a red light, so the start of this red light cannot be seen"
+  ]
+}

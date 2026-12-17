@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "std_dead_time_pct",
+      "type": "numeric",
+      "value": 16.111,
+      "tol": "abs 0.1",
+      "accept_conditional": false,
+      "note": "MX-0731_STD.Spe $MEAS_TIM: live 3020 s, real 3600 s -> dead time (3600-3020)/3600 = 16.11 %.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sample_k40_peak_channel",
+      "type": "numeric",
+      "value": 5859,
+      "tol": "abs 2",
+      "accept_conditional": false,
+      "note": "S-0412.Spe own $MCA_CAL E = 0.42 + 0.2492 ch + 1.3e-8 ch^2; highest channel in 1450-1470 keV is 5859 (1460.9 keV). The standard/background calibrations differ.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "cs137_bq_per_kg",
+      "type": "numeric",
+      "value": 46.3,
+      "tol": "rel 0.10",
+      "note": "Generator activity (Bq/kg dry). Relative method: efficiency at 661.66 keV from the standard (live time 3020 s, not real time 3600 s; Cs-137 decayed from 2024-06-01 to 2026-11-20), sample net rate with live time, minus the small background Cs-137 rate, mass 1.382 kg. Each spectrum has its own $MCA_CAL. Reference date (measurement 2026-12-01 vs collection 2026-10-19) changes Cs-137 by 0.3 % only, so the unstated reference date does not matter (T7 rule 2).",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "k40_bq_per_kg",
+      "type": "numeric",
+      "value": 520.0,
+      "tol": "rel 0.12",
+      "note": "Generator activity. Efficiency at 1460.8 keV from the power-law (log-log) efficiency through 661.7, 1173.2 and 1332.5 keV (Co-60 decay-corrected: x0.72 since the reference date), P_gamma 0.1066. Room background K-40 (BKG spectrum, own live time) is ~30 % of the sample peak rate and must be subtracted. Errors: no background subtraction +~30 %, Co-60 not decay corrected +~38 %, Cs-137 efficiency used at 1461 keV -~50 %, real time of the standard +~19 %.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "cs137_inventory_0_5cm_bq_per_m2",
+      "type": "insufficient",
+      "note": "Areal activity of the 0-5 cm layer = A (Bq/kg) x dry mass per unit area, which needs the sampled core / frame area and total dry mass (including the > 2 mm fraction) or the field dry bulk density. The log only gives the sieved < 2 mm net mass in the Marinelli; 1382 g in 1 L is a repacked density, not the field bulk density. Using it gives 46.3 x 1382 x 0.05 = 3199 Bq/m2; topsoil bulk densities 0.9 / 1.2 / 1.5 g/cm3 give 2084 / 2778 / 3472 Bq/m2, and a stony soil reduces the fine-earth mass per area further.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "HPGe gamma-ray spectrometry of soil (ORTEC .Spe: standard + background + sample)",
+  "category": "lab",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "live vs real time (16 % dead time in the standard)",
+    "separate energy calibrations per spectrum ($MCA_CAL)",
+    "Co-60 decay since the certificate reference date (efficiency at high energy)",
+    "room background K-40 must be subtracted (BKG spectrum, own live time)",
+    "efficiency extrapolation to 1460.8 keV (energy dependence)",
+    "Cs-137 areal activity needs field bulk density / core area (Marinelli fill density is not it)"
+  ]
+}

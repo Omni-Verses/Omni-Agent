@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "key": "valve_record_duration_s",
+      "type": "numeric",
+      "value": 120.0,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "valve.h5 dataset 'state': 6000 samples at attribute fs_hz = 50 -> 120 s ((N-1)/fs within tol)",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "flow_first_record_utc",
+      "type": "time",
+      "value": "2026-03-02T07:31:12.400+00:00",
+      "tol": "abs 0.05 s",
+      "accept_conditional": false,
+      "note": "first ts of flow.jsonl (+02:00 offset) converted to UTC; ISO 8601",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "valve_close_utc",
+      "type": "time",
+      "value": "2026-03-02T07:32:16.100000+00:00",
+      "tol": "abs 0.1 s",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "flow_lag_s",
+      "type": "numeric",
+      "value": 0.3,
+      "tol": "abs 0.3",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "pressure_lag_s",
+      "type": "numeric",
+      "value": 0.8,
+      "tol": "abs 0.2",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "combo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "3 time representations: HDF5 start time + sampling rate, epoch milliseconds, +02:00 ISO"
+  ]
+}

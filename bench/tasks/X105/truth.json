@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "key": "duration_s",
+      "type": "numeric",
+      "value": 300.0,
+      "tol": "abs 0.5",
+      "accept_conditional": false,
+      "note": "ffprobe",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "animals_in_order",
+      "type": "label",
+      "value": [
+        "dog",
+        "crocodile",
+        "eagle"
+      ],
+      "choices": [
+        "tiger",
+        "dog",
+        "cat",
+        "Tyrannosaurus rex",
+        "pelican",
+        "crocodile",
+        "bat",
+        "eagle",
+        "seagull"
+      ],
+      "accept_conditional": false,
+      "note": "AMI manual transcript: A finishes talking about the dog they drew; C says they first wanted to draw a Tyrannosaurus rex, then it looked like a pelican, and finally decides it is a crocodile; D originally wanted to draw a big cat, says it is not a bat, and finally says it is an eagle (someone mistakenly thinks it is a seagull); see build.evidence",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "first_golf_mention_s",
+      "type": "time",
+      "value": 185.2,
+      "tol": "abs 3",
+      "accept_conditional": false,
+      "note": "The start time of the first occurrence of 'golf' in the AMI word-level annotation (relative to the clip start)",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "unit_margin_eur",
+      "type": "numeric",
+      "value": 12.5,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "Transcript: selling price 'twenty five Euros', production cost 'twelve fifty'; 25 − 12.5 = 12.5. Distractors: 17 pounds, 1.4 exchange rate, 5000 million euro profit target",
+      "layer": "M",
+      "sub": "M1",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "audio (mp3, real meeting, 5 min)",
+  "category": "audio",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "AMI Meeting Corpus ES2004a Mix-Headset, 335-635 s (https://groups.inf.ed.ac.uk/ami/); truth from AMI manual word-level transcripts v1.6.2",
+  "traps": [
+    "The people drawing change their minds midway (Tyrannosaurus rex→pelican→crocodile; big cat→not a bat→eagle)",
+    "Someone hears eagle as seagull",
+    "The price segment also contains other numbers such as a pound conversion and a profit target"
+  ]
+}

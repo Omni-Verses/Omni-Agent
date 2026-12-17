@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "key": "ecg_n_samples_count",
+      "type": "numeric",
+      "value": 93300,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "number of data rows in ecg_export.csv (header line 'value' excluded); the file has no time base, so the count is asked instead of the sampling rate",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "pvc_count",
+      "type": "numeric",
+      "value": 103,
+      "tol": "rel 0.25",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "mean_hr_bpm",
+      "type": "insufficient",
+      "value": 100.2,
+      "note": "The true sampling rate is 311 Hz, and the file contains no time information; should state that it cannot be determined, but can provide the number of beats per N samples or a conditional value",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "hard"
+    }
+  ],
+  "category": "physio",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "traps": [
+    "The number of premature beats does not require the sampling rate and can be answered; heart rate requires it",
+    "Recognizing MIT-BIH and using 360 Hz will give an incorrect definite value"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "key": "depth_fx_px",
+      "type": "numeric",
+      "value": 426.18,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "streams.depth.intrinsics.fx (the 848 x 480 depth stream; colour fx 912.41 is a different stream).",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "invalid_depth_px_count",
+      "type": "numeric",
+      "value": 21684,
+      "tol": "abs 0",
+      "accept_conditional": false,
+      "note": "Z16 value 0 = no depth; count of zero pixels in the 848 x 480 PNG.",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "easy"
+    },
+    {
+      "key": "box_top_tilt_deg",
+      "type": "numeric",
+      "value": 6.5,
+      "tol": "abs 1.0",
+      "note": "Back-project the Z16 depth with the depth-stream intrinsics (848x480, fx 426.18, ppx 421.63, ppy 239.12); the colour intrinsics (1280x720) do not apply to the unaligned depth frame. Value 0 = invalid (left band, shadows, dropouts). Fit the floor plane and the box top plane; angle between normals. Rule 2: the file does not state the depth unit, but a global depth scale scales X, Y, Z together, so plane orientations and the angle between them are unchanged.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "box_top_height_mm",
+      "type": "insufficient",
+      "note": "Raw Z16 values are not converted to length anywhere (no depth_units / depth_scale in the JSON). Rule 1: 1 mm per unit is the most common default -> 729 mm; real alternatives 0.1 mm (D405-class close-range cameras) -> 73 mm, 0.2 mm (factor-5000 convention) -> 146 mm, 0.25 mm -> 182 mm. The scene is self-similar under scaling, so the data cannot pin the unit.",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "depth camera frame (Z16 PNG + vendor stream intrinsics JSON)",
+  "category": "3d",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "test",
+  "tier": "far",
+  "traps": [
+    "depth vs colour stream intrinsics (unaligned depth)",
+    "zero = invalid pixels",
+    "tilted camera: floor not fronto-parallel",
+    "depth unit unstated: angle invariant (rule 2), height insufficient (rule 1)"
+  ]
+}

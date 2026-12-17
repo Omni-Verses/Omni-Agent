@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "imu_rate_hz",
+      "type": "numeric",
+      "value": 50.0,
+      "tol": "abs 1",
+      "accept_conditional": false,
+      "note": "t_s interval is 0.02 s",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "video_t0_in_imu_s",
+      "type": "numeric",
+      "value": 589.474,
+      "tol": "abs 0.4",
+      "accept_conditional": false,
+      "note": "Construction: the first video frame = 1.2 s before the start of the 2nd IMU action segment; each UTD-MHAD video and inertial recording segment start at the same point (duration difference ≤0.07 s). The original dataset's per-segment video-inertial synchronization itself has about 0.2 s uncertainty (comparing motion onsets), so tolerance ±0.4 s; stillness between actions ≥1.5 s. Verify by comparing video motion onset with gyroscope onset",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "max_gyro_segment_action",
+      "type": "label",
+      "value": "underhand bowling throw",
+      "choices": [
+        "right arm sweeps left",
+        "clap hands in front of chest",
+        "cross arms in front of chest",
+        "right hand draws \"X\"",
+        "right hand draws a clockwise circle",
+        "underhand bowling throw",
+        "boxing straight punch",
+        "tennis serve",
+        "right hand knocks on door",
+        "baseball swing"
+      ],
+      "accept_conditional": false,
+      "note": "The segment in the IMU with the largest angular velocity peak (1001 deg/s) is UTD-MHAD action a12 (bowling), located within the video; action name comes from the dataset annotation",
+      "layer": "S",
+      "sub": "S4",
+      "difficulty": "hard"
+    },
+    {
+      "key": "video_4th_action_peak_acc_g",
+      "type": "numeric",
+      "value": 2.14,
+      "tol": "rel 0.08",
+      "accept_conditional": false,
+      "note": "The 4th action in the video = a19 (right hand knocks on door); after alignment, take the maximum |a| in the corresponding IMU segment",
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    }
+  ],
+  "modality": "video+imu",
+  "category": "combo",
+  "origin": "real",
+  "part": "hard",
+  "split": "test",
+  "source": "UTD-MHAD (Kinect RGB + wrist inertial, 50 Hz), members fetched from the remote zips by HTTP range: https://personal.utdallas.edu/~kehtar/UTD-MAD/RGB.zip , https://personal.utdallas.edu/~kehtar/UTD-MAD/Inertial.zip ; subject s2 trial t1 actions [6, 1, 12, 4, 19, 9, 17, 8, 13]",
+  "traps": [
+    "The IMU has two more action segments than the video (one before the video starts, one after it ends)",
+    "Stillness segment lengths are not all the same; alignment must use the action/stillness rhythm",
+    "The stillness segments in the video are freeze frames"
+  ]
+}

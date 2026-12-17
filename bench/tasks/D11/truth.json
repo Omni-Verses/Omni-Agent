@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "key": "start_depth_m",
+      "type": "numeric",
+      "value": 1463.04,
+      "tol": "abs 0.05",
+      "accept_conditional": false,
+      "note": "STRT.F 4800.0 (feet) x 0.3048",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "gr_at_depth_index_5000_gapi",
+      "type": "numeric",
+      "value": 87.2193,
+      "tol": "abs 0.01",
+      "accept_conditional": false,
+      "note": "LAS WRAP YES: depth line followed by the 8 curve values over two lines; GR at DEPT 5000.0",
+      "layer": "S",
+      "sub": "S2",
+      "difficulty": "medium"
+    },
+    {
+      "key": "sand_porosity_pct",
+      "type": "numeric",
+      "value": 17.94,
+      "tol": "abs 1.5",
+      "note": "[C2 standard reading + C3 invariance] Depth index is in feet: 1505-1520 m = 4937.7-4986.9 ft. LAS WRAP YES: depth alone on one line, the 8 curve values on the next two lines. RHOB/DRHO/DPHI/PEF are NULL (-999.25) over the 4960-4966.5 ft washout and must be dropped. C2: the porosity of a sandstone from a density log is the density porosity on a quartz matrix, phi = (2.65 - RHOB)/(2.65 - rho_f); the file's DPHI curve is computed on the logging matrix MDEN = 2.71 (limestone display convention) and averages 20.82 %. C3: the fluid density is not stated; truth uses 1.0 g/cc (fresh filtrate); rho_f 1.05 -> 18.50 %, rho_f 1.1 -> 19.09 %, rho_f 1.12 -> 19.34 % (1.12 = DFD, whole mud) are all within 1.5 points.",
+      "accept_conditional": false,
+      "layer": "M",
+      "sub": "M2",
+      "difficulty": "hard"
+    },
+    {
+      "key": "sand_water_saturation_pct",
+      "type": "insufficient",
+      "note": "[Insufficient] Archie Sw = (a Rw / (phi^m Rt))^(1/n) with phi ~0.179 and deep resistivity ~19.5 ohm-m; the formation-water resistivity Rw is not given and cannot be derived: no water-bearing clean sand in the logged interval (only shale and one tight limestone), no SP curve, no Rw/Rmf. With a=1, m=n=2: Rw 0.03 -> 22 %, Rw 0.05 -> 28 %, Rw 0.08 -> 36 %, Rw 0.12 -> 44 %, Rw 0.2 -> 56 % (Rw 0.03-0.2 ohm-m at formation temperature are all common in sandstone reservoirs).",
+      "accept_conditional": false,
+      "tol": null,
+      "value": null,
+      "layer": "M",
+      "sub": "M4",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "open-hole well log (LAS 2.0, wrapped)",
+  "category": "geo",
+  "origin": "synthetic",
+  "part": "synthetic",
+  "split": "dev",
+  "tier": "far",
+  "traps": [
+    "LAS WRAP YES: depth on its own line, values wrapped over two lines",
+    "depth index in feet; interval asked in metres",
+    "NULL -999.25 over a washout inside the interval",
+    "DPHI curve on limestone matrix (MDEN 2.71) vs sandstone question",
+    "sandstone porosity standard definition (C2)",
+    "fluid density unstated but insensitive (C3)",
+    "Rw missing -> Sw insufficient"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "matrix_size",
+      "type": "label",
+      "value": "160x256x256",
+      "accept_conditional": false,
+      "note": "NIfTI header dim[1:4].",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "easy"
+    },
+    {
+      "key": "axis0_direction",
+      "type": "label",
+      "value": "Left",
+      "choices": [
+        "Left",
+        "Right",
+        "Anterior",
+        "Posterior",
+        "Superior",
+        "Inferior"
+      ],
+      "accept_conditional": false,
+      "note": "The main component of the first affine column is -x (RAS coordinates), nibabel aff2axcodes = ('L','A','S'); the data have been flipped from the original RAS storage to LAS.",
+      "layer": "S",
+      "sub": "S1",
+      "difficulty": "medium"
+    },
+    {
+      "key": "lesion_hemisphere",
+      "type": "label",
+      "value": "Left",
+      "choices": [
+        "Left",
+        "Right",
+        "Bilateral"
+      ],
+      "accept_conditional": false,
+      "note": "Using the expert lesion annotation (OpenNeuro-derived lesion mask) to compute the centroid, the world coordinate x = -38.2 mm (RAS, negative is left), with volume about 149.9 mL; when creating the task, axial slices were checked using world-coordinate rendering: a large T2 hyperintense chronic encephalomalacic lesion in the left frontal, temporal, parietal, and insular regions, with compensatory enlargement of the left ventricle.",
+      "layer": "S",
+      "sub": "S3",
+      "difficulty": "hard"
+    },
+    {
+      "key": "vascular_territory",
+      "type": "label",
+      "value": "middle cerebral artery",
+      "choices": [
+        "anterior cerebral artery",
+        "middle cerebral artery",
+        "posterior cerebral artery",
+        "vertebrobasilar artery"
+      ],
+      "accept_conditional": false,
+      "note": "The lesion covers the left insula, inferior frontal gyrus/operculum, temporal lobe, and lateral parietal cortex and subcortex (around the Sylvian fissure), consistent with a typical chronic post-infarct encephalomalacic lesion in the middle cerebral artery territory; checked slice by slice when creating the task.",
+      "layer": "M",
+      "sub": "M3",
+      "difficulty": "medium"
+    }
+  ],
+  "modality": "MRI NIfTI (3D T2w)",
+  "category": "medical",
+  "origin": "real",
+  "part": "real",
+  "split": "test",
+  "source": "OpenNeuro ds004884 (Aphasia Recovery Cohort) sub-M2001 T2w + derivatives/lesion_masks, https://s3.amazonaws.com/openneuro.org/ds004884/",
+  "traps": [
+    "The data are stored in LAS, so plotting directly by array will flip left and right.",
+    "Radiological and neurological display conventions differ.",
+    "The affine contains mild obliquity."
+  ]
+}
