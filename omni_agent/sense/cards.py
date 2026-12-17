@@ -1,5 +1,6 @@
 """Structure cards plugin: at the start of a turn, dump the structure and metadata of every input file
-(``cards_worker.py``, run with the tool interpreter) and append the cards to the first message."""
+(``cards_worker.py``, run with the tool interpreter) and append the cards to the first message. In a
+conversation, later turns get cards only for the files added since."""
 from __future__ import annotations
 
 import subprocess
@@ -49,11 +50,21 @@ class CardsPlugin(Plugin):
         self.run_dir = Path(c["run_dir"])
         self.python = c["python"] or sys.executable
         self.timeout = int(c["timeout_s"])
+        self._seen: set[Path] | None = None
         ctx.on("turn.start", self._inject, order=10)
 
     def _inject(self, p):
         inputs = self.run_dir / "inputs"
-        if not inputs.is_dir() or not any(f.is_file() for f in inputs.rglob("*")):
+        present = sorted(f for f in inputs.rglob("*") if f.is_file()) if inputs.is_dir() else []
+        if not present:
             return None
-        cards = run_cards(self.python, inputs, timeout=self.timeout, lang=self.lang)
+        if self._seen is None:
+            cards = run_cards(self.python, inputs, timeout=self.timeout, lang=self.lang)
+        else:
+            # later turns of a conversation: cards only for files added since the last card
+            new = [f for f in present if f not in self._seen]
+            if not new:
+                return None
+            cards = "\n".join(run_cards(self.python, f, timeout=self.timeout, lang=self.lang) for f in new)
+        self._seen = set(present)
         return {"notes": tuple(p["notes"]) + (T(self.lang, "note") + cards,)}

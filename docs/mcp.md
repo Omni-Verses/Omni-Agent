@@ -1,10 +1,12 @@
 # MCP server
 
+See the [user guide](guide.md) for installation, backends and the other ways to use Omni-Agent.
+
 `omni-agent mcp` serves the Sense tools over the Model Context Protocol (stdio), so other agents (Claude Code,
 Codex, Cursor, ...) can open and inspect files of any modality.
 
 ```bash
-pip install "omni-agent[mcp,perception]"
+pip install "omni-agent[mcp,perception] @ git+https://github.com/Omni-Verses/Omni-Agent.git"
 omni-agent mcp            # normally started by the client, not by hand
 ```
 
@@ -29,7 +31,33 @@ Paths are absolute (relative paths are resolved against the server's working dir
 MCP image content. Errors (missing file, missing key, expert failure) are returned as tool errors with a message
 the calling model can act on. `omni_ask` is slow and spends tokens. It uses `sense` by default; with `omni` it runs three agents and costs about three times as much.
 
-## Claude Code
+## Claude Code plugin
+
+The repository is also a Claude Code plugin marketplace. The plugin starts the MCP server and adds a skill
+(`skills/omni-sense/SKILL.md`) that tells Claude Code when to use the Sense tools and how (open with
+`sense_open` first, check the metadata that changes the numbers, compute with `series_*`, verify expert
+outputs, use `omni_ask` for an independent answer). The plugin does not install Python packages, so install
+the package first:
+
+```bash
+pip install "omni-agent[mcp,perception] @ git+https://github.com/Omni-Verses/Omni-Agent.git"
+```
+
+Then, in Claude Code:
+
+```
+/plugin marketplace add Omni-Verses/Omni-Agent
+/plugin install omni-agent@omni-verses
+```
+
+or from a shell: `claude plugin marketplace add Omni-Verses/Omni-Agent` and
+`claude plugin install omni-agent@omni-verses`. The server runs `omni-agent mcp` and inherits the environment
+of Claude Code, so `OPENAI_API_KEY` (for `listen`, `transcribe` and `omni_ask`) and `OMNI_AGENT_EXPERTS_PYTHON`
+(for the experts) are read from there. If `omni-agent` is not on the `PATH` of Claude Code, set
+`OMNI_AGENT_BIN` to the absolute path of the executable (`which omni-agent`). In Claude Code the tools are
+named `mcp__plugin_omni-agent_omni-agent__<tool>`.
+
+## Claude Code without the plugin
 
 ```bash
 claude mcp add omni-agent -- omni-agent mcp
@@ -55,6 +83,13 @@ args = ["mcp"]
 [mcp_servers.omni-agent.env]
 OMNI_AGENT_EXPERTS_PYTHON = "/path/to/experts/bin/python"
 OPENAI_API_KEY = "<your key>"
+```
+
+The same skill works in Codex, which reads skills from `~/.agents/skills` (all repositories) or
+`.agents/skills` in a repository:
+
+```bash
+mkdir -p ~/.agents/skills && cp -r skills/omni-sense ~/.agents/skills/
 ```
 
 ## Cursor

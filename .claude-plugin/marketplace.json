@@ -1,0 +1,15 @@
+{
+  "name": "omni-verses",
+  "description": "Omni-Agent: let a coding agent perceive files of any modality",
+  "owner": {
+    "name": "Omni-Verses",
+    "url": "https://github.com/Omni-Verses"
+  },
+  "plugins": [
+    {
+      "name": "omni-agent",
+      "source": "./",
+      "description": "Sense tools (sense_open, look, series_*, listen, experts, omni_ask) for signals, audio, video, 3D, medical volumes, scientific formats and documents"
+    }
+  ]
+}

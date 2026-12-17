@@ -31,9 +31,9 @@ from ..base.llm import LLMPlugin
 from ..base.tools import ToolsPlugin
 from ..i18n import check_lang
 from ..kernel.kernel import Kernel
-from ..sense.cards import run_cards
 from ..sense.engine import SeriesEnginePlugin
 from ..sense.experts import ExpertsPlugin
+from ..sense.overview import overview
 from ..sense.perceive import PerceivePlugin
 from ..types import ToolCall
 
@@ -127,10 +127,8 @@ class SenseHost:
         p = Path(path).expanduser().resolve()
         if not p.exists():
             raise ToolError(f"File not found: {path}")
-        perceive = self.kernel.plugins["perceive"]
-        cards = run_cards(self.python or perceive.python, p, lang=self.lang)
-        texts, images = perceive.perceive_all(p)
-        return self._content("\n\n".join([cards, *texts]), images)
+        text, images = overview(self.kernel.plugins["perceive"], p, self.python, self.lang)
+        return self._content(text, images)
 
     def omni_ask(self, question: str, paths: list[str], preset: str = "sense") -> str:
         if not any(os.environ.get(e) for e in KEY_ENVS):

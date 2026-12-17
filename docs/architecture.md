@@ -1,10 +1,12 @@
 # Architecture
 
+For installation and day-to-day use, see the [user guide](guide.md).
+
 Omni-Agent is a small kernel plus plugins. The kernel knows nothing about models, tools or modalities; every
 feature (the model backend, the agent loop, the tools, Sense, Mind) is a plugin selected by a YAML preset.
 
 ```
-omni-agent run / Agent.ask / MCP omni_ask
+omni-agent run / chat / Agent.ask / Agent.conversation / MCP omni_ask
         |
         v
 app.build(preset, run_dir, overrides, lang)

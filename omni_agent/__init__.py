@@ -3,6 +3,10 @@
     from omni_agent import Agent
     r = Agent(preset="omni", model="gpt-5.5").ask("How many tone bursts are in this recording?", ["tones.wav"])
     print(r.answer, r.stats, r.run_dir)
+
+    with Agent(preset="sense").conversation(["recording.wav"]) as c:     # several questions, one history
+        c.ask("How many speakers are there?")
+        c.ask("When does the second one start?")
 """
 from __future__ import annotations
 
@@ -15,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 __version__ = "0.1.0"
-__all__ = ["Agent", "Result", "build", "__version__"]
+__all__ = ["Agent", "Conversation", "Result", "build", "__version__"]
 
 MAX_LISTED_FILES = 60
 
@@ -129,18 +133,86 @@ class Agent:
         run_dir = Path(run_dir) if run_dir else new_run_dir(self.runs_dir, label)
         rel = stage_inputs(run_dir, files)
         k = _build(self.preset, run_dir, self.overrides, extra_plugins=self.plugins, lang=self.lang)
-        meta = {"preset": str(self.preset), "lang": k.meta.get("lang"), "model": k.configs.get("llm", {}).get("model"),
-                "plugins": list(k.plugins)}
+        meta = _meta(self.preset, k)
         try:
             r = k.get("loop").run_turn(question, rel)
         finally:
             k.shutdown()
-        stats = dict(r.stats)
-        children = _children_stats(run_dir)
-        if children:
-            stats["children"] = children
-        f = run_dir / "result.json"
-        saved = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
-        f.write_text(json.dumps({**saved, **meta, "stats": stats}, ensure_ascii=False, indent=1, default=str),
-                     encoding="utf-8")
-        return Result(answer=r.answer, status=r.status, stats=stats, run_dir=run_dir, error=r.error)
+        return _save_result(run_dir, meta, r)
+
+    def conversation(self, files=(), run_dir: str | Path | None = None) -> Conversation:
+        """Start a multi-turn conversation: one kernel and one run directory for several questions, so the model
+        keeps the history, the opened files and the series handles. Use it as a context manager or call ``close``."""
+        return Conversation(self, files, run_dir)
+
+
+class Conversation:
+    """Several questions on one kernel and one run directory (see ``Agent.conversation``).
+
+    Each ``ask`` is one turn of the agent loop with the full history of the earlier turns. Files added with
+    ``add`` (or passed to ``ask``) are copied into ``inputs/``; the next turn lists them, and Sense opens only
+    the new ones. With the ``omni`` preset, Mind cross-checks the first turn only.
+    """
+
+    def __init__(self, agent: Agent, files=(), run_dir: str | Path | None = None):
+        from .app import build as _build
+        self.agent = agent
+        self.run_dir = Path(run_dir) if run_dir else new_run_dir(agent.runs_dir, Path(str(agent.preset)).stem)
+        self.files: list[str] = []
+        self._pending: list[str] = []
+        self.turns = 0
+        self.add(files)
+        self.kernel = _build(agent.preset, self.run_dir, agent.overrides, extra_plugins=agent.plugins, lang=agent.lang)
+        self._meta = _meta(agent.preset, self.kernel)
+        self._closed = False
+
+    def add(self, files) -> list[str]:
+        """Copy files or directories into ``inputs/``; returns the newly listed paths."""
+        files = [files] if isinstance(files, (str, Path)) else list(files)
+        missing = [str(f) for f in files if not Path(f).expanduser().exists()]
+        if missing:
+            raise FileNotFoundError(f"input not found: {', '.join(missing)}")
+        listed = stage_inputs(self.run_dir, files)
+        new = [f for f in listed if f not in self.files]
+        self.files = listed
+        self._pending += new
+        return new
+
+    def ask(self, question: str, files=()) -> Result:
+        if self._closed:
+            raise RuntimeError("the conversation is closed")
+        if files:
+            self.add(files)
+        new, self._pending = self._pending, []
+        r = self.kernel.get("loop").run_turn(question, new)
+        self.turns += 1
+        res = _save_result(self.run_dir, {**self._meta, "turns": self.turns}, r)
+        return res
+
+    def close(self) -> None:
+        if not self._closed:
+            self._closed = True
+            self.kernel.shutdown()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+
+def _meta(preset, k) -> dict:
+    return {"preset": str(preset), "lang": k.meta.get("lang"), "model": k.configs.get("llm", {}).get("model"),
+            "plugins": list(k.plugins)}
+
+
+def _save_result(run_dir: Path, meta: dict, r) -> Result:
+    stats = dict(r.stats)
+    children = _children_stats(run_dir)
+    if children:
+        stats["children"] = children
+    f = run_dir / "result.json"
+    saved = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    f.write_text(json.dumps({**saved, **meta, "stats": stats}, ensure_ascii=False, indent=1, default=str),
+                 encoding="utf-8")
+    return Result(answer=r.answer, status=r.status, stats=stats, run_dir=run_dir, error=r.error)

@@ -2,7 +2,8 @@
 
 - At the start of a turn, every video, audio, 3D, volume/DICOM, image and PDF file in ``inputs/`` is opened by
   the perception adapter (``perceive_worker.py``, run with the tool interpreter). The text cards are appended to
-  the first message and the overview images are attached to it, so the model sees them at step one.
+  the first message and the overview images are attached to it, so the model sees them at step one. In a
+  conversation, later turns perceive only the files added since, and their images go with that turn's question.
 - Tools: ``perceive`` (any file, including files the agent made), ``look`` (a given time, range, region, slice
   or view), ``listen`` (an audio model answers a question about a clip) and ``transcribe`` (speech to text with
   timestamps). listen and transcribe are expert outputs and the results say so.
@@ -157,6 +158,9 @@ class PerceivePlugin(Plugin):
         self.transcribe_model = c["transcribe_model"]
         self.timeout_s = float(c["timeout_s"])
         self.auto_images: list[str] = []
+        self.turn_images: dict[int, list[str]] = {}
+        self._turn = 0
+        self._perceived: set[Path] | None = None
         self.log: list[dict] = []
         reg = ctx.get("tools")
         for t in self.tools():
@@ -186,7 +190,9 @@ class PerceivePlugin(Plugin):
         return res
 
     def perceive_all(self, root: Path) -> tuple[list[str], list[str]]:
-        targets = perceptual_targets(root)
+        return self._perceive_targets(perceptual_targets(root))
+
+    def _perceive_targets(self, targets: list[Path]) -> tuple[list[str], list[str]]:
         texts, imgs = [], []
         for t in targets[: self.max_files]:
             res = self.work({"op": "perceive", "path": str(t)})
@@ -197,27 +203,56 @@ class PerceivePlugin(Plugin):
         return texts, imgs
 
     def _auto(self, p):
-        if not self.auto or not perceptual_targets(self.run_dir / "inputs"):
+        turn, self._turn = self._turn, self._turn + 1
+        targets = perceptual_targets(self.run_dir / "inputs")
+        if not self.auto or not targets:
             return None
-        texts, imgs = self.perceive_all(self.run_dir / "inputs")
-        self.auto_images = imgs[: self.max_images]
-        shown = T(self.lang, "img_sep").join(self.auto_images) if self.auto_images else T(self.lang, "none")
+        if self._perceived is None:
+            texts, imgs = self.perceive_all(self.run_dir / "inputs")
+        else:
+            # later turns of a conversation: perceive only the files added since
+            new = [t for t in targets if t not in self._perceived]
+            if not new:
+                return None
+            texts, imgs = self._perceive_targets(new)
+        self._perceived = set(targets)
+        imgs = imgs[: self.max_images]
+        if turn == 0:
+            self.auto_images = imgs
+        else:
+            self.turn_images[turn] = imgs
+        shown = T(self.lang, "img_sep").join(imgs) if imgs else T(self.lang, "none")
         note = T(self.lang, "note", shown=shown) + "\n\n".join(texts)
         return {"notes": tuple(p["notes"]) + (note,)}
 
     def _attach(self, p):
-        if not self.auto_images:
+        """Attach the overview images to the question message of the turn that perceived them (the first user
+        message for the first turn)."""
+        if not self.auto_images and not any(self.turn_images.values()):
             return None
         msgs = list(p["messages"])
-        for i, m in enumerate(msgs):
-            if m.get("role") == "user":
-                c = m.get("content")
-                if isinstance(c, str):
-                    parts = [{"type": "text", "text": c}] + [{"type": "image_path", "path": x} for x in self.auto_images]
-                    msgs[i] = {**m, "content": parts}
-                    return {"messages": msgs}
-                return None
-        return None
+        changed = False
+        if self.auto_images:
+            for i, m in enumerate(msgs):
+                if m.get("role") == "user":
+                    c = m.get("content")
+                    if isinstance(c, str):
+                        parts = [{"type": "text", "text": c}] + [{"type": "image_path", "path": x} for x in self.auto_images]
+                        msgs[i] = {**m, "content": parts}
+                        changed = True
+                    break
+        if any(self.turn_images.values()) and self.ctx.has("session"):
+            questions = [ev.data.get("text") for ev in self.ctx.get("session").events if ev.type == "user"]
+            for turn, imgs in self.turn_images.items():
+                if not imgs or turn >= len(questions):
+                    continue
+                for i, m in enumerate(msgs):
+                    if m.get("role") == "user" and m.get("content") == questions[turn]:
+                        msgs[i] = {**m, "content": [{"type": "text", "text": questions[turn]}]
+                                   + [{"type": "image_path", "path": x} for x in imgs]}
+                        changed = True
+                        break
+        return {"messages": msgs} if changed else None
 
     def _dump(self, p):
         (self.run_dir / "perceive.json").write_text(json.dumps(self.log, ensure_ascii=False, indent=1), encoding="utf-8")

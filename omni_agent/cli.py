@@ -2,6 +2,8 @@
 
     omni-agent run "How many tone bursts are there?" -i examples/data/tones.wav
     omni-agent run "..." -i data_dir --preset sense --model gpt-5.5 --lang en
+    omni-agent chat -i examples/data/sensor.csv          (several questions, one history)
+    omni-agent open examples/data/tones.wav              (cards and overview images, no model call)
     omni-agent doctor
     omni-agent mcp
     omni-agent presets
@@ -11,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -40,33 +43,123 @@ def _env(a) -> None:
         load_dotenv(Path.cwd() / ".env")
 
 
-def cmd_run(a) -> int:
+def _agent(a) -> Agent:
     from .app import load_preset
-    _env(a)
-    question = sys.stdin.read() if a.question == "-" else a.question
     overrides = parse_sets(a.set)
     present = {it["id"] for it in load_preset(a.preset)["plugins"]}
     unknown = sorted(set(overrides) - present)
     if unknown:
         raise SystemExit(f"--set names plugins that are not in preset {a.preset!r}: {unknown}")
-    agent = Agent(a.preset, model=a.model, lang=a.lang, provider=a.provider, base_url=a.base_url, api=a.api,
-                  python=a.python, experts_python=a.experts_python, max_steps=a.max_steps, runs_dir=a.runs_dir,
-                  overrides=overrides)
+    return Agent(a.preset, model=a.model, lang=a.lang, provider=a.provider, base_url=a.base_url, api=a.api,
+                 python=a.python, experts_python=a.experts_python, max_steps=a.max_steps, runs_dir=a.runs_dir,
+                 overrides=overrides)
+
+
+def _stats_line(st: dict) -> str:
+    return (f"steps {st.get('steps')} | llm calls {st.get('llm_calls')} | tool calls {st.get('tool_calls')} "
+            f"(errors {st.get('tool_errors')}) | tokens in {st.get('tokens_in')} (cached {st.get('tokens_cached')}) "
+            f"out {st.get('tokens_out')} | {st.get('wall_s')} s"
+            + (f" | replicas+judge tokens in {st['children']['tokens_in']} out {st['children']['tokens_out']}"
+               if st.get("children") else ""))
+
+
+def cmd_run(a) -> int:
+    _env(a)
+    question = sys.stdin.read() if a.question == "-" else a.question
+    agent = _agent(a)
     r = agent.ask(question, a.input, run_dir=a.run_dir)
     if a.json:
         print(json.dumps({"answer": r.answer, "status": r.status, "error": r.error, "stats": r.stats,
                           "run_dir": str(r.run_dir)}, ensure_ascii=False, indent=1, default=str))
     else:
-        st = r.stats
         print(r.answer)
-        print(f"\n[{r.status}] run dir: {r.run_dir}\nsteps {st.get('steps')} | llm calls {st.get('llm_calls')} | "
-              f"tool calls {st.get('tool_calls')} (errors {st.get('tool_errors')}) | tokens in {st.get('tokens_in')} "
-              f"(cached {st.get('tokens_cached')}) out {st.get('tokens_out')} | {st.get('wall_s')} s"
-              + (f" | replicas+judge tokens in {st['children']['tokens_in']} out {st['children']['tokens_out']}"
-                 if st.get("children") else ""), file=sys.stderr)
+        print(f"\n[{r.status}] run dir: {r.run_dir}\n{_stats_line(r.stats)}", file=sys.stderr)
         if r.error:
             print(f"error: {r.error}", file=sys.stderr)
     return 0 if r.status == "ok" else 1
+
+
+CHAT_HELP = """Type a question and press Enter. Commands:
+  /add PATH [PATH ...]   copy more files or directories into the conversation
+  /files                 list the files the agent can read
+  /run                   print the run directory
+  /help                  show this help
+  /exit                  end the conversation (also Ctrl-D)"""
+
+
+def cmd_chat(a) -> int:
+    _env(a)
+    try:
+        import readline  # noqa: F401  (line editing and history for input())
+    except ImportError:
+        pass
+    conv = _agent(a).conversation(a.input, run_dir=a.run_dir)
+    print(f"Omni-Agent {__version__} chat | preset {a.preset} | run dir {conv.run_dir}\n{CHAT_HELP}", file=sys.stderr)
+    if conv.files:
+        print("files: " + ", ".join(conv.files), file=sys.stderr)
+    status = 0
+    try:
+        while True:
+            try:
+                line = input("\n> ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print(file=sys.stderr)
+                break
+            if not line:
+                continue
+            word, _, rest = line.partition(" ")
+            if word in ("/exit", "/quit"):
+                break
+            if word == "/help":
+                print(CHAT_HELP, file=sys.stderr)
+                continue
+            if word == "/run":
+                print(conv.run_dir)
+                continue
+            if word == "/files":
+                print("\n".join(conv.files) or "(no files)")
+                continue
+            if word == "/add":
+                try:
+                    new = conv.add(shlex.split(rest))
+                except (FileNotFoundError, ValueError) as e:
+                    print(f"error: {e}", file=sys.stderr)
+                    continue
+                print("added: " + (", ".join(new) or "(nothing new)"), file=sys.stderr)
+                continue
+            try:
+                r = conv.ask(line)
+            except KeyboardInterrupt:
+                print("\ninterrupted; the conversation ends here (run dir kept)", file=sys.stderr)
+                status = 130
+                break
+            print(r.answer)
+            print(f"\n[{r.status}] turn {conv.turns} | conversation so far: {_stats_line(r.stats)}", file=sys.stderr)
+            if r.error:
+                print(f"error: {r.error}", file=sys.stderr)
+    finally:
+        conv.close()
+    print(f"run dir: {conv.run_dir}", file=sys.stderr)
+    return status
+
+
+def cmd_open(a) -> int:
+    from . import new_run_dir
+    from .sense.overview import Opener
+    missing = [p for p in a.path if not Path(p).expanduser().exists()]
+    if missing:
+        raise FileNotFoundError(f"input not found: {', '.join(missing)}")
+    out = Path(a.out) if a.out else new_run_dir(a.runs_dir, "open")
+    with Opener(out, lang=a.lang, python=a.python) as op:
+        for i, p in enumerate(a.path):
+            text, images = op.open(p, detail=a.detail)
+            if i:
+                print("\n" + "-" * 72 + "\n")
+            print(text)
+            if images:
+                print(f"\noverview images ({len(images)}):\n" + "\n".join(f"  {x}" for x in images))
+    print(f"\nviews and plots written under {op.out_dir}", file=sys.stderr)
+    return 0
 
 
 def cmd_doctor(a) -> int:
@@ -98,26 +191,44 @@ def main(argv=None) -> int:
     p.add_argument("--version", action="version", version=f"omni-agent {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
+    def agent_args(q, default_preset: str):
+        q.add_argument("-i", "--input", action="append", default=[], metavar="PATH",
+                       help="input file or directory, copied into the run's inputs/ (repeatable)")
+        q.add_argument("--preset", default=default_preset,
+                       help=f"tools | sense | omni | path to a preset YAML (default: {default_preset})")
+        q.add_argument("--model", help="model name (default: $OMNI_AGENT_MODEL, then the preset's model)")
+        q.add_argument("--lang", choices=["en", "zh"], help="language of prompts and tool texts (default: en)")
+        q.add_argument("--provider", help="openai | deepseek | dashscope | openrouter")
+        q.add_argument("--base-url", help="OpenAI-compatible endpoint (default: $OPENAI_BASE_URL)")
+        q.add_argument("--api", choices=["chat", "responses", "auto"], help="API flavour (default: auto)")
+        q.add_argument("--python", help="interpreter for run_python and the Sense workers (default: this interpreter)")
+        q.add_argument("--experts-python", help="interpreter of the experts environment (default: $OMNI_AGENT_EXPERTS_PYTHON)")
+        q.add_argument("--max-steps", type=int, help="step budget of the main agent (per question in chat)")
+        q.add_argument("--set", action="append", default=[], metavar="PLUGIN.KEY=VALUE",
+                       help="override any preset option, e.g. --set mind.replicas=3 (repeatable; YAML values)")
+        q.add_argument("--run-dir", help="run directory (default: a new directory under --runs-dir)")
+        q.add_argument("--runs-dir", default="runs", help="parent of new run directories (default: ./runs)")
+        q.add_argument("--env", help=".env file to load (default: ./.env if present)")
+
     r = sub.add_parser("run", help="answer one question about some files")
     r.add_argument("question", help="the question; '-' reads it from stdin")
-    r.add_argument("-i", "--input", action="append", default=[], metavar="PATH",
-                   help="input file or directory, copied into the run's inputs/ (repeatable)")
-    r.add_argument("--preset", default="omni", help="tools | sense | omni (default) | path to a preset YAML")
-    r.add_argument("--model", help="model name (default: $OMNI_AGENT_MODEL, then the preset's model)")
-    r.add_argument("--lang", choices=["en", "zh"], help="language of prompts and tool texts (default: en)")
-    r.add_argument("--provider", help="openai | deepseek | dashscope | openrouter")
-    r.add_argument("--base-url", help="OpenAI-compatible endpoint (default: $OPENAI_BASE_URL)")
-    r.add_argument("--api", choices=["chat", "responses", "auto"], help="API flavour (default: auto)")
-    r.add_argument("--python", help="interpreter for run_python and the Sense workers (default: this interpreter)")
-    r.add_argument("--experts-python", help="interpreter of the experts environment (default: $OMNI_AGENT_EXPERTS_PYTHON)")
-    r.add_argument("--max-steps", type=int, help="step budget of the main agent")
-    r.add_argument("--set", action="append", default=[], metavar="PLUGIN.KEY=VALUE",
-                   help="override any preset option, e.g. --set mind.replicas=3 (repeatable; YAML values)")
-    r.add_argument("--run-dir", help="run directory (default: a new directory under --runs-dir)")
-    r.add_argument("--runs-dir", default="runs", help="parent of new run directories (default: ./runs)")
-    r.add_argument("--env", help=".env file to load (default: ./.env if present)")
+    agent_args(r, "omni")
     r.add_argument("--json", action="store_true", help="print the result as JSON")
     r.set_defaults(fn=cmd_run)
+
+    c = sub.add_parser("chat", help="ask several questions about some files in one conversation")
+    agent_args(c, "sense")
+    c.set_defaults(fn=cmd_chat)
+
+    o = sub.add_parser("open", help="print the format and perception cards of files and write overview images "
+                                    "(no model call, no API key)")
+    o.add_argument("path", nargs="+", help="file or directory (a DICOM series: its directory)")
+    o.add_argument("--detail", action="store_true", help="longer format cards (more rows, attributes and fields)")
+    o.add_argument("--out", help="directory for the overview images (default: a new directory under --runs-dir)")
+    o.add_argument("--runs-dir", default="runs", help="parent of new output directories (default: ./runs)")
+    o.add_argument("--lang", choices=["en", "zh"], help="language of the cards (default: en)")
+    o.add_argument("--python", help="interpreter for the Sense workers (default: this interpreter)")
+    o.set_defaults(fn=cmd_open)
 
     d = sub.add_parser("doctor", help="check dependencies, expert models and API configuration")
     d.add_argument("--python", help="tool interpreter to check (default: this interpreter)")

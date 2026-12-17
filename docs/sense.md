@@ -17,6 +17,10 @@ card and perception workers; install `omni-agent[perception]` into it. The *expe
 `scripts/setup_experts.sh`. Every worker is a standalone script started with `python -I`, so a missing
 library only affects the files that need it.
 
+In a conversation (`omni-agent chat`, `Agent.conversation`), later turns get cards and perception only for the
+files added since the previous turn, and their overview images are attached to that turn's question.
+`omni-agent open FILE ...` prints the cards and writes the overview images of files without calling a model.
+
 ## Format cards (`cards`)
 
 At turn start, `cards_worker.py` dumps the structure and metadata actually present in each file in `inputs/`,

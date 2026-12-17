@@ -89,6 +89,36 @@ print(r.status, r.stats["steps"], r.stats["tokens_in"], r.run_dir)
 
 See `examples/quickstart.py`.
 
+## Ways to use Omni-Agent
+
+One package, four ways in. The [user guide](docs/guide.md) covers each in detail.
+
+**Standalone agent (command line).** `run` answers one question (above), `chat` keeps a conversation over the same files, and `open` shows what Sense sees without calling a model:
+
+```bash
+omni-agent chat -i examples/data/sensor.csv        # follow-up questions; /add more files, /files, /run, /exit
+omni-agent open examples/data/shapes.mp4           # format and perception cards + overview images, no API key
+```
+
+**Python library.** `Agent.ask` for one question, `Agent.conversation` for several:
+
+```python
+with agent.conversation(["examples/data/sensor.csv"]) as c:
+    c.ask("At what times does accel_z exceed 2 g?")
+    c.ask("How long does each event last?")
+```
+
+**Claude Code plugin.** With the package installed (`pip install -e ".[mcp,perception]"`), run in Claude Code:
+
+```text
+/plugin marketplace add Omni-Verses/Omni-Agent
+/plugin install omni-agent@omni-verses
+```
+
+The plugin starts the Sense MCP server and adds a skill that tells Claude Code to open non-text files with `sense_open`, check their metadata, compute with the `series_*` tools and verify expert outputs.
+
+**MCP server for other clients.** `omni-agent mcp` serves the Sense tools (`sense_open`, `look`, `listen`, `transcribe`, `series_*`, the experts) and `omni_ask` for a complete run over stdio, for Codex, Cursor or `claude mcp add omni-agent -- omni-agent mcp`. Client configuration is in [docs/mcp.md](docs/mcp.md). In this mode the calling agent keeps its own loop, so Mind is available only through `omni_ask` with the `omni` preset.
+
 ## Presets
 
 | preset | plugins | use |
@@ -100,14 +130,6 @@ See `examples/quickstart.py`.
 Defaults follow the evaluated configuration: 40 steps per agent (30 for replicas and the judge), `run_python` without network access and with a 120 s limit, long tool outputs spilled to files above 8000 characters, the last 3 viewed images kept in the history. `omni-agent presets` lists the plugins of each preset; [docs/configuration.md](docs/configuration.md) lists every option.
 
 Each run writes a directory with the inputs, the work files, `events.jsonl` (every message, tool call and hook change) and `result.json` (answer, status, token and step counts).
-
-## Use it from Claude Code, Codex or Cursor
-
-```bash
-claude mcp add omni-agent -- omni-agent mcp
-```
-
-exposes the Sense tools (`sense_open`, `look`, `listen`, `transcribe`, `series_*`, the experts) and `omni_ask` for a complete run. See [docs/mcp.md](docs/mcp.md).
 
 ## The omni-modality atlas
 
@@ -130,6 +152,7 @@ The questions were written and evaluated in Chinese (`question.zh.md`); English 
 
 ## Documentation
 
+- [User guide](docs/guide.md): install, backends, commands, presets and cost, run directory, troubleshooting
 - [Architecture](docs/architecture.md): kernel, plugins, hooks, run directory
 - [Sense](docs/sense.md): cards, series engine, perception adapter, experts, tool list
 - [Mind](docs/mind.md): replication, comparison and judging

@@ -7,6 +7,13 @@
   manifest, `fetch` / `verify` / `pack` for the input archive, runners for the presets and the native and Claude
   Code baselines, the scorer (extraction + comparison) and the report. On the stored runs of the paper the scorer
   and report reproduce the item scores and the test table exactly. See docs/bench.md.
+- `omni-agent chat` and `Agent.conversation`: several questions on one kernel and one run directory; later turns
+  get cards and perception only for newly added files. With `omni`, Mind cross-checks the first question.
+- `omni-agent open`: format and perception cards and overview images of files, without a model or API key.
+- Claude Code plugin and marketplace (`.claude-plugin/`) with the `omni-sense` skill (`skills/omni-sense/`), also
+  usable as a Codex skill.
+- `docs/guide.md`: user guide (install tiers, backends, commands, presets and cost, run directory, formats,
+  privacy, troubleshooting).
 
 ## 0.1.0 (2026-12-17)
 

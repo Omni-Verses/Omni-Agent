@@ -1,0 +1,19 @@
+{
+  "name": "omni-agent",
+  "version": "0.1.0",
+  "description": "Sense tools for files of any modality (signals, sensor logs, audio, video, 3D, medical volumes, scientific formats, scanned documents): format cards, overview images, a series engine and perception experts, served by the omni-agent MCP server. Needs the Python package: pip install \"omni-agent[mcp,perception] @ git+https://github.com/Omni-Verses/Omni-Agent.git\".",
+  "author": {
+    "name": "Omni-Verses",
+    "url": "https://github.com/Omni-Verses"
+  },
+  "homepage": "https://github.com/Omni-Verses/Omni-Agent",
+  "repository": "https://github.com/Omni-Verses/Omni-Agent",
+  "license": "MIT",
+  "keywords": ["multimodal", "perception", "signals", "audio", "video", "3d", "medical-imaging", "scientific-data", "mcp"],
+  "mcpServers": {
+    "omni-agent": {
+      "command": "${OMNI_AGENT_BIN:-omni-agent}",
+      "args": ["mcp"]
+    }
+  }
+}
