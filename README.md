@@ -120,13 +120,13 @@ We describe data at three levels: the *modality* (what is measured), the *form* 
 OmniSense-Bench is the benchmark behind the results above: 238 tasks (88 dev, 150 test) over 17 categories and more than 100 file extensions, from video, audio and 3D to medical volumes, physiological and seismic signals, satellite imagery, industrial logs and multi-file combinations. About half of the test tasks use real recordings from public datasets, and a hard tier of 32 test tasks demands content perception. Each task is split into scored items: perception items (S1 structure, S2 values, S3 content, S4 cross-modal alignment) and answer items (M1–M3, plus M4 for questions the data cannot answer). A GPT-5.5 extractor reads the final answer and Python compares it with the truth under a stated tolerance.
 
 ```bash
-omni-agent bench fetch                                                    # input files (~690 MB), sha256-checked
+omni-agent bench fetch                                                    # all inputs from Hugging Face (~690 MB), sha256-checked
 omni-agent bench run --split test --preset omni --model gpt-5.5 --runs 3   # also: tools, sense, native
 omni-agent bench score bench_runs/test_zh                                 # GPT-5.5 extracts, Python compares
 omni-agent bench report bench_runs/test_zh/items.csv
 ```
 
-The questions were written and evaluated in Chinese (`question.zh.md`); English translations (`question.en.md`, `--lang en`) are provided for convenience and were not used for the reported numbers. We checked the released runner, scorer and report against the runs behind the technical report: they reproduce every number of its main table. See [docs/bench.md](docs/bench.md) for the task format, metrics and paper settings, and [bench/DATA_CARD.md](bench/DATA_CARD.md) and [bench/LICENSES.md](bench/LICENSES.md) for provenance and licenses. The inputs keep the licenses of their sources, and some of them allow non-commercial use only.
+The questions were written and evaluated in Chinese (`question.zh.md`); English translations (`question.en.md`, `--lang en`) are provided for convenience and were not used for the reported numbers. We checked the released runner, scorer and report against the runs behind the technical report: they reproduce every number of its main table. See [docs/bench.md](docs/bench.md) for the task format, metrics and paper settings, and [bench/DATA_CARD.md](bench/DATA_CARD.md) and [bench/LICENSES.md](bench/LICENSES.md) for provenance and licenses. The inputs of all 238 tasks are on Hugging Face at [Omni-Verses/OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench), released for non-commercial research use (CC BY-NC 4.0); third-party files keep the terms of their sources.
 
 ## Documentation
 
@@ -165,4 +165,4 @@ The kernel, plugin and hook design is inspired by [DeepSeek Harness](https://git
 
 ## License
 
-Code: MIT, see [LICENSE](LICENSE). Benchmark inputs keep the licenses of their sources, see [bench/LICENSES.md](bench/LICENSES.md).
+Code: MIT, see [LICENSE](LICENSE). OmniSense-Bench task specifications and synthetic inputs: CC BY 4.0. The inputs archive as a whole: CC BY-NC 4.0 (non-commercial research use), with each third-party file under the terms of its source; see [bench/LICENSES.md](bench/LICENSES.md).

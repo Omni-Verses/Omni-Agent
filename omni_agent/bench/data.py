@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 
 ARCHIVE_NAME = "omnisense_bench_inputs_v1.tar.gz"
-# TODO(owner): placeholder until the dataset is published; override with --url or $OMNI_BENCH_DATA_URL.
+# Override with --url or $OMNI_BENCH_DATA_URL.
 DEFAULT_URL = f"https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench/resolve/main/{ARCHIVE_NAME}"
 CHUNK = 1 << 20
 

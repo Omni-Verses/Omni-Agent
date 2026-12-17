@@ -118,12 +118,22 @@ blurred. Report any other personal information you find and the task will be cha
 
 ## Licenses
 
-The task specifications and the synthetic inputs are the authors' work (license to be confirmed by the owner,
-proposed CC BY 4.0). Third-party inputs keep their source licenses: most are public domain, CC0, CC BY or ODC-By;
-some are share-alike (CC BY-SA, ODbL); some are **non-commercial** (ESC-50 CC BY-NC 3.0, KITTI CC BY-NC-SA 3.0,
-MoNuSeg CC BY-NC-SA 4.0, Indiana chest X-rays CC BY-NC-ND 4.0) or research-only. See [LICENSES.md](LICENSES.md)
-for every source, the attribution each one asks for, and the items that need the owner's decision.
+The benchmark is released complete: the inputs of all 238 tasks are in the archive. The archive as a whole is
+offered for **non-commercial research use under CC BY-NC 4.0**. The task specifications and the synthetic inputs
+are the authors' work and are also available under CC BY 4.0. Third-party inputs keep their source terms: most
+are public domain, CC0, CC BY or ODC-By; some are share-alike (CC BY-SA, ODbL); some are non-commercial (ESC-50
+CC BY-NC 3.0, KITTI CC BY-NC-SA 3.0, MoNuSeg CC BY-NC-SA 4.0, Indiana chest X-rays CC BY-NC-ND 4.0) or
+research-only. [LICENSES.md](LICENSES.md) lists every source, its terms and the attribution it asks for. Rights
+holders who want a file credited differently or removed can open an issue at
+https://github.com/Omni-Verses/Omni-Agent/issues.
 
 ## Citation
 
-TODO(owner): add the paper or technical report.
+```bibtex
+@article{omniagent2026,
+  title   = {Omni-Agent: An Open Harness that Lets LLM Agents Perceive Any Modality},
+  author  = {Omni-Verses Team},
+  journal = {arXiv preprint},
+  year    = {2026}
+}
+```
