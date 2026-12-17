@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- OmniSense-Bench (`bench/`, `omni-agent bench`): 238 task specifications (the evaluated Chinese questions,
+  English translations, English truth files with the original Chinese answer labels kept separately), the input
+  manifest, `fetch` / `verify` / `pack` for the input archive, runners for the presets and the native and Claude
+  Code baselines, the scorer (extraction + comparison) and the report. On the stored runs of the paper the scorer
+  and report reproduce the item scores and the test table exactly. See docs/bench.md.
+
 ## 0.1.0 (2026-12-17)
 
 First public release.

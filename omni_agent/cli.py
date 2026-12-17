@@ -5,6 +5,7 @@
     omni-agent doctor
     omni-agent mcp
     omni-agent presets
+    omni-agent bench run --split test --preset omni --model gpt-5.5     (see docs/bench.md)
 """
 from __future__ import annotations
 
@@ -135,6 +136,9 @@ def main(argv=None) -> int:
 
     ps = sub.add_parser("presets", help="list presets and their plugins")
     ps.set_defaults(fn=cmd_presets)
+
+    from .bench.cli import add_parser as add_bench_parser
+    add_bench_parser(sub)
 
     a = p.parse_args(argv)
     try:
