@@ -167,7 +167,7 @@ class PerceivePlugin(Plugin):
 
     def work(self, args: dict) -> dict:
         """Run the worker once; returns ``{"kind", "text", "images"}`` with paths relative to ``run_dir``."""
-        args = {**args, "out_dir": str(self.run_dir / "work" / "views"), "lang": self.lang}
+        args = {**args, "out_dir": str(self.run_dir.resolve() / "work" / "views"), "lang": self.lang}
         try:
             r = subprocess.run([self.python, "-I", str(WORKER), json.dumps(args, ensure_ascii=False)],
                                capture_output=True, text=True, timeout=self.timeout_s)

@@ -124,18 +124,18 @@ TEXT = {
 }
 
 
-def L(key: str, **kw) -> str:
+def _t(key: str, **kw) -> str:
     s = TEXT[LANG][key]
     return s.format(**kw) if kw else s
 
 
 def _head(p: Path, size: int) -> str:
-    return L("head", name=p.name, size=size)
+    return _t("head", name=p.name, size=size)
 
 
 # ---------------------------------------------------------------- suffix-based readers
 def _lim3(s: str, n: int = 3000) -> str:
-    return s if len(s) <= n else s[:n] + L("lim_short")
+    return s if len(s) <= n else s[:n] + _t("lim_short")
 
 
 def card_by_suffix(path: Path, detail: bool = False) -> str:
@@ -144,7 +144,7 @@ def card_by_suffix(path: Path, detail: bool = False) -> str:
     suf = "".join(p.suffixes).lower()
     size = p.stat().st_size
     head = _head(p, size)
-    sep = L("sep")
+    sep = _t("sep")
     try:
         if suf.endswith((".mseed", ".miniseed")):
             from obspy import read
@@ -182,8 +182,8 @@ def card_by_suffix(path: Path, detail: bool = False) -> str:
                 for i, lb in enumerate(f.getSignalLabels()):
                     k = f"phys {f.getPhysicalMinimum(i)}..{f.getPhysicalMaximum(i)} {f.getPhysicalDimension(i)}, dig {f.getDigitalMinimum(i)}..{f.getDigitalMaximum(i)}"
                     grp.setdefault(k, []).append(lb.strip())
-                out = _lim3(out) + L("edf_cal") + L("edf_cal_join").join(
-                    L("edf_cal_item", k=k, n=len(v), names=",".join(v[:4]), more="…" if len(v) > 4 else "") for k, v in grp.items())
+                out = _lim3(out) + _t("edf_cal") + _t("edf_cal_join").join(
+                    _t("edf_cal_item", k=k, n=len(v), names=",".join(v[:4]), more="…" if len(v) > 4 else "") for k, v in grp.items())
             f.close()
             return _lim3(out, 4000)
         if suf.endswith((".fits", ".fit")):
@@ -202,26 +202,26 @@ def card_by_suffix(path: Path, detail: bool = False) -> str:
         if suf.endswith(".npy"):
             import numpy as np
             a = np.load(p, mmap_mode="r")
-            return head + sep + L("npy", shape=a.shape, dtype=a.dtype)
+            return head + sep + _t("npy", shape=a.shape, dtype=a.dtype)
         if suf.endswith(".ply"):
             raw = p.read_bytes()[:2000]
-            return head + sep + L("ply") + raw[: raw.find(b"end_header") + 10].decode("latin1")
+            return head + sep + _t("ply") + raw[: raw.find(b"end_header") + 10].decode("latin1")
     except Exception as e:  # noqa: BLE001
-        return head + sep + L("meta_fail", err=f"{type(e).__name__}: {str(e)[:120]}")
+        return head + sep + _t("meta_fail", err=f"{type(e).__name__}: {str(e)[:120]}")
     raw = p.read_bytes()[:4000]
     try:
         txt = raw.decode("utf-8")
         lines = txt.splitlines()
-        return head + sep + L("text_v1") + "\n".join(lines[:15]) + (L("text_more") if len(lines) > 15 else "")
+        return head + sep + _t("text_v1") + "\n".join(lines[:15]) + (_t("text_more") if len(lines) > 15 else "")
     except UnicodeDecodeError:
         fac = [f"{w}x{size // 2 // w}" for w in range(2, 5000) if (size // 2) % w == 0 and int((size // 2) ** 0.5) == w] if size % 2 == 0 else []
-        return head + sep + L("binary_v1") + re.sub(r"[^\x20-\x7e\n]", ".", raw[:200].decode("latin1")) + \
-            (L("square", n=size // 2, fac=fac[0]) if fac else "")
+        return head + sep + _t("binary_v1") + re.sub(r"[^\x20-\x7e\n]", ".", raw[:200].decode("latin1")) + \
+            (_t("square", n=size // 2, fac=fac[0]) if fac else "")
 
 
 # ---------------------------------------------------------------- content-based families
 def _lim(s: str, n: int = PER_FILE) -> str:
-    return s if len(s) <= n else s[:n] + L("lim_long", n=len(s))
+    return s if len(s) <= n else s[:n] + _t("lim_long", n=len(s))
 
 
 def _short(v, n=120) -> str:
@@ -299,7 +299,7 @@ def _hdf5(p: Path) -> str:
                 line += f" attrs={ {k: _short(v) for k, v in obj.attrs.items()} }"
             out.append(line)
         f.visititems(visit)
-    return L("hdf5") + "\n".join("  " + x for x in _collapse(out))
+    return _t("hdf5") + "\n".join("  " + x for x in _collapse(out))
 
 
 def _collapse(lines: list[str]) -> list[str]:
@@ -329,7 +329,7 @@ def _collapse(lines: list[str]) -> list[str]:
         if all(v is None for v in vals):
             out.append(f"{tmpl}: {key.split(':', 1)[1].strip()} ×{len(g)}")
         else:
-            out.append(L("collapse", tmpl=tmpl, n=len(g)) + ", ".join(f"{'.'.join(map(str, n))}→{v}" for n, v, _ in g[:80]))
+            out.append(_t("collapse", tmpl=tmpl, n=len(g)) + ", ".join(f"{'.'.join(map(str, n))}→{v}" for n, v, _ in g[:80]))
     return out
 
 
@@ -359,7 +359,7 @@ def _dicom(p: Path) -> str:
                                   for i in el.value)
                 out.append(f"{ind}{el.keyword or el.name}: {codes}")
             elif el.VR == "SQ":
-                out.append(L("dicom_seq", ind=ind, name=el.keyword or el.name, n=len(el.value)))
+                out.append(_t("dicom_seq", ind=ind, name=el.keyword or el.name, n=len(el.value)))
                 for i, item in enumerate(el.value[:30]):
                     out.append(f"{ind}  [{i}]")
                     walk(item, depth + 2)
@@ -368,7 +368,7 @@ def _dicom(p: Path) -> str:
                 out.append(f"{ind}{el.keyword or el.name}={_short(el.value, 100)}")
     walk(ds.file_meta, 0)
     walk(ds, 0)
-    return L("dicom") + "\n".join(out)
+    return _t("dicom") + "\n".join(out)
 
 
 def _grib(p: Path) -> str:
@@ -399,16 +399,16 @@ def _grib(p: Path) -> str:
                     except Exception:  # noqa: BLE001
                         pass
                 eccodes.codes_keys_iterator_delete(it)
-            out.append(L("grib_msg", n=n + 1) + ", ".join(kv))
+            out.append(_t("grib_msg", n=n + 1) + ", ".join(kv))
             eccodes.codes_release(h)
-    return L("grib") + "\n".join("  " + x for x in out)
+    return _t("grib") + "\n".join("  " + x for x in out)
 
 
 def _pcap(p: Path, ng: bool) -> str:
     import struct
     b = p.read_bytes()
     if ng:
-        return L("pcapng", n=len(b))
+        return _t("pcapng", n=len(b))
     m = b[:4]
     endian = "<" if m in (b"\xd4\xc3\xb2\xa1", b"\x4d\x3c\xb2\xa1") else ">"
     nano = m in (b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d")
@@ -419,7 +419,7 @@ def _pcap(p: Path, ng: bool) -> str:
         caps += incl
         off += 16 + incl
         n += 1
-    return L("pcap", magic=m.hex(), prec=L("ns") if nano else L("us"), order=L("le") if endian == "<" else L("be"),
+    return _t("pcap", magic=m.hex(), prec=_t("ns") if nano else _t("us"), order=_t("le") if endian == "<" else _t("be"),
              vmaj=vmaj, vmin=vmin, tz=tz, snap=snap, link=link, n=n, caps=caps)
 
 
@@ -431,13 +431,13 @@ def _fcs(p: Path) -> str:
     d = text[0]
     parts = text[1:].split(d)
     kv = [f"{parts[i]}={parts[i + 1]}" for i in range(0, len(parts) - 1, 2)]
-    return L("fcs", hdr=repr(hdr[:6])) + "\n  ".join(kv)
+    return _t("fcs", hdr=repr(hdr[:6])) + "\n  ".join(kv)
 
 
 def _zip(p: Path) -> str:
     import zipfile
     with zipfile.ZipFile(p) as z:
-        return L("zip") + ", ".join(f"{i.filename}({i.file_size})" for i in z.infolist()[:80])
+        return _t("zip") + ", ".join(f"{i.filename}({i.file_size})" for i in z.infolist()[:80])
 
 
 def _sqlite(p: Path) -> str:
@@ -445,7 +445,7 @@ def _sqlite(p: Path) -> str:
     con = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
     rows = con.execute("select type,name,sql from sqlite_master").fetchall()
     con.close()
-    return L("sqlite") + "\n  ".join(f"{t} {n}: {s}" for t, n, s in rows)
+    return _t("sqlite") + "\n  ".join(f"{t} {n}: {s}" for t, n, s in rows)
 
 
 def _xml(p: Path) -> str:
@@ -453,7 +453,7 @@ def _xml(p: Path) -> str:
     try:
         return _xml_parse(p, ET)
     except ET.ParseError:
-        return L("xml_bad") + _text(p)
+        return _t("xml_bad") + _text(p)
 
 
 def _xml_parse(p: Path, ET) -> str:
@@ -488,14 +488,14 @@ def _xml_parse(p: Path, ET) -> str:
                     s.append(t)
             stack.pop()
             el.clear()
-    out = [L("xml_attrs")]
+    out = [_t("xml_attrs")]
     for tag, s in attrsets.items():
         for key, (n, vals) in s.items():
-            out.append(f"  <{tag}> {key} ×{n}" + (L("xml_vals", vals=vals) if vals else ""))
-    out.append(L("xml_paths") + "; ".join(f"{k}×{v}" for k, v in list(counts.items())[:50]))
+            out.append(f"  <{tag}> {key} ×{n}" + (_t("xml_vals", vals=vals) if vals else ""))
+    out.append(_t("xml_paths") + "; ".join(f"{k}×{v}" for k, v in list(counts.items())[:50]))
     if texts:
-        out.append(L("xml_texts") + "; ".join(f"<{k}> {', '.join(v)}" for k, v in texts.items()))
-    return L("xml") + "\n".join(out)
+        out.append(_t("xml_texts") + "; ".join(f"<{k}> {', '.join(v)}" for k, v in texts.items()))
+    return _t("xml") + "\n".join(out)
 
 
 def _json(p: Path) -> str:
@@ -515,7 +515,7 @@ def _json(p: Path) -> str:
         else:
             out.append(f"{path} = {_short(x, 80)}")
     walk(d, "$", 0)
-    return L("json") + "\n  ".join(out)
+    return _t("json") + "\n  ".join(out)
 
 
 def _text(p: Path) -> str:
@@ -523,14 +523,14 @@ def _text(p: Path) -> str:
     lines = raw.splitlines()
     n = len(lines)
     if len(raw) <= 4000:
-        return L("text_full", n=n) + raw
+        return _t("text_full", n=n) + raw
     meta = [ln for ln in lines[:400] if re.match(r"\s*(#|;|%|//|!)", ln) or re.match(r"\s*[A-Za-z_][\w .\[\]/-]{0,40}\s*(=|:\s)\s*\S", ln)]
     first_data = next((i for i, ln in enumerate(lines) if ln.strip() and ln not in meta), 0)
-    out = [L("text_n", n=n)]
+    out = [_t("text_n", n=n)]
     if meta:
-        out.append(L("text_meta") + "\n  ".join(meta[:60]))
-    out.append(L("text_first", i=first_data + 1) + "\n  ".join(lines[first_data:first_data + 6]))
-    out.append(L("text_last") + "\n  ".join(lines[-3:]))
+        out.append(_t("text_meta") + "\n  ".join(meta[:60]))
+    out.append(_t("text_first", i=first_data + 1) + "\n  ".join(lines[first_data:first_data + 6]))
+    out.append(_t("text_last") + "\n  ".join(lines[-3:]))
     sep = "," if lines[first_data].count(",") >= lines[first_data].count("\t") else "\t"
     cols = [c.strip() for c in lines[first_data].split(sep)]
     if len(cols) >= 2:
@@ -548,13 +548,13 @@ def _text(p: Path) -> str:
                 s = f"{c}: min={min(vals):g} max={max(vals):g}"
                 d = [b - a for a, b in zip(vals, vals[1:])]
                 if d and all(x >= 0 for x in d):
-                    s += L("mono", med=statistics.median(d), n=len(set(round(x, 9) for x in d)))
+                    s += _t("mono", med=statistics.median(d), n=len(set(round(x, 9) for x in d)))
                 stats.append(s)
             elif body:
                 uniq = sorted({r[j].strip() for r in body if j < len(r)})
-                stats.append(L("nonnum", c=c, n=len(uniq)) + (L("nonnum_all", vals=", ".join(uniq[:8])) if len(uniq) <= 8
-                                                              else L("nonnum_eg", vals=", ".join(uniq[:3]))))
-        out.append(L("cols", sep=sep, n=len(body)) + "\n  ".join(stats))
+                stats.append(_t("nonnum", c=c, n=len(uniq)) + (_t("nonnum_all", vals=", ".join(uniq[:8])) if len(uniq) <= 8
+                                                              else _t("nonnum_eg", vals=", ".join(uniq[:3]))))
+        out.append(_t("cols", sep=sep, n=len(body)) + "\n  ".join(stats))
     return "\n".join(out)
 
 
@@ -564,8 +564,8 @@ def _binary(p: Path) -> str:
     except Exception:  # noqa: BLE001
         desc = ""
     full = card_by_suffix(p)
-    prefix = _head(p, p.stat().st_size) + L("sep")
-    return L("file_cmd", desc=desc) + (full[len(prefix):] if full.startswith(prefix) else full)
+    prefix = _head(p, p.stat().st_size) + _t("sep")
+    return _t("file_cmd", desc=desc) + (full[len(prefix):] if full.startswith(prefix) else full)
 
 
 FAMILY = {"hdf5": _hdf5, "netcdf3": _netcdf3, "dicom": _dicom, "grib": _grib, "fcs": _fcs, "zip": _zip,
@@ -583,14 +583,14 @@ def card(p: Path, detail: bool = False) -> str:
         if fam in ("pcap", "pcapng"):
             body = _pcap(p, fam == "pcapng")
         elif fam == "gzip":
-            body = L("gzip") + _binary(p)
+            body = _t("gzip") + _binary(p)
         else:
             body = FAMILY[fam](p)
     except ImportError as e:
-        body = L("missing_lib", fam=fam, name=e.name)
+        body = _t("missing_lib", fam=fam, name=e.name)
     except Exception as e:  # noqa: BLE001
-        body = L("read_fail", fam=fam, err=f"{type(e).__name__}: {str(e)[:120]}")
-    return _lim(head + L("sep") + body)
+        body = _t("read_fail", fam=fam, err=f"{type(e).__name__}: {str(e)[:120]}")
+    return _lim(head + _t("sep") + body)
 
 
 def cards(root: Path, detail: bool = False) -> str:

@@ -4,7 +4,8 @@ import pytest
 import yaml
 
 from omni_agent.app import PKG_ROOT, PLUGINS, build, list_presets, load_preset
-from tests.fake_llm import FakeLLM, FakeLLMPlugin
+from omni_agent.kernel.kernel import Plugin
+from tests.fake_llm import FakeLLM, FakeLLMPlugin, say
 
 BASE = ["session", "llm", "tools", "base_tools", "retry", "spill", "sandbox", "image_window"]
 SENSE = BASE + ["cards", "engine", "perceive", "experts"]
@@ -82,3 +83,23 @@ def test_bad_inputs(tmp_path):
         build("tools", tmp_path, lang="fr", extra_plugins={"llm": FakeLLMPlugin(FakeLLM([]))})
     with pytest.raises(KeyError, match="unknown config keys"):
         build("tools", tmp_path, overrides={"loop": {"max_step": 3}}, extra_plugins={"llm": FakeLLMPlugin(FakeLLM([]))})
+
+
+
+class NoteProbe(Plugin):
+    name = "note"
+    options = {"text": ("hello", "note appended to the first message")}
+
+    def setup(self, ctx):
+        c = self.settings(ctx)
+        ctx.on("turn.start", lambda p: {"notes": p["notes"] + (c["text"],)})
+
+
+def test_preset_loads_plugin_class(tmp_path):
+    (tmp_path / "p.yaml").write_text(yaml.safe_dump({"extends": "tools", "plugins": [
+        {"id": "note", "class": "tests.test_app:NoteProbe", "config": {"text": "[custom note]"}}]}))
+    fake = FakeLLM([say("ok")])
+    k = build(tmp_path / "p.yaml", tmp_path / "run", extra_plugins={"llm": FakeLLMPlugin(fake)})
+    k.get("loop").run_turn("q")
+    k.shutdown()
+    assert "[custom note]" in fake.seen[0][0][1]["content"]

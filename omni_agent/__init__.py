@@ -121,9 +121,13 @@ class Agent:
 
     def ask(self, question: str, files=(), run_dir: str | Path | None = None) -> Result:
         from .app import build as _build
+        files = [files] if isinstance(files, (str, Path)) else list(files)
+        missing = [str(f) for f in files if not Path(f).expanduser().exists()]
+        if missing:
+            raise FileNotFoundError(f"input not found: {', '.join(missing)}")
         label = Path(str(self.preset)).stem
         run_dir = Path(run_dir) if run_dir else new_run_dir(self.runs_dir, label)
-        rel = stage_inputs(run_dir, [files] if isinstance(files, (str, Path)) else files)
+        rel = stage_inputs(run_dir, files)
         k = _build(self.preset, run_dir, self.overrides, extra_plugins=self.plugins, lang=self.lang)
         meta = {"preset": str(self.preset), "lang": k.meta.get("lang"), "model": k.configs.get("llm", {}).get("model"),
                 "plugins": list(k.plugins)}

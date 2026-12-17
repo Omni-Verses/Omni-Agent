@@ -1,11 +1,13 @@
 """Assemble a kernel from a preset.
 
 A preset is a YAML file with an optional ``extends`` (another preset), an optional ``remove`` (plugin ids to drop
-from the parent), an optional top-level ``lang`` and a list of ``plugins`` ({id, config}). A plugin entry whose id
-already exists in the parent replaces the parent's entry (config included) and moves to the end of the list.
+from the parent), an optional top-level ``lang`` and a list of ``plugins`` ({id, config, class}). A plugin entry
+whose id already exists in the parent replaces the parent's entry (config included) and moves to the end of the
+list. ``class`` ("package.module:ClassName") loads a plugin that is not built in.
 """
 from __future__ import annotations
 
+import importlib
 from pathlib import Path
 
 import yaml
@@ -76,9 +78,17 @@ def load_preset(name_or_path: str | Path) -> dict:
     removed = set(cfg.get("remove", []))
     items = [it for it in base["plugins"] if it["id"] not in removed]
     for it in cfg.get("plugins", []):
-        it = {"id": it["id"], "config": dict(it.get("config") or {})}
+        it = {"id": it["id"], "config": dict(it.get("config") or {}), **({"class": it["class"]} if it.get("class") else {})}
         items = [x for x in items if x["id"] != it["id"]] + [it]
     return {"lang": cfg.get("lang", base["lang"]), "plugins": items}
+
+
+def import_plugin(spec: str):
+    """``"package.module:ClassName"`` -> the class."""
+    mod, _, name = spec.partition(":")
+    if not name:
+        raise ValueError(f"plugin class must look like package.module:ClassName, got {spec!r}")
+    return getattr(importlib.import_module(mod), name)
 
 
 def build(preset: str | Path, run_dir: str | Path, overrides: dict | None = None,
@@ -91,8 +101,10 @@ def build(preset: str | Path, run_dir: str | Path, overrides: dict | None = None
     """
     spec = load_preset(preset)
     lang = check_lang(lang or spec["lang"])
-    table = {**PLUGINS, **(extra_plugins or {})}
-    Path(run_dir).mkdir(parents=True, exist_ok=True)
+    table = {**PLUGINS, **{it["id"]: import_plugin(it["class"]) for it in spec["plugins"] if it.get("class")},
+             **(extra_plugins or {})}
+    run_dir = Path(run_dir).resolve()
+    run_dir.mkdir(parents=True, exist_ok=True)
     k = Kernel()
     k.meta = {"preset": str(preset), "lang": lang, "extra_plugins": extra_plugins}
     for it in spec["plugins"]:

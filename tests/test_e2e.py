@@ -113,3 +113,16 @@ def test_omni_zh_propagates_to_children(run_dir):
     assert fakes["main"].seen[1][0][0]["content"] == MIND_T("zh", "compare_sys")
     jq = fakes["judge"].seen[0][0][1]["content"]
     assert jq.startswith(MIND_T("zh", "judge").split("{", 1)[0])
+
+
+def test_relative_runs_dir_keeps_image_paths_relative(tmp_path, monkeypatch):
+    pytest.importorskip("av")
+    monkeypatch.chdir(tmp_path)
+    fake = FakeLLM([call(("c1", "look", {"path": "inputs/shapes.mp4", "at": [1.0]})), say("ok")])
+    r = Agent("sense", runs_dir="runs", plugins={"llm": FakeLLMPlugin(fake)}).ask("q", [DATA / "shapes.mp4"])
+    first = fake.seen[0][0][1]["content"]
+    assert [p["path"] for p in first[1:]] == ["work/views/video_sheet.png", "work/views/video_motion.png"]
+    tool = [m for m in fake.seen[1][0] if m["role"] == "tool"][0]["content"]
+    assert "work/views/video_frame.png" in tool and "runs/" not in tool
+    assert fake.seen[1][0][-1]["content"][1] == {"type": "image_path", "path": "work/views/video_frame.png"}
+    assert (r.run_dir / "work" / "views" / "video_frame.png").is_file()

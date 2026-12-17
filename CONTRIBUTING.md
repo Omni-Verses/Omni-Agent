@@ -1,0 +1,27 @@
+# Contributing
+
+Issues and pull requests are welcome.
+
+## Setup
+
+```bash
+pip install -e ".[dev,mcp,perception]"
+pytest
+ruff check .
+```
+
+The tests run offline with a scripted fake model (`tests/fake_llm.py`). Worker tests are skipped when optional
+libraries are missing; the expert tests run only when `OMNI_AGENT_EXPERTS_PYTHON` points to an environment made
+by `scripts/setup_experts.sh`.
+
+## Guidelines
+
+- New features are plugins (see [docs/extending.md](docs/extending.md)); the kernel stays free of model and
+  modality logic.
+- Every config key is declared in the plugin's `options` with a default and a one-line help. After changing
+  options or presets, regenerate the reference: `python scripts/gen_config_docs.py`.
+- Every string the model can see goes into a `Text` table with `en` and `zh` entries. The `zh` entries and
+  `omni_agent/prompts/zh/` are the texts of the evaluated system; change them only together with a new evaluation.
+- Changes to the default presets change the evaluated configuration; say so in the pull request.
+- Keep code comments for non-obvious reasons; prefer short docstrings.
+- Do not commit API keys, `.env` files or run directories.

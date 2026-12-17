@@ -43,6 +43,7 @@ perception = [
   "obspy>=1.4",
   "astropy>=5.3",
   "netCDF4>=1.6",
+  "opencv-python-headless>=4.8",
 ]
 experts = [
   "torch>=2.2",

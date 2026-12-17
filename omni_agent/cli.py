@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 from . import Agent, __version__
-from .base.llm import load_dotenv
+from .base.llm import LLMError, load_dotenv
 
 
 def parse_sets(items: list[str]) -> dict:
@@ -137,7 +137,11 @@ def main(argv=None) -> int:
     ps.set_defaults(fn=cmd_presets)
 
     a = p.parse_args(argv)
-    return a.fn(a)
+    try:
+        return a.fn(a)
+    except (FileNotFoundError, KeyError, ValueError, LLMError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
