@@ -23,11 +23,11 @@ directory is loaded.
 | `series_open` ... `series_onsets` | `path` then `handle` | text; plots are written under the work directory |
 | `sense_verify_timebase`, `sense_verify_layout` | `path` | check result |
 | `audio_events`, `diarize`, `ocr`, `track` | `path`, options | expert text (needs the experts environment) |
-| `omni_ask` | `question`, `paths`, `preset` (`tools`, `sense`, `omni`) | the answer of a complete Omni-Agent run, with its run directory |
+| `omni_ask` | `question`, `paths`, `preset` (`tools`, `sense` (default), `omni`) | the answer of a complete Omni-Agent run, with its run directory |
 
 Paths are absolute (relative paths are resolved against the server's working directory). Images are returned as
 MCP image content. Errors (missing file, missing key, expert failure) are returned as tool errors with a message
-the calling model can act on. `omni_ask` is slow and spends tokens; with the `omni` preset it runs three agents.
+the calling model can act on. `omni_ask` is slow and spends tokens. It uses `sense` by default; with `omni` it runs three agents and costs about three times as much.
 
 ## Claude Code
 

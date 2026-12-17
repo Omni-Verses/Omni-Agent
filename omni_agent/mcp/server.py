@@ -132,7 +132,7 @@ class SenseHost:
         texts, images = perceive.perceive_all(p)
         return self._content("\n\n".join([cards, *texts]), images)
 
-    def omni_ask(self, question: str, paths: list[str], preset: str = "omni") -> str:
+    def omni_ask(self, question: str, paths: list[str], preset: str = "sense") -> str:
         if not any(os.environ.get(e) for e in KEY_ENVS):
             raise ToolError("omni_ask needs a model API key (OPENAI_API_KEY)")
         agent = Agent(preset, model=self.model, lang=self.lang, python=self.python, experts_python=self.experts_python,
@@ -159,7 +159,7 @@ def create_server(host: SenseHost) -> MCPServer:
 
     def omni_ask(question: Annotated[str, Field(description="the question")],
                  paths: Annotated[list[str], Field(description="absolute paths of the input files or directories")],
-                 preset: Annotated[str, Field(description="tools | sense | omni")] = "omni") -> str:
+                 preset: Annotated[str, Field(description="tools | sense | omni")] = "sense") -> str:
         return host.omni_ask(question, paths, preset)
 
     server.add_tool(sense_open, name="sense_open", structured_output=False,
