@@ -1,0 +1,21 @@
+# only pyproject.toml, README.md, LICENSE, omni_agent/ and scripts/ are copied; keep the context small
+.git
+.github
+.claude
+.claude-plugin
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+*.egg-info
+build
+dist
+runs
+bench_runs
+bench
+docs
+examples
+tests
+skills
+paper

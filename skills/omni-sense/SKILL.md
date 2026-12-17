@@ -50,7 +50,7 @@ If the tools are missing, the Python package is not installed or `omni-agent` is
 Code:
 
 ```bash
-pip install "omni-agent[mcp,perception] @ git+https://github.com/Omni-Verses/Omni-Agent.git"
+pip install "omni-agent-harness[perception,mcp]"   # the command is omni-agent
 omni-agent doctor
 ```
 

@@ -169,11 +169,17 @@ def cmd_doctor(a) -> int:
 
 
 def cmd_mcp(a) -> int:
+    if getattr(a, "mcp_cmd", None) == "config":
+        from .mcp.config import notes, render
+        print(render(a.client, name=a.name, experts_python=a.experts_python, key=not a.no_key, scope=a.scope))
+        for n in notes(a.client, key=not a.no_key, experts_python=a.experts_python):
+            print(f"note: {n}", file=sys.stderr)
+        return 0
     _env(a)
     try:
         from .mcp.server import serve
     except ImportError as e:
-        raise SystemExit(f"the MCP server needs the mcp package: pip install 'omni-agent[mcp]' ({e})") from None
+        raise SystemExit(f"the MCP server needs the mcp package: pip install 'omni-agent-harness[mcp]' ({e})") from None
     serve(workdir=a.workdir, lang=a.lang, python=a.python, experts_python=a.experts_python, model=a.model)
     return 0
 
@@ -244,6 +250,19 @@ def main(argv=None) -> int:
     m.add_argument("--model", help="model for omni_ask, listen and transcribe (default: $OMNI_AGENT_MODEL, then gpt-5.5)")
     m.add_argument("--env", help=".env file to load (default: ./.env if present)")
     m.set_defaults(fn=cmd_mcp)
+    msub = m.add_subparsers(dest="mcp_cmd", metavar="{config}")
+    mc = msub.add_parser("config", help="print a ready-to-paste client configuration for this installation")
+    mc.add_argument("client", choices=["claude", "codex", "cursor", "json"],
+                    help="claude: a `claude mcp add` command; codex: TOML for ~/.codex/config.toml; "
+                         "cursor / json: an mcpServers JSON object")
+    mc.add_argument("--name", default="omni-agent", help="server name in the client (default: omni-agent)")
+    mc.add_argument("--experts-python", help="experts interpreter to put in the config "
+                                             "(default: $OMNI_AGENT_EXPERTS_PYTHON if set)")
+    mc.add_argument("--no-key", action="store_true", help="leave out OPENAI_API_KEY (only listen, transcribe and "
+                                                          "omni_ask need it)")
+    mc.add_argument("--scope", default="user", choices=["user", "project", "local"],
+                    help="Claude Code scope (default: user, every project)")
+    mc.set_defaults(fn=cmd_mcp)
 
     ps = sub.add_parser("presets", help="list presets and their plugins")
     ps.set_defaults(fn=cmd_presets)

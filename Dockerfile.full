@@ -1,0 +1,39 @@
+# Omni-Agent with the perception experts (audio_events, diarize, ocr, track): CPU torch in a separate
+# environment (/opt/experts) and the expert models pre-downloaded into the model cache. linux/amd64.
+# Same usage as the default image (see Dockerfile); several GB larger.
+
+FROM python:3.11-slim AS build
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY pyproject.toml README.md LICENSE ./
+COPY omni_agent ./omni_agent
+RUN pip wheel --wheel-dir /wheels ".[perception,mcp]"
+
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+# libgl1 / libglib2.0-0: ultralytics pulls the full opencv-python, which needs them
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ffmpeg tesseract-ocr file libgl1 libglib2.0-0 \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=build /wheels /tmp/wheels
+RUN pip install --no-index --find-links /tmp/wheels "omni-agent-harness[perception,mcp]" \
+ && rm -rf /tmp/wheels
+RUN useradd --create-home --uid 1000 omni \
+ && mkdir -p /data /opt/experts \
+ && chown omni:omni /data /opt/experts
+USER omni
+ENV OMNI_AGENT_CACHE=/home/omni/.cache/omni-agent \
+    MPLCONFIGDIR=/home/omni/.cache/matplotlib \
+    OMNI_AGENT_EXPERTS_PYTHON=/opt/experts/bin/python
+COPY --chown=omni:omni scripts/setup_experts.sh /tmp/setup_experts.sh
+RUN python -m venv /opt/experts \
+ && bash /tmp/setup_experts.sh --python /opt/experts/bin/python \
+ && rm -f /tmp/setup_experts.sh \
+ && rm -rf /home/omni/.cache/pip
+WORKDIR /data
+EXPOSE 3080
+ENTRYPOINT ["omni-agent"]
+CMD ["web", "--host", "0.0.0.0", "--port", "3080", "--no-open", "--runs-dir", "/data/runs"]

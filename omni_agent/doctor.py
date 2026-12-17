@@ -72,7 +72,7 @@ def run(python: str | None = None, experts_python: str | None = None) -> int:
         lack = [m for m in PERCEPTION if not found.get(m)]
         out.append(_line(all(found.get(m) for m in CORE[2:]), "numpy / scipy / matplotlib / PIL"))
         out.append(_line(not lack, "perception packages", f"{len(have)}/{len(PERCEPTION)} present"
-                         + (f"; missing {', '.join(lack)} (pip install 'omni-agent[perception]')" if lack else "")))
+                         + (f"; missing {', '.join(lack)} (pip install 'omni-agent-harness[perception]')" if lack else "")))
 
     exp_py = experts_python or default_experts_python()
     out.append(f"\nexperts interpreter: {exp_py}")
@@ -100,6 +100,6 @@ def run(python: str | None = None, experts_python: str | None = None) -> int:
     out.append(_line(True if os.environ.get("OPENAI_BASE_URL") else False, "OPENAI_BASE_URL",
                      "set" if os.environ.get("OPENAI_BASE_URL") else "not set (official OpenAI endpoint)"))
     out.append(_line(importlib.util.find_spec("mcp") is not None, "mcp package",
-                     "present" if importlib.util.find_spec("mcp") else "missing (pip install 'omni-agent[mcp]')"))
+                     "present" if importlib.util.find_spec("mcp") else "missing (pip install 'omni-agent-harness[mcp]')"))
     print("\n".join(out))
     return 1 if fatal else 0

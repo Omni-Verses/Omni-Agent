@@ -12,7 +12,7 @@ presets) plus the generic tools of `base_tools`.
 | `experts` | `audio_events`, `diarize`, `ocr`, `track` | experts interpreter |
 
 The *tool interpreter* (`--python`, default: the interpreter running omni-agent) runs `run_python` and the
-card and perception workers; install `omni-agent[perception]` into it. The *experts interpreter*
+card and perception workers; install `omni-agent-harness[perception]` into it. The *experts interpreter*
 (`--experts-python` or `$OMNI_AGENT_EXPERTS_PYTHON`) is a separate environment created by
 `scripts/setup_experts.sh`. Every worker is a standalone script started with `python -I`, so a missing
 library only affects the files that need it.

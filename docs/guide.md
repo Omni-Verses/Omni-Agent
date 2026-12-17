@@ -23,28 +23,28 @@ answer together with a complete log of the run. Its tools act only inside that r
 
 ## 2. Install
 
+The package on PyPI is `omni-agent-harness`; the command is `omni-agent`. The quickest install puts the
+command in its own environment:
+
+```bash
+pipx install "omni-agent-harness[perception,mcp]"     # or: uv tool install "omni-agent-harness[perception,mcp]"
+```
+
+`pip install "omni-agent-harness[perception,mcp]"` installs it into the current environment. For development,
+the benchmark and the examples, clone the repository and run `pip install -e ".[dev,perception,mcp]"`. Docker
+images (`ghcr.io/omni-verses/omni-agent`) and every option are described in [install.md](install.md); to use the
+tools from Claude Code, Codex or Cursor, see [coding-agents.md](coding-agents.md).
+
 Requirements: Python 3.10 or newer; `ffmpeg` on the `PATH` for audio and video; `tesseract` for the OCR
 expert (`brew install ffmpeg tesseract`, `apt-get install ffmpeg tesseract-ocr`).
 
-```bash
-git clone https://github.com/Omni-Verses/Omni-Agent.git
-cd Omni-Agent
-pip install -e ".[perception,mcp]"
-```
-
-or, without a checkout:
-
-```bash
-pip install "omni-agent[perception,mcp] @ git+https://github.com/Omni-Verses/Omni-Agent.git"
-```
-
 | tier | install | adds |
 |---|---|---|
-| core | `pip install -e .` | the agent, tools preset, format cards for text, CSV, JSON, XML, SQLite, ZIP and binary files, the series engine for text and npy data |
-| perception | `.[perception]` | readers for audio, video, 3D, NIfTI/DICOM, HDF5/NetCDF, FITS, EDF, miniSEED, LAS, TIFF and PDF, and the perception adapter (`perceive`, `look`) |
-| MCP | `.[mcp]` | `omni-agent mcp` and the Claude Code plugin's server |
+| core | `omni-agent-harness` | the agent, tools preset, format cards for text, CSV, JSON, XML, SQLite, ZIP and binary files, the series engine for text and npy data |
+| perception | `[perception]` | readers for audio, video, 3D, NIfTI/DICOM, HDF5/NetCDF, FITS, EDF, miniSEED, LAS, TIFF and PDF, and the perception adapter (`perceive`, `look`) |
+| MCP | `[mcp]` | `omni-agent mcp` and the Claude Code plugin's server |
 | experts | `scripts/setup_experts.sh` | a separate environment with torch and the expert models for `audio_events`, `diarize`, `ocr` and `track` |
-| development | `.[dev]` | pytest and ruff |
+| development | `[dev]` (in a checkout) | pytest and ruff |
 
 The experts run in their own interpreter, so torch and the expert models stay out of the main environment.
 The script creates a conda environment `omni-experts` (or a venv when conda is missing), downloads

@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "omni-agent"
-version = "0.1.0"
+name = "omni-agent-harness"
+dynamic = ["version"]
 description = "An agent harness that lets LLMs perceive and analyse files of any modality (signals, audio, video, 3D, medical volumes, images, documents)."
 readme = "README.md"
 license = "MIT"
@@ -19,8 +19,15 @@ dependencies = [
   "matplotlib>=3.7",
   "pillow>=10",
 ]
+keywords = ["agent", "llm", "harness", "multimodal", "perception", "mcp", "signals", "scientific-data"]
 classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
   "Operating System :: MacOS",
   "Operating System :: POSIX :: Linux",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -59,6 +66,7 @@ experts = [
   "av>=12",
 ]
 mcp = ["mcp>=2.0"]
+all = ["omni-agent-harness[perception,mcp]"]
 dev = ["pytest>=7", "ruff>=0.6"]
 
 [project.scripts]
@@ -66,12 +74,19 @@ omni-agent = "omni_agent.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Omni-Verses/Omni-Agent"
+Documentation = "https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md"
+Issues = "https://github.com/Omni-Verses/Omni-Agent/issues"
+Changelog = "https://github.com/Omni-Verses/Omni-Agent/blob/main/CHANGELOG.md"
+Benchmark = "https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench"
 
 [tool.setuptools.packages.find]
 include = ["omni_agent*"]
 
+[tool.setuptools.dynamic]
+version = { attr = "omni_agent.__version__" }
+
 [tool.setuptools.package-data]
-omni_agent = ["presets/*.yaml", "prompts/en/*.md", "prompts/zh/*.md"]
+omni_agent = ["presets/*.yaml", "prompts/en/*.md", "prompts/zh/*.md", "web/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

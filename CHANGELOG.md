@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (unreleased)
+
+First release on PyPI, as `omni-agent-harness` (the command stays `omni-agent`, the import `omni_agent`).
 
 - OmniSense-Bench (`bench/`, `omni-agent bench`): 238 task specifications (the evaluated Chinese questions,
   English translations, English truth files with the original Chinese answer labels kept separately), the input
@@ -14,6 +16,17 @@
   usable as a Codex skill.
 - `docs/guide.md`: user guide (install tiers, backends, commands, presets and cost, run directory, formats,
   privacy, troubleshooting).
+- `omni-agent web`: a local web UI (conversations, file upload, cards without a model, live steps, answers).
+- PyPI package `omni-agent-harness` with the extras `perception`, `mcp`, `all` and `dev`; quick install with
+  `pipx` or `uv tool`; the version is read from `omni_agent.__version__`.
+- Docker images `ghcr.io/omni-verses/omni-agent` (`latest`: package, ffmpeg, tesseract, amd64 and arm64;
+  `full`: also the perception experts and their models, amd64); the default command starts the web UI.
+- `omni-agent mcp config claude|codex|cursor|json`: prints a ready-to-paste client configuration with the
+  absolute path of the installation and no secrets.
+- `docs/install.md` (pipx/uv, pip, extras, experts, Docker, source) and `docs/coding-agents.md` (step-by-step
+  setup in Claude Code, Codex, Cursor and other MCP clients, with a check prompt and troubleshooting).
+- GitHub Actions: CI (ruff, tests on Python 3.10 to 3.12, build check), PyPI publishing on tags (Trusted
+  Publishing), Docker images on tags.
 
 ## 0.1.0 (2026-12-17)
 

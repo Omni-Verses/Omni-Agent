@@ -1,0 +1,66 @@
+# Builds and pushes ghcr.io/omni-verses/omni-agent:
+#   latest, X.Y.Z            (Dockerfile; linux/amd64 + linux/arm64)
+#   full, X.Y.Z-full         (Dockerfile.full, with the perception experts; linux/amd64)
+name: docker
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/omni-verses/omni-agent
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: slim
+            file: Dockerfile
+            platforms: linux/amd64,linux/arm64
+            suffix: ""
+          - variant: full
+            file: Dockerfile.full
+            platforms: linux/amd64
+            suffix: "-full"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          flavor: |
+            latest=false
+            suffix=${{ matrix.suffix }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=raw,value=${{ matrix.variant == 'slim' && 'latest' || 'full' }},suffix=,enable=${{ startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' }}
+            type=sha,prefix=sha-
+          labels: |
+            org.opencontainers.image.title=Omni-Agent${{ matrix.suffix }}
+            org.opencontainers.image.description=Agent harness that lets LLMs perceive files of any modality
+            org.opencontainers.image.licenses=MIT
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          platforms: ${{ matrix.platforms }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.variant }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.variant }}

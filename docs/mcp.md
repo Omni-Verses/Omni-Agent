@@ -1,12 +1,14 @@
 # MCP server
 
-See the [user guide](guide.md) for installation, backends and the other ways to use Omni-Agent.
+This is the reference for the server and its tools. For a step-by-step setup in Claude Code, Codex, Cursor or another
+client, see [Use Omni-Agent from a coding agent](coding-agents.md); `omni-agent mcp config CLIENT` prints a
+ready-to-paste configuration. Installation: [install.md](install.md).
 
 `omni-agent mcp` serves the Sense tools over the Model Context Protocol (stdio), so other agents (Claude Code,
 Codex, Cursor, ...) can open and inspect files of any modality.
 
 ```bash
-pip install "omni-agent[mcp,perception] @ git+https://github.com/Omni-Verses/Omni-Agent.git"
+pip install "omni-agent-harness[perception,mcp]"   # the package name; the command is omni-agent
 omni-agent mcp            # normally started by the client, not by hand
 ```
 
@@ -40,7 +42,7 @@ outputs, use `omni_ask` for an independent answer). The plugin does not install 
 the package first:
 
 ```bash
-pip install "omni-agent[mcp,perception] @ git+https://github.com/Omni-Verses/Omni-Agent.git"
+pip install "omni-agent-harness[perception,mcp]"   # the package name; the command is omni-agent
 ```
 
 Then, in Claude Code:
