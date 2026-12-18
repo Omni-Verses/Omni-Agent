@@ -2,7 +2,7 @@
 
 # Omni-Agent
 
-**An open harness that lets LLM agents perceive any modality**
+**Scaling LLM agents to any modality**
 
 [Technical report](#citation) · [Quickstart](#quickstart) · [OmniSense-Bench](#omnisense-bench) · [Docs](docs/) · [MCP](#use-it-from-claude-code-codex-or-cursor)
 
@@ -175,8 +175,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bibtex
 @article{omniagent2026,
-  title   = {Omni-Agent: An Open Harness that Lets LLM Agents Perceive Any Modality},
-  author  = {Omni-Verses Team},
+  title   = {Omni-Agent: Scaling LLM Agents to Any Modality},
+  author  = {Wu, Shengqiong and Hao, Mingyang and Fei, Hao},
   journal = {arXiv preprint},
   year    = {2026}
 }

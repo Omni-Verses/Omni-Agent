@@ -131,8 +131,8 @@ https://github.com/Omni-Verses/Omni-Agent/issues.
 
 ```bibtex
 @article{omniagent2026,
-  title   = {Omni-Agent: An Open Harness that Lets LLM Agents Perceive Any Modality},
-  author  = {Omni-Verses Team},
+  title   = {Omni-Agent: Scaling LLM Agents to Any Modality},
+  author  = {Wu, Shengqiong and Hao, Mingyang and Fei, Hao},
   journal = {arXiv preprint},
   year    = {2026}
 }
