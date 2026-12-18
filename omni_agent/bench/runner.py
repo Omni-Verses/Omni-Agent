@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import concurrent.futures as cf
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -159,6 +160,10 @@ def native_content(task_dir: Path, question: str, lang: str = "zh", audio: bool 
     return parts, listing
 
 
+# one native request carries every input; a slow self-hosted server can need longer than the API default
+NATIVE_TIMEOUT_S = float(os.environ.get("OMNI_AGENT_NATIVE_TIMEOUT_S", "600"))
+
+
 def run_native_task(task: Task, model: str, i: int, out: Path, lang: str = "zh", llm_factory=None) -> dict:
     """One native run: a single request without tools. Requests that exceed the context are retried with half
     the text budget (status ``input_too_large``); other errors are retried up to 5 times."""
@@ -174,7 +179,7 @@ def run_native_task(task: Task, model: str, i: int, out: Path, lang: str = "zh",
     status, err, ans, tin, tout, shrink = "ok", None, "", None, None, 1
     for attempt in range(5):
         try:
-            llm = (llm_factory or (lambda m: OpenAIChat(model=m, base_dir=task.dir, timeout_s=600)))(model)
+            llm = (llm_factory or (lambda m: OpenAIChat(model=m, base_dir=task.dir, timeout_s=NATIVE_TIMEOUT_S)))(model)
             if audio:
                 r = llm.client.chat.completions.create(model=model, messages=msgs, modalities=["text"])
                 ans, tin, tout = r.choices[0].message.content or "", r.usage.prompt_tokens, r.usage.completion_tokens

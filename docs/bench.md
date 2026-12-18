@@ -104,7 +104,8 @@ in the working directory, or `--env FILE`).
 are inlined (at most 300k characters per file and 600k in total), PNG/JPEG/GIF/WEBP images up to 20 MB are
 attached, every other file is listed by name and size only. Audio files are attached only when the model name
 contains `audio` (other containers are converted to WAV with ffmpeg). When a request exceeds the context, it is
-retried with half the text budget and the status `input_too_large`.
+retried with half the text budget and the status `input_too_large`. The request timeout is 600 s; set `OMNI_AGENT_NATIVE_TIMEOUT_S`
+for slower self-hosted servers.
 
 **Claude Code baseline** (`--preset claude_code`, optional): each run copies the inputs to a fresh directory and
 calls `claude -p` with the question and a short hint (files are in `inputs/`, no network, state assumptions,
