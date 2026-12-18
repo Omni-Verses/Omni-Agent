@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni-Agent: Scaling LLM Agents to Any Modality</title>
+<meta name="description" content="Omni-Agent is an open-source agent harness that lets any OpenAI-compatible LLM open and perceive files of any modality (Sense) and cross-check its answers on the files (Mind). With OmniSense-Bench, 238 any-modality tasks.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Omni-Agent: Scaling LLM Agents to Any Modality">
+<meta property="og:description" content="Sense and Mind for any OpenAI-compatible LLM: structure cards, a signal engine, look and listen tools, perception experts and a cross-check on the files. 126-modality atlas and OmniSense-Bench.">
+<meta property="og:url" content="https://omni-verses.github.io/Omni-Agent/">
+<meta property="og:image" content="https://omni-verses.github.io/Omni-Agent/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () { try { var t = localStorage.getItem("oa-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
+</head>
+<body>
+
+<header class="nav" id="top-nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Omni-Agent home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="5"><path d="M16.34 4.51A11.5 11.5 0 0 1 21.70 6.01" stroke="#2a6fdb"/><path d="M22.29 6.37A11.5 11.5 0 0 1 25.84 21.95" stroke="#0f9d8a"/><path d="M25.47 22.53A11.5 11.5 0 0 1 16.34 27.49" stroke="#7b61c9"/><path d="M15.66 27.49A11.5 11.5 0 0 1 4.51 15.48" stroke="#d94f70"/><path d="M4.56 14.80A11.5 11.5 0 0 1 4.84 13.22" stroke="#e08a2e"/><path d="M5.03 12.55A11.5 11.5 0 0 1 7.53 8.22" stroke="#3d9a4a"/><path d="M8.01 7.73A11.5 11.5 0 0 1 9.71 6.37" stroke="#8c6d46"/><path d="M10.30 6.01A11.5 11.5 0 0 1 13.38 4.80" stroke="#1f3f7a"/><path d="M14.06 4.66A11.5 11.5 0 0 1 15.66 4.51" stroke="#5f7385"/></g><circle cx="16" cy="16" r="4.3" fill="currentColor"/></svg>
+      Omni-Agent
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#start">Get started</a>
+      <a href="#problem">Problem</a>
+      <a href="#atlas">Atlas</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#bench">Benchmark</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" aria-labelledby="title">
+  <div class="ribbons" aria-hidden="true"><svg id="ribbons" preserveAspectRatio="none"></svg></div>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Open source · Technical report 2026</span>
+    <h1 class="title" id="title">
+      <span class="name">Omni-Agent</span>
+      <span class="sub">Scaling LLM Agents to Any Modality</span>
+    </h1>
+    <div class="authors">
+      <span class="au">Shengqiong Wu<sup>1</sup></span>
+      <span class="au">Mingyang Hao<sup>2</sup></span>
+      <span class="au">Hao Fei<sup>1,&#8224;</sup></span>
+    </div>
+    <div class="affil"><span><sup>1</sup>University of Oxford</span><span><sup>2</sup>National University of Singapore</span></div>
+    <div class="affil-note"><sup>&#8224;</sup>Project lead and corresponding author</div>
+
+    <div class="buttons">
+      <span class="btn soon" title="The technical report will be linked here">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        Technical report <span class="badge">soon</span>
+      </span>
+      <a class="btn primary" href="https://github.com/Omni-Verses/Omni-Agent">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        Code
+      </a>
+      <a class="btn" href="https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12"/></svg>
+        OmniSense-Bench
+      </a>
+      <a class="btn" href="https://pypi.org/project/omni-agent-harness/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+        PyPI
+      </a>
+      <a class="btn" href="https://github.com/Omni-Verses/Omni-Agent/pkgs/container/omni-agent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 12.5h17.2c.6-1.6 1.9-2.4 2.3-2.4-.6-1-1.7-1.2-2.4-1 0-1.6-1.2-2.4-1.2-2.4s-1 1.2-.8 2.6c-.5.4-1.1.8-2 .8"/><path d="M2.5 12.5c0 4.3 3.4 7 8.1 7 4.9 0 7.9-2.6 9.1-7"/><path d="M5 9.5h2.5v3H5zM8 9.5h2.5v3H8zM11 9.5h2.5v3H11zM8 6.5h2.5v3H8zM11 6.5h2.5v3H11z"/></svg>
+        Docker
+      </a>
+    </div>
+
+    <div class="install" role="group" aria-label="Install command">
+      <span class="prompt">$</span><code id="install-cmd">pipx install "omni-agent-harness[perception,mcp]"</code>
+      <button class="copy" type="button" data-copy-target="install-cmd">Copy</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OVERVIEW ======================= -->
+<section id="overview" style="padding-top: 26px">
+  <div class="wrap">
+    <figure class="figure reveal">
+      <img src="assets/fig/cover.webp" width="1800" height="668" alt="Omni-Agent at a glance: (a) the omni-modality atlas of 126 modalities in nine families; (b) Omni-Agent wraps an unmodified LLM with Sense and Mind; (c) perception accuracy of native LLMs, tools-only agents and Omni-Agent on three GPT backbones." loading="eager">
+      <figcaption><b>Omni-Agent at a glance.</b> (a) The 126 modalities of our atlas in nine families; outer segments are dark when OmniSense-Bench exercises the modality, and black marks the 15 multimedia modalities that omni-modal LLMs ingest. (b) Omni-Agent wraps an unmodified LLM with Sense and Mind. (c) Perception accuracy on the OmniSense-Bench test split.</figcaption>
+    </figure>
+
+    <div class="tldr">
+      <div class="text reveal">
+        <h3>TL;DR</h3>
+        <p>LLMs are increasingly asked to work with the files people actually hold: videos, field recordings, 3D scans, medical volumes, physiological and seismic signals, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in our atlas, and coding agents open almost any file yet often misread its content. <strong>Omni-Agent</strong> is an open-source harness that lets any OpenAI-compatible LLM perceive arbitrary modalities. Its <em>Sense</em> layer combines structure cards, a signal engine, look and listen tools, and perception experts; its <em>Mind</em> layer cross-checks answers with two blind replicas and a fresh-context judge. On <strong>OmniSense-Bench</strong> (238 tasks), it raises perception accuracy from 17–33% for the native model to 84–98% across three GPT backbones.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="v">126</div><div class="k">modalities in the atlas, in 9 families and 11 data forms</div></div>
+        <div class="stat"><div class="v">15</div><div class="k">of them are multimedia that omni-modal LLMs ingest natively</div></div>
+        <div class="stat hl"><div class="v">84–98<small>%</small></div><div class="k">perception accuracy with Omni-Agent (native: 17–33%)</div></div>
+        <div class="stat hl"><div class="v">+22.6</div><div class="k">points on the hard tier over a tools-only agent (GPT-5.4-mini)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GET STARTED ======================= -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01 · Get started</span>
+      <h2>Install, add a model key, and ask about your files</h2>
+      <p class="lede">One package gives you a web app, a command line, a Python library and a plugin for coding agents. The PyPI package is <code>omni-agent-harness</code>; the command it installs is <code>omni-agent</code>.</p>
+    </div>
+
+    <ol class="steps">
+      <!-- Step 1 -->
+      <li class="step reveal">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <h3>Install</h3>
+          <p class="step-p">Python 3.10 or newer. Audio and video need <code>ffmpeg</code>, and the OCR expert needs <code>tesseract</code> (<code>brew install ffmpeg tesseract</code> or <code>apt-get install ffmpeg tesseract-ocr</code>).</p>
+          <div class="tabs" role="tablist" data-tabs="install">
+            <button role="tab" aria-selected="true" aria-controls="in-pipx" id="t-in-pipx">pipx</button>
+            <button role="tab" aria-selected="false" aria-controls="in-uv" id="t-in-uv" tabindex="-1">uv</button>
+            <button role="tab" aria-selected="false" aria-controls="in-pip" id="t-in-pip" tabindex="-1">pip</button>
+            <button role="tab" aria-selected="false" aria-controls="in-docker" id="t-in-docker" tabindex="-1">Docker</button>
+            <button role="tab" aria-selected="false" aria-controls="in-src" id="t-in-src" tabindex="-1">From source</button>
+          </div>
+          <div class="panel" role="tabpanel" id="in-pipx" aria-labelledby="t-in-pipx">
+            <div class="code"><pre><code>pipx install "omni-agent-harness[perception,mcp]"
+omni-agent doctor        <span class="c"># checks readers, ffmpeg, tesseract and the model key</span></code></pre><button class="copy" type="button">Copy</button></div>
+          </div>
+          <div class="panel" role="tabpanel" id="in-uv" aria-labelledby="t-in-uv" hidden>
+            <div class="code"><pre><code>uv tool install "omni-agent-harness[perception,mcp]"
+omni-agent doctor</code></pre><button class="copy" type="button">Copy</button></div>
+          </div>
+          <div class="panel" role="tabpanel" id="in-pip" aria-labelledby="t-in-pip" hidden>
+            <div class="code"><pre><code>pip install "omni-agent-harness[perception,mcp]"   <span class="c"># inside a virtual environment</span>
+omni-agent doctor</code></pre><button class="copy" type="button">Copy</button></div>
+            <p class="note">Extras: <code>perception</code> adds the readers for audio, video, 3D, volumes, PDF and scientific formats; <code>mcp</code> adds the MCP server for coding agents. The core package alone reads text, tables and binary files.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="in-docker" aria-labelledby="t-in-docker" hidden>
+            <div class="code"><pre><code>docker run --rm -p 127.0.0.1:3080:3080 -e OPENAI_API_KEY \
+  -v "$PWD:/data" ghcr.io/omni-verses/omni-agent:latest</code></pre><button class="copy" type="button">Copy</button></div>
+            <p class="note">The container starts the web app on port 3080 and prints its address with an access token. The current directory is mounted at <code>/data</code>. The <code>:full</code> tag adds the perception experts (sound events, speakers, OCR, object tracks).</p>
+          </div>
+          <div class="panel" role="tabpanel" id="in-src" aria-labelledby="t-in-src" hidden>
+            <div class="code"><pre><code>git clone https://github.com/Omni-Verses/Omni-Agent.git
+cd Omni-Agent
+pip install -e ".[perception,mcp]"
+scripts/setup_experts.sh   <span class="c"># optional: perception experts in their own environment</span></code></pre><button class="copy" type="button">Copy</button></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="step reveal">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <h3>Add a model key</h3>
+          <p class="step-p">Omni-Agent works with any OpenAI-compatible API. Set a key in the environment or in a <code>.env</code> file in the working directory. <code>omni-agent open</code> needs no key.</p>
+          <div class="code"><pre><code>export OPENAI_API_KEY=...                        <span class="c"># OpenAI</span>
+export OPENAI_BASE_URL=http://localhost:8000/v1  <span class="c"># optional: vLLM, Ollama or any OpenAI-compatible server</span>
+omni-agent run "..." --provider deepseek         <span class="c"># also dashscope, openrouter (DEEPSEEK_API_KEY, ...)</span></code></pre><button class="copy" type="button">Copy</button></div>
+        </div>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="step reveal">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <h3>Use it in four ways</h3>
+          <div class="tabs" role="tablist" data-tabs="use">
+            <button role="tab" aria-selected="true" aria-controls="use-web" id="t-use-web">Web app</button>
+            <button role="tab" aria-selected="false" aria-controls="use-cli" id="t-use-cli" tabindex="-1">Command line</button>
+            <button role="tab" aria-selected="false" aria-controls="use-py" id="t-use-py" tabindex="-1">Python</button>
+            <button role="tab" aria-selected="false" aria-controls="use-cc" id="t-use-cc" tabindex="-1">Coding agents</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="use-web" aria-labelledby="t-use-web">
+            <div class="start-grid">
+              <div>
+                <div class="code"><pre><code>omni-agent web           <span class="c"># opens http://127.0.0.1:3080</span></code></pre><button class="copy" type="button">Copy</button></div>
+                <ol class="walk">
+                  <li><b>Add files.</b> Add recordings, scans, volumes or logs to a conversation.</li>
+                  <li><b>Open.</b> See the format card, the perception card and overview images without calling a model.</li>
+                  <li><b>Ask.</b> Watch each step live: the cards the model reads, the code it runs, the frames it looks at.</li>
+                  <li><b>Follow up.</b> Ask further questions on the same files; every run is saved with a complete log.</li>
+                </ol>
+                <p class="note">The server listens on 127.0.0.1 by default. With <code>--host 0.0.0.0</code> and no <code>--token</code>, it prints an address with a generated access token.</p>
+              </div>
+              <div class="shots" data-shots>
+                <div class="shot"><img src="assets/usage_web_empty.png" width="1600" height="1000" alt="Omni-Agent web app: an empty conversation with the file drop area" loading="lazy" data-cap="1 · Add files"></div>
+                <div class="shot-strip" role="tablist" aria-label="Web app screenshots">
+                  <button type="button" aria-pressed="true" data-src="assets/usage_web_empty.png" data-alt="Omni-Agent web app: an empty conversation with the file drop area">1 · Add files</button>
+                  <button type="button" aria-pressed="false" data-src="assets/usage_web_open.png" data-alt="Omni-Agent web app after Open: format and perception cards with overview images">2 · Open</button>
+                  <button type="button" aria-pressed="false" data-src="assets/usage_web_run.png" data-alt="Omni-Agent web app during a run: live model steps and tool calls">3 · Run</button>
+                  <button type="button" aria-pressed="false" data-src="assets/usage_web_answer.png" data-alt="Omni-Agent web app: the final answer and a follow-up question">4 · Answer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="use-cli" aria-labelledby="t-use-cli" hidden>
+            <div class="start-grid">
+              <div>
+                <div class="code"><pre><code><span class="c"># one question</span>
+omni-agent run "How many tone bursts are in this recording? Give the start time (s) and frequency (Hz) of each." \
+  -i examples/data/tones.wav --preset sense --model gpt-5.5
+
+<span class="c"># a conversation over the same files (/add, /files, /run, /exit)</span>
+omni-agent chat -i examples/data/sensor.csv
+
+<span class="c"># what Sense sees, without a model call or an API key</span>
+omni-agent open examples/data/shapes.mp4</code></pre><button class="copy" type="button">Copy</button></div>
+                <p class="note">The answer goes to stdout; the status, run directory, steps and token counts go to stderr. Common options: <code>-i</code> (files or folders, repeatable), <code>--preset tools|sense|omni</code>, <code>--model</code>, <code>--lang en|zh</code>, <code>--set plugin.key=value</code>.</p>
+              </div>
+              <div class="shot"><img src="assets/usage_terminal.png" width="1600" height="1000" alt="Terminal: omni-agent open prints the format and perception cards, and omni-agent run answers a question" loading="lazy"></div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="use-py" aria-labelledby="t-use-py" hidden>
+            <div class="start-grid">
+              <div>
+                <div class="code"><pre><code><span class="k">from</span> omni_agent <span class="k">import</span> Agent
+
+agent = Agent(preset=<span class="s">"sense"</span>, model=<span class="s">"gpt-5.5"</span>)
+r = agent.ask(<span class="s">"At what times does accel_z exceed 2 g?"</span>, [<span class="s">"examples/data/sensor.csv"</span>])
+print(r.answer, r.run_dir)
+
+<span class="k">with</span> agent.conversation([<span class="s">"examples/data/sensor.csv"</span>]) <span class="k">as</span> c:
+    c.ask(<span class="s">"At what times does accel_z exceed 2 g?"</span>)
+    c.ask(<span class="s">"How long does each event last?"</span>)</code></pre><button class="copy" type="button">Copy</button></div>
+                <p class="note">Each answer comes with its status, token and step counts, and the run directory. Custom presets and plugins extend the harness without touching the kernel.</p>
+              </div>
+              <div class="shot"><img src="assets/usage_python.png" width="1600" height="1000" alt="Python: Agent.ask and Agent.conversation in a notebook" loading="lazy"></div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="use-cc" aria-labelledby="t-use-cc" hidden>
+            <div class="start-grid">
+              <div>
+                <p class="step-p"><b>Claude Code.</b> With the package installed, add the plugin. It starts the Sense MCP server and adds a skill that tells the agent to open non-text files with <code>sense_open</code>, check their metadata and compute with the <code>series_*</code> tools.</p>
+                <div class="code"><pre><code>/plugin marketplace add Omni-Verses/Omni-Agent
+/plugin install omni-agent@omni-verses</code></pre><button class="copy" type="button">Copy</button></div>
+                <p class="step-p"><b>Codex, Cursor and other MCP clients.</b> Print a ready-to-paste configuration with the path of your installation:</p>
+                <div class="code"><pre><code>omni-agent mcp config codex     <span class="c"># or: omni-agent mcp config cursor</span></code></pre><button class="copy" type="button">Copy</button></div>
+                <p class="note">The coding agent keeps its own loop and gains the Sense tools (<code>sense_open</code>, <code>look</code>, <code>listen</code>, <code>transcribe</code>, <code>series_*</code>, the experts). <code>omni_ask</code> runs a complete Omni-Agent on request; with the <code>omni</code> preset it includes Mind.</p>
+              </div>
+              <div class="shot"><img src="assets/usage_coding_agent.png" width="1600" height="1000" alt="A coding agent using the Omni-Agent Sense tools through MCP" loading="lazy"></div>
+            </div>
+          </div>
+
+          <!-- Demo slot: replace assets/demo_poster.png and add assets/demo.mp4 (or a GIF) when the demo is recorded -->
+          <div class="demo" id="demo">
+            <div class="demo-frame">
+              <img src="assets/demo_poster.png" width="1600" height="900" alt="Placeholder for the Omni-Agent demo video" loading="lazy">
+            </div>
+            <p class="note">Demo video: coming soon.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= PROBLEM ======================= -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02 · Problem</span>
+      <h2>Opening a file is only the first step</h2>
+      <p class="lede">Coding agents open almost any file, yet opening a file and perceiving its content are different abilities.</p>
+    </div>
+    <figure class="figure reveal">
+      <img src="assets/fig/example.webp" width="1800" height="580" alt="A two-minute farm recording with four sub-questions, answered by a native LLM, a tools-only agent and Omni-Agent, all on GPT-5.5" loading="lazy">
+      <figcaption><b>A typical case.</b> A two-minute stereo farm recording from OmniSense-Bench with four sub-questions, answered by three systems on GPT-5.5. The native LLM cannot read the audio; a tools-only agent reads the header and the energy envelope, answers the structural question, and then mistakes the most frequent caller for a cow; Omni-Agent identifies the sheep from an audio-event timeline, confirms candidate segments by listening, and answers all four sub-questions within tolerance.</figcaption>
+    </figure>
+    <div class="points">
+      <div class="point reveal"><div class="n">01</div><h4>Formats are long-tailed</h4><p>Reading a binary layout, a time base or a unit correctly requires format-specific knowledge, and a wrong guess still yields plausible numbers.</p></div>
+      <div class="point reveal"><div class="n">02</div><h4>Content needs perception</h4><p>Recognizing a sound event, counting speakers or locating a moment in a long video requires modality-specific perception that generic code does not supply.</p></div>
+      <div class="point reveal"><div class="n">03</div><h4>Errors are silent</h4><p>A plausible misreading propagates to the final answer without any signal to the agent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ATLAS ======================= -->
+<section id="atlas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03 · Omni-modality</span>
+      <h2>An atlas of 126 modalities</h2>
+      <p class="lede">To make "any modality" concrete, we describe data at three levels: the <em>modality</em> (what is measured), the <em>form</em> (its axis structure) and the <em>format</em> (how the bytes are stored). The atlas lists 126 modalities in nine families and classifies each one along seven views. Explore it below.</p>
+    </div>
+
+    <div class="atlas reveal" id="atlas-app">
+      <div class="atlas-top">
+        <div class="ctl-row">
+          <span class="ctl-label">Group by</span>
+          <div class="seg" id="ctl-group" role="group" aria-label="Group by">
+            <button type="button" data-v="family" aria-pressed="true">Family</button>
+            <button type="button" data-v="form" aria-pressed="false">Form</button>
+          </div>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="ctl-search" placeholder="Search a modality or format" aria-label="Search a modality or format">
+          </div>
+        </div>
+        <div class="ctl-row">
+          <span class="ctl-label">Colour by</span>
+          <div class="seg" id="ctl-color" role="group" aria-label="Colour by"></div>
+        </div>
+        <div class="ctl-row">
+          <span class="ctl-label">Show</span>
+          <label class="toggle"><input type="checkbox" id="ctl-bench"> Exercised by OmniSense-Bench</label>
+          <label class="toggle"><input type="checkbox" id="ctl-mm"> Multimedia (native LLM input)</label>
+          <label class="toggle"><input type="checkbox" id="ctl-nonmm"> Beyond multimedia</label>
+        </div>
+      </div>
+      <div class="legend" id="atlas-legend" aria-live="polite"></div>
+      <div class="atlas-body">
+        <div class="atlas-grid" id="atlas-grid"></div>
+        <aside class="atlas-detail" aria-live="polite"><div class="detail-inner" id="atlas-detail"></div></aside>
+      </div>
+      <div class="atlas-foot">
+        <span class="key"><span class="k-on"></span> exercised by OmniSense-Bench</span>
+        <span class="key"><span class="k-off"></span> not yet</span>
+        <span class="key"><span class="k-mm">MM</span> multimedia</span>
+        <span class="count" id="atlas-count"></span>
+      </div>
+      <noscript><p style="padding: 16px">The interactive atlas needs JavaScript. The full list is in the technical report (Fig. 4).</p></noscript>
+    </div>
+
+    <div class="grid-2" style="margin-top: 30px">
+      <figure class="figure reveal">
+        <img src="assets/fig/levels.webp" width="1800" height="627" alt="Three levels of describing data: modality, form and format" loading="lazy">
+        <figcaption><b>Three levels of describing data.</b> One modality can be stored in several formats (ECG in WFDB, EDF+ or CSV), and one container format can hold different modalities (weather radar volumes and neural recordings both use HDF5).</figcaption>
+      </figure>
+      <div class="prose reveal">
+        <p>Modalities number in the hundreds and keep growing, formats number in the thousands, and <strong>forms are a closed set of eleven</strong>. We count at the modality level: two signals are different modalities when they measure a different quantity, record a different object, or rely on a different acquisition principle.</p>
+        <p>Three views characterize the difficulty. <strong>80 of the 126 modalities (63%)</strong> come from instruments, and their values carry physical units. <strong>84 (67%)</strong> are professional, each with its own reader and metadata, and another 25 are long-tail. Only <strong>15 (12%)</strong> are multimedia that generic players and viewers can display.</p>
+        <p>OmniSense-Bench exercises <strong>86 of the 126 modalities</strong> (71 in the test split), across all nine families and all eleven forms. The atlas is open: a new modality enters it with a form, a list of formats and its critical metadata.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= METHOD ======================= -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04 · Method</span>
+      <h2>Sense to read the data, Mind to check the answer</h2>
+      <p class="lede">Omni-Agent adds two layers to an unmodified, OpenAI-compatible LLM. Everything is a plugin on a small kernel, selected by a YAML preset.</p>
+    </div>
+
+    <div class="layers">
+      <div class="layer reveal">
+        <h3>Sense <span>open and perceive any modality</span></h3>
+        <p>Built at the level of the eleven forms, so one component serves every family that shares a form.</p>
+        <div class="comps">
+          <div class="comp"><img src="assets/icons/card.webp" alt="" width="44" height="44"><div><h4>Structure cards</h4><p>Report each file's format and metadata at the start of a turn: sampling rate, units, orientation, byte order, layout.</p></div></div>
+          <div class="comp"><img src="assets/icons/engine.webp" alt="" width="44" height="44"><div><h4>Signal engine</h4><p>Handles long numeric series: overview, spectrum, peaks, onsets and consistency checks.</p></div></div>
+          <div class="comp"><img src="assets/icons/look.webp" alt="" width="44" height="44"><div><h4>Look and listen</h4><p>Perception cards and overview images at step one; the model looks at a time, region, slice or view and listens to segments.</p></div></div>
+          <div class="comp"><img src="assets/icons/expert.webp" alt="" width="44" height="44"><div><h4>Perception experts</h4><p>Sound events, speakers, text and object tracks, returned as evidence the model can verify.</p></div></div>
+        </div>
+      </div>
+      <div class="layer reveal">
+        <h3>Mind <span>cross-check the answer</span></h3>
+        <p>Targets answer correctness, with a new measurement on the data when answers disagree.</p>
+        <div class="comps one">
+          <div class="comp"><img src="assets/icons/crosscheck.webp" alt="" width="44" height="44"><div><h4>Two blind replicas</h4><p>Solve the task independently, without seeing the main agent's answer.</p></div></div>
+          <div class="comp"><img src="assets/icons/judge.webp" alt="" width="44" height="44"><div><h4>Fresh-context judge</h4><p>When the replicas disagree with the main agent, re-checks the disputed items on the files; the main agent revises once.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="figure reveal">
+      <img src="assets/fig/arch.webp" width="1800" height="638" alt="Architecture of Omni-Agent: a kernel runs the agent loop of a backbone LLM with generic tools, Sense and Mind plugins" loading="lazy">
+      <figcaption><b>Architecture.</b> A small kernel runs the agent loop of a backbone LLM with generic tools; Sense and Mind are plugins assembled from YAML presets. The same harness is used from the command line, from Python, from the web app, or as an MCP server inside coding agents.</figcaption>
+    </figure>
+
+    <div class="grid-2" style="margin-top: 26px">
+      <figure class="figure reveal">
+        <img src="assets/fig/forms.webp" width="1800" height="572" alt="Eleven data forms and the Sense components that act on them" loading="lazy">
+        <figcaption><b>Eleven data forms and the Sense components that act on them.</b> Cards and the sandbox apply to every form; the engine, the perception tools and the experts each cover the forms they are built for.</figcaption>
+      </figure>
+      <div class="reveal">
+        <table class="presets" aria-label="Presets">
+          <thead><tr><th>Preset</th><th>What it runs</th><th>When to use it</th></tr></thead>
+          <tbody>
+            <tr><td><code>tools</code></td><td>Generic tools: files, Python, images, plan</td><td>Baseline</td></tr>
+            <tr><td><code>sense</code></td><td><code>tools</code> + cards, engine, perception, experts</td><td>Strong backbones</td></tr>
+            <tr><td><code>omni</code></td><td><code>sense</code> + Mind (2 replicas, judge)</td><td>Weaker backbones, or when errors are costly; about 3 to 8 times the tokens of <code>sense</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RESULTS ======================= -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05 · Results</span>
+      <h2>Reading the data correctly</h2>
+      <p class="lede">OmniSense-Bench test split, 150 tasks, mean of three runs. Perception accuracy (%) on all tasks and on the hard tier, which requires content perception that metadata or a few lines of code cannot provide.</p>
+    </div>
+
+    <div class="res-card reveal">
+      <div class="res-top">
+        <h3 id="res-title">Perception accuracy, all 150 test tasks</h3>
+        <div class="seg" id="res-toggle" role="group" aria-label="Task subset">
+          <button type="button" data-v="all" aria-pressed="true">All tasks</button>
+          <button type="button" data-v="hard" aria-pressed="false">Hard tier</button>
+        </div>
+      </div>
+      <div class="scroll-x">
+        <table class="res-table" id="res-table">
+          <thead><tr><th>System</th><th><span class="gpt">GPT-</span>5.4-mini</th><th><span class="gpt">GPT-</span>5.5</th><th><span class="gpt">GPT-</span>6.2-sol</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="res-notes">
+        <p>For reference, a single Claude Code run on Claude Opus 5 reaches 96.2 overall and 84.4 on the hard tier. With GPT-5.4-mini, the Mind comparison and judge used GPT-5.5.</p>
+        <p class="muted">Sense+Mind costs about three to eight times the tokens of Sense; we recommend <code>sense</code> for strong backbones and <code>omni</code> for weaker backbones or when errors are costly.</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <figure class="figure reveal">
+        <img src="assets/fig/modality.webp" width="1800" height="791" alt="Perception accuracy by modality group on the test split" loading="lazy">
+        <figcaption><b>Perception accuracy by modality group</b> on the test split (%, mean over tasks and three runs; Claude Code: one run). Row labels give the number of test tasks per group. S+M: Omni-Agent with Sense and Mind.</figcaption>
+      </figure>
+      <div class="grid-2">
+        <figure class="figure reveal">
+          <img src="assets/fig/hard.webp" width="1800" height="634" alt="Hard tier: accuracy against tokens, and accuracy on content and alignment items" loading="lazy">
+          <figcaption><b>Hard tier.</b> (a) Perception accuracy against the median number of input tokens per task (log scale; including replicas and judge). (b) Accuracy on content items (S3) and cross-modal alignment items (S4).</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/fig/mind.webp" width="1800" height="507" alt="Effect of Mind on the test split" loading="lazy">
+          <figcaption><b>Effect of Mind.</b> (a) Share of runs in which the replicas disagreed and the judge was called. (b) Accuracy of those runs before and after the cross-check. (c) Items corrected and broken by the cross-check. With GPT-5.4-mini the judge uses GPT-5.5.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BENCHMARK ======================= -->
+<section id="bench">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06 · OmniSense-Bench</span>
+      <h2>A benchmark that scores perception separately from answering</h2>
+      <p class="lede">238 tasks over 17 categories and more than 100 file extensions, from video, audio and 3D to medical volumes, physiological and seismic signals, satellite imagery, industrial logs and multi-file combinations.</p>
+    </div>
+
+    <div class="bench-stats">
+      <div class="stat reveal"><div class="v">238</div><div class="k">tasks: 88 dev, 150 test</div></div>
+      <div class="stat reveal"><div class="v">999</div><div class="k">scored items</div></div>
+      <div class="stat reveal"><div class="v">17</div><div class="k">categories</div></div>
+      <div class="stat reveal"><div class="v">100<small>+</small></div><div class="k">file extensions</div></div>
+      <div class="stat reveal"><div class="v">86</div><div class="k">atlas modalities exercised</div></div>
+      <div class="stat reveal"><div class="v">32</div><div class="k">hard test tasks that demand content perception</div></div>
+    </div>
+
+    <div class="layers-def">
+      <div class="ldef reveal">
+        <h4>Perception items: the signal itself</h4>
+        <ul>
+          <li><b>S1</b><span>Structure and metadata: sampling rate, duration, channels, voxel spacing, coordinate reference</span></li>
+          <li><b>S2</b><span>Decoded values</span></li>
+          <li><b>S3</b><span>Content: what is seen or heard, how many, where and when</span></li>
+          <li><b>S4</b><span>Alignment across modalities</span></li>
+        </ul>
+      </div>
+      <div class="ldef reveal">
+        <h4>Answer items: reasoning built on it</h4>
+        <ul>
+          <li><b>M1</b><span>Single-step computation</span></li>
+          <li><b>M2</b><span>Multi-step or cross-modal reasoning</span></li>
+          <li><b>M3</b><span>Domain judgment</span></li>
+          <li><b>M4</b><span>Recognizing that the inputs do not determine the answer</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cats reveal" aria-label="Task categories">
+      <span>Geoscience<b>28</b></span><span>Medical<b>27</b></span><span>Industrial<b>25</b></span><span>Physiological<b>25</b></span>
+      <span>Audio<b>21</b></span><span>Video<b>21</b></span><span>Multi-file combinations<b>20</b></span><span>Laboratory<b>17</b></span>
+      <span>3D<b>12</b></span><span>Image<b>12</b></span><span>Document<b>6</b></span><span>Weather<b>6</b></span><span>Network<b>5</b></span>
+      <span>Weather and ocean<b>4</b></span><span>Astronomy<b>4</b></span><span>Remote sensing<b>3</b></span><span>Other<b>2</b></span>
+    </div>
+
+    <div class="grid-2" style="margin-top: 26px">
+      <div class="prose reveal">
+        <p>About half of the test tasks use real recordings from public datasets, re-annotated with new questions. A GPT-5.5 extractor reads each free-form answer, and Python compares the value with the reference under a stated tolerance. The questions were written and evaluated in Chinese; English translations are provided for convenience.</p>
+        <p>The inputs of all 238 tasks are on <a href="https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench">Hugging Face</a>. The archive is released for non-commercial research use (CC BY-NC 4.0), the task specifications and synthetic inputs under CC BY 4.0, and third-party files keep the terms of their sources.</p>
+      </div>
+      <div class="reveal">
+        <div class="code"><pre><code>omni-agent bench fetch     <span class="c"># inputs, ~690 MB</span>
+omni-agent bench run --split test --preset omni --model gpt-5.5 --runs 3
+omni-agent bench score bench_runs/test_zh
+omni-agent bench report bench_runs/test_zh/items.csv</code></pre><button class="copy" type="button">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CITE ======================= -->
+<section id="cite">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">07 · Citation</span>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="code reveal"><pre><code id="bibtex">@article{omniagent2026,
+  title   = {Omni-Agent: Scaling LLM Agents to Any Modality},
+  author  = {Wu, Shengqiong and Hao, Mingyang and Fei, Hao},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre><button class="copy" type="button">Copy</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><b>Omni-Agent</b> · Omni-Verses</p>
+      <p>Code: MIT. OmniSense-Bench task specifications and synthetic inputs: CC BY 4.0; inputs archive: CC BY-NC 4.0, with third-party files under the terms of their sources.</p>
+    </div>
+    <div>
+      <p><b>Acknowledgements.</b> The kernel, plugin and hook design is inspired by <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> (MIT). Omni-Agent is an independent Python implementation and contains no code from it. The perception experts use <a href="https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593">AST</a>, <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb">ECAPA-TDNN (SpeechBrain)</a>, <a href="https://github.com/wiseman/py-webrtcvad">webrtcvad</a>, <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a> and <a href="https://github.com/ultralytics/ultralytics">Ultralytics YOLOv8</a>; their licenses apply to the models and libraries (YOLOv8 is AGPL-3.0).</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <button class="icon-btn close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img alt="">
+</div>
+
+<script src="js/atlas-data.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/atlas.js" defer></script>
+</body>
+</html>
