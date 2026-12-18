@@ -26,6 +26,8 @@ PROVIDERS = {
 }
 RESPONSES_PREFIXES = ("gpt-6", "gpt-5.6")
 _QUOTA_MARKERS = ("quota", "insufficient")
+_CONTEXT_MARKERS = ("maximum context length", "context length", "context_length_exceeded", "prompt is too long",
+                    "input is too long", "too many tokens")
 _QUOTA_MARKERS_ZH = ("\u4f59\u989d", "\u989d\u5ea6")  # "balance", "quota" in Chinese error messages
 
 T = Text({
@@ -42,7 +44,8 @@ T = Text({
 
 class LLMError(Exception):
     """``kind`` decides handling: rate_limit / server / timeout / network are retryable; quota, auth,
-    bad_request and other abort the turn (recorded as an infrastructure failure)."""
+    bad_request and other abort the turn (recorded as an infrastructure failure); context (the request is
+    longer than the model's context window) ends the turn with status ``context_limit``."""
 
     def __init__(self, kind: str, message: str, status: int | None = None):
         super().__init__(f"[{kind}] {message}")
@@ -165,6 +168,8 @@ def _classify(e: Exception) -> LLMError:
     if isinstance(e, openai.AuthenticationError):
         return LLMError("auth", text, status)
     if isinstance(e, openai.BadRequestError):
+        if any(m in low for m in _CONTEXT_MARKERS):
+            return LLMError("context", text, status)
         return LLMError("bad_request", text, status)
     if status and status >= 500:
         return LLMError("server", text, status)

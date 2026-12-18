@@ -42,6 +42,11 @@ class InfraFail(Exception):
     """Infrastructure failure (quota, auth, retries exhausted); not a wrong answer."""
 
 
+class ContextLimit(InfraFail):
+    """The request no longer fits the model's context window; the turn ends without an answer. Counted as the
+    model's own limit (status ``context_limit``), not as an infrastructure failure."""
+
+
 @dataclass
 class LoopConfig:
     max_steps: int = 40
@@ -136,6 +141,8 @@ class AgentLoop:
                 status = "budget_stop"
                 s.append("budget_stop", {"reason": f"reached max_steps {self.cfg.max_steps}"}, step=step)
                 answer = self._final_without_tools(step)
+        except ContextLimit as e:
+            status, error = "context_limit", str(e)
         except InfraFail as e:
             status, error = "infra_fail", str(e)
 
@@ -176,6 +183,8 @@ class AgentLoop:
                                                   "attempt": attempt}, step=step)
                 p = self.ctx.chain("request.error", step=step, error=e, attempt=attempt, action="abort", wait_s=0.0)
                 if p["action"] != "retry":
+                    if e.kind == "context":
+                        raise ContextLimit(f"request exceeds the model's context window: {e.message[:200]}") from e
                     raise InfraFail(f"model request failed ({e.kind}): {e.message[:200]}") from e
                 attempt += 1
                 self.session.append("retry", {"attempt": attempt, "wait_s": p["wait_s"]}, step=step)

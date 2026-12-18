@@ -96,3 +96,16 @@ def test_load_dotenv_does_not_override(tmp_path, monkeypatch):
     assert os.environ["OMNI_TEST_A"] == "keep" and os.environ["OMNI_TEST_B"] == "quoted"
     monkeypatch.delenv("OMNI_TEST_B")
     assert not load_dotenv(tmp_path / "missing.env")
+
+
+def test_context_overflow_classified():
+    import openai
+
+    def bad(msg):  # a BadRequestError without an HTTP response object
+        e = openai.BadRequestError.__new__(openai.BadRequestError)
+        Exception.__init__(e, msg)
+        e.status_code = 400
+        return e
+    assert L._classify(bad("This model's maximum context length is 131072 tokens. However, you requested 140000"
+                           )).kind == "context"
+    assert L._classify(bad("Invalid value for tool_choice")).kind == "bad_request"

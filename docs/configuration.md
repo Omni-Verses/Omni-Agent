@@ -157,6 +157,10 @@ Requires: `tools`.
 | `max_auto_images` | `8` |  |  |  |  | maximum overview images attached to the first message |
 | `audio_model` | `"gpt-audio"` |  |  |  |  | model used by listen (chat completions with audio input) |
 | `transcribe_model` | `"whisper-1"` |  |  |  |  | model used by transcribe (whisper-1 returns segment and word timestamps) |
+| `audio_base_url` | `null` |  |  |  |  | endpoint for listen (default: the backbone's endpoint), e.g. a vLLM server running an open audio-language model |
+| `audio_api_key_env` | `null` |  |  |  |  | environment variable with the key for audio_base_url (default: OPENAI_API_KEY; a local server without a key needs none) |
+| `transcribe_base_url` | `null` |  |  |  |  | endpoint for transcribe (default: the backbone's endpoint), e.g. a vLLM server running whisper-large-v3 |
+| `transcribe_api_key_env` | `null` |  |  |  |  | environment variable with the key for transcribe_base_url |
 | `timeout_s` | `240` |  |  |  |  | time limit for one worker call |
 
 ### `experts`
