@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-18)
 
 First release on PyPI, as `omni-agent-harness` (the command stays `omni-agent`, the import `omni_agent`).
 
@@ -20,7 +20,6 @@ First release on PyPI, as `omni-agent-harness` (the command stays `omni-agent`, 
   usable as a Codex skill.
 - `docs/guide.md`: user guide (install tiers, backends, commands, presets and cost, run directory, formats,
   privacy, troubleshooting).
-- `omni-agent web`: a local web UI (conversations, file upload, cards without a model, live steps, answers).
 - PyPI package `omni-agent-harness` with the extras `perception`, `mcp`, `all` and `dev`; quick install with
   `pipx` or `uv tool`; the version is read from `omni_agent.__version__`.
 - Docker images `ghcr.io/omni-verses/omni-agent` (`latest`: package, ffmpeg, tesseract, amd64 and arm64;
