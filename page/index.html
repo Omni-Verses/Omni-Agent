@@ -200,9 +200,9 @@ omni-agent run "..." --provider deepseek         <span class="c"># also dashscop
                 <p class="note">The server listens on 127.0.0.1 by default. With <code>--host 0.0.0.0</code> and no <code>--token</code>, it prints an address with a generated access token.</p>
               </div>
               <div class="shots" data-shots>
-                <div class="shot"><img src="assets/usage_web_empty.png" width="1600" height="1000" alt="Omni-Agent web app: an empty conversation with the file drop area" loading="lazy" data-cap="1 · Add files"></div>
+                <div class="shot"><img src="assets/usage_web_empty.png" width="1360" height="900" alt="Omni-Agent web app: the settings dialog (provider, model, key, preset, language)" loading="lazy" data-cap="1 · Set up"></div>
                 <div class="shot-strip" role="tablist" aria-label="Web app screenshots">
-                  <button type="button" aria-pressed="true" data-src="assets/usage_web_empty.png" data-alt="Omni-Agent web app: an empty conversation with the file drop area">1 · Add files</button>
+                  <button type="button" aria-pressed="true" data-src="assets/usage_web_empty.png" data-alt="Omni-Agent web app: the settings dialog (provider, model, key, preset, language)">1 · Set up</button>
                   <button type="button" aria-pressed="false" data-src="assets/usage_web_open.png" data-alt="Omni-Agent web app after Open: format and perception cards with overview images">2 · Open</button>
                   <button type="button" aria-pressed="false" data-src="assets/usage_web_run.png" data-alt="Omni-Agent web app during a run: live model steps and tool calls">3 · Run</button>
                   <button type="button" aria-pressed="false" data-src="assets/usage_web_answer.png" data-alt="Omni-Agent web app: the final answer and a follow-up question">4 · Answer</button>
@@ -225,7 +225,7 @@ omni-agent chat -i examples/data/sensor.csv
 omni-agent open examples/data/shapes.mp4</code></pre><button class="copy" type="button">Copy</button></div>
                 <p class="note">The answer goes to stdout; the status, run directory, steps and token counts go to stderr. Common options: <code>-i</code> (files or folders, repeatable), <code>--preset tools|sense|omni</code>, <code>--model</code>, <code>--lang en|zh</code>, <code>--set plugin.key=value</code>.</p>
               </div>
-              <div class="shot"><img src="assets/usage_terminal.png" width="1600" height="1000" alt="Terminal: omni-agent open prints the format and perception cards, and omni-agent run answers a question" loading="lazy"></div>
+              <div class="shot"><img src="assets/usage_terminal.png" width="1240" height="490" alt="Terminal: omni-agent run answers a question about tones.wav with the sense preset" loading="lazy"></div>
             </div>
           </div>
 
@@ -243,7 +243,6 @@ print(r.answer, r.run_dir)
     c.ask(<span class="s">"How long does each event last?"</span>)</code></pre><button class="copy" type="button">Copy</button></div>
                 <p class="note">Each answer comes with its status, token and step counts, and the run directory. Custom presets and plugins extend the harness without touching the kernel.</p>
               </div>
-              <div class="shot"><img src="assets/usage_python.png" width="1600" height="1000" alt="Python: Agent.ask and Agent.conversation in a notebook" loading="lazy"></div>
             </div>
           </div>
 
@@ -257,14 +256,13 @@ print(r.answer, r.run_dir)
                 <div class="code"><pre><code>omni-agent mcp config codex     <span class="c"># or: omni-agent mcp config cursor</span></code></pre><button class="copy" type="button">Copy</button></div>
                 <p class="note">The coding agent keeps its own loop and gains the Sense tools (<code>sense_open</code>, <code>look</code>, <code>listen</code>, <code>transcribe</code>, <code>series_*</code>, the experts). <code>omni_ask</code> runs a complete Omni-Agent on request; with the <code>omni</code> preset it includes Mind.</p>
               </div>
-              <div class="shot"><img src="assets/usage_coding_agent.png" width="1600" height="1000" alt="A coding agent using the Omni-Agent Sense tools through MCP" loading="lazy"></div>
             </div>
           </div>
 
           <!-- Demo slot: replace assets/demo_poster.png and add assets/demo.mp4 (or a GIF) when the demo is recorded -->
           <div class="demo" id="demo">
             <div class="demo-frame">
-              <img src="assets/demo_poster.png" width="1600" height="900" alt="Placeholder for the Omni-Agent demo video" loading="lazy">
+              <img src="assets/demo_poster.png" width="1360" height="1180" alt="Omni-Agent web app in dark mode: the steps of an audio run, with a spectrogram view and the Python code it ran" loading="lazy">
             </div>
             <p class="note">Demo video: coming soon.</p>
           </div>
