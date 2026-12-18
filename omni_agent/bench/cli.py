@@ -78,9 +78,12 @@ def cmd_run(a) -> int:
         print("note: the English questions are machine translations; the paper's numbers use --lang zh", file=sys.stderr)
     out = Path(a.out or f"bench_runs/{a.split or 'all'}_{a.lang}")
     kw = {}
-    if a.preset == "claude_code":
+    if a.preset in ("claude_code", "claude_code_plugin"):
         key = Path(a.api_key_file).expanduser().read_text().strip() if a.api_key_file else None
-        kw = {"timeout_s": a.timeout, "python": a.python, "api_key": key}
+        kw = {"timeout_s": a.timeout, "python": a.python, "api_key": key,
+              "work_root": Path(a.work_dir) if a.work_dir else None}
+        if a.preset == "claude_code_plugin":
+            kw.update(plugin_env=a.plugin_env, experts_python=a.experts_python)
     elif a.preset != "native":
         aux = paper_aux_model(a.model) if a.aux_model == "auto" else None if a.aux_model == "none" else a.aux_model
         kw = {"aux_model": aux, "python": a.python, "experts_python": a.experts_python, "overrides": parse_sets(a.set),
@@ -153,7 +156,8 @@ def add_parser(sub) -> None:
     p.add_argument("--split", choices=["dev", "test", "all"], default="test")
     p.add_argument("--part", choices=["synthetic", "real", "hard"])
     p.add_argument("--preset", default="omni",
-                   help="tools | sense | omni (default) | a preset YAML | native (no tools) | claude_code (Claude Code CLI)")
+                   help="tools | sense | omni (default) | a preset YAML | native (no tools) | claude_code (Claude Code CLI) | "
+                        "claude_code_plugin (Claude Code CLI with the Omni-Agent plugin)")
     p.add_argument("--model", default="gpt-5.5")
     p.add_argument("--runs", type=int, default=1, help="repetitions per task (the paper used 3)")
     p.add_argument("--lang", choices=["zh", "en"], default="zh",
@@ -170,6 +174,8 @@ def add_parser(sub) -> None:
     p.add_argument("--keep-work", action="store_true", help="keep the full run directories (inputs and work files)")
     p.add_argument("--timeout", type=int, default=1500, help="claude_code only: time limit per run in seconds")
     p.add_argument("--api-key-file", help="claude_code only: file with an Anthropic API key (default: the CLI's login)")
+    p.add_argument("--plugin-env", help="claude_code_plugin only: .env file the Omni-Agent MCP server loads for "
+                                        "listen / transcribe (the key is not copied anywhere)")
     p.add_argument("--env", help=".env file to load (default: ./.env if present)")
     p.set_defaults(fn=cmd_run)
 

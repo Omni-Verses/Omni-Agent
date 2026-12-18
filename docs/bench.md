@@ -76,6 +76,7 @@ directory) that is deleted afterwards (`--keep-work` keeps it).
 |---|---|---|
 | `native` | A0 | one request, no tools (see below) |
 | `claude_code` | A1 | Claude Code in headless mode with its own tools (optional, needs the `claude` CLI) |
+| `claude_code_plugin` | A1 + plugin | the same, with the Omni-Agent Claude Code plugin (MCP server and `omni-sense` skill) |
 | `tools` | A2 | tool-using agent with a disclosure prompt, no perception layer |
 | `sense` | B | `tools` + Sense |
 | `omni` | C | `sense` + Mind crosscheck |
@@ -113,6 +114,13 @@ used. `--model` is passed to the CLI, `--python` is put first on PATH, `--timeou
 with status `budget_stop`. The paper ran it once per task with Claude Opus 5 (1M context; Claude Code also
 used Claude Haiku 4.5 for its own side requests). The environment variables starting with `CLAUDE` or
 `ANTHROPIC` are removed for the run; `--api-key-file` passes an API key, otherwise the CLI's own login is used.
+
+**Claude Code with the plugin** (`--preset claude_code_plugin`, optional): the same runs, plus what the Omni-Agent
+plugin provides: the `omni-agent` MCP server of this installation (with the run's `--lang`, `--python` and
+`--experts-python`) and the `omni-sense` skill in the run directory's `.claude/skills/`. The MCP tools and the Skill
+tool are allowed; `omni_ask` is disallowed, so no other agent answers for Claude. listen and transcribe call an
+OpenAI-compatible endpoint: `--plugin-env FILE` names a .env file that the MCP server loads itself, so the key is
+not written into the run configuration. Needs a checkout of the repository (for the skill file).
 
 ### Reproducing the paper
 

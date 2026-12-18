@@ -206,12 +206,14 @@ def run_native_task(task: Task, model: str, i: int, out: Path, lang: str = "zh",
 def run_all(tasks: list[Task], preset: str, model: str, runs: int, out: str | Path, lang: str = "zh",
             parallel: int = 4, log=print, **kw) -> list[dict]:
     """Run ``runs`` repetitions of every task (missing or failed runs only). ``preset`` is an Omni-Agent preset,
-    ``native`` (the native baseline) or ``claude_code`` (Claude Code CLI); keyword arguments go to the runner."""
+    ``native`` (the native baseline), ``claude_code`` (Claude Code CLI) or ``claude_code_plugin`` (Claude Code CLI
+    with the Omni-Agent plugin); keyword arguments go to the runner."""
     out = Path(out)
     missing = [t for t in tasks if not t.inputs.is_dir() or not any(t.inputs.iterdir())]
     if missing:
         raise FileNotFoundError(f"inputs missing for {len(missing)} tasks (e.g. {missing[0].id}); run: omni-agent bench fetch")
-    tag_model = (model or "default") if preset == "claude_code" else model
+    cc = preset in ("claude_code", "claude_code_plugin")
+    tag_model = (model or "default") if cc else model
     jobs = [(t, i) for i in range(1, runs + 1) for t in tasks
             if not is_done(out / t.id / run_tag(preset, lang, tag_model, i))]
     log(f"{len(jobs)} runs to do ({len(tasks)} tasks x {runs} runs, {len(tasks) * runs - len(jobs)} done)")
@@ -221,9 +223,9 @@ def run_all(tasks: list[Task], preset: str, model: str, runs: int, out: str | Pa
         t, i = job
         if preset == "native":
             return run_native_task(t, model, i, out, lang)
-        if preset == "claude_code":
+        if cc:
             from .claude_code import run_claude_task
-            return run_claude_task(t, i, out, lang, model=model, **kw)
+            return run_claude_task(t, i, out, lang, model=model, plugin=preset == "claude_code_plugin", **kw)
         return run_agent_task(t, preset, model, i, out, lang, **kw)
 
     with cf.ThreadPoolExecutor(max(1, parallel)) as ex:
