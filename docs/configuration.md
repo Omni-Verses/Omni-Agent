@@ -57,6 +57,7 @@ OpenAI-compatible model backend (Chat Completions or Responses API). Provides `l
 | `reasoning_effort` | `null` |  |  |  |  |  | reasoning effort passed to the API (auto mode uses medium with responses) |
 | `timeout_s` | `300` |  |  |  |  |  | request timeout in seconds |
 | `extra_body` | `{}` |  |  |  |  |  | extra JSON fields sent with every request |
+| `max_images` | `0` |  |  |  |  |  | most images sent per request, newest first (0: no limit; vLLM's --limit-mm-per-prompt) |
 
 ### `tools`
 
