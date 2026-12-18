@@ -86,7 +86,7 @@ include = ["omni_agent*"]
 version = { attr = "omni_agent.__version__" }
 
 [tool.setuptools.package-data]
-omni_agent = ["presets/*.yaml", "prompts/en/*.md", "prompts/zh/*.md", "web/**/*"]
+omni_agent = ["presets/*.yaml", "prompts/en/*.md", "prompts/zh/*.md", "web/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

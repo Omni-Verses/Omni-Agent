@@ -13,7 +13,7 @@ its answers (**Mind**). The same Python package can be used in three ways.
 
 | form | how | what you get |
 |---|---|---|
-| standalone agent | `omni-agent run`, `omni-agent chat`, `omni-agent open` | a complete agent that answers questions about your files through any OpenAI-compatible model API |
+| standalone agent | `omni-agent run`, `omni-agent chat`, `omni-agent open`, `omni-agent web` | a complete agent that answers questions about your files through any OpenAI-compatible model API |
 | tools for a coding agent | the Claude Code plugin, or `omni-agent mcp` for Codex, Cursor and other MCP clients | your coding agent keeps its own loop and gains the Sense tools; `omni_ask` runs a full Omni-Agent on request |
 | Python library | `Agent(...).ask(...)`, `Agent(...).conversation(...)`, custom presets and plugins | the agent inside your own scripts, pipelines and batch jobs |
 
@@ -163,6 +163,19 @@ Prints the format card and the perception card of each file or directory and wri
 also a quick way to see what the agent will see. `--detail` adds header fields that the default card leaves
 out (for example the NIfTI orientation codes and the EDF calibration ranges); `--lang zh` prints the cards in
 Chinese.
+
+### `omni-agent web`: the agent in a browser
+
+```bash
+omni-agent web
+```
+
+Starts a local web interface at <http://127.0.0.1:3080> and opens it: add files or folders by drag and drop,
+open them with Sense, ask questions in a conversation, and follow each step with its code, output and images.
+It uses the same backend settings as the other commands; the API key can also be entered in the page and stays
+on the server. Use `--host` and `--token` for access from other machines. See [Web interface](web.md).
+
+![The web interface](assets/web_ui.png)
 
 ### `omni-agent doctor`, `omni-agent presets`
 

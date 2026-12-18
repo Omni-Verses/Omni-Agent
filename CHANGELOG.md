@@ -4,6 +4,10 @@
 
 First release on PyPI, as `omni-agent-harness` (the command stays `omni-agent`, the import `omni_agent`).
 
+- `omni-agent web`: local web interface (standard library server, no external assets). Conversations with
+  drag-and-drop upload of files and folders, *Open with Sense* without a model call, live steps with code,
+  outputs and images, stop, settings with the API key kept on the server, English and Chinese, light and dark
+  theme. Loopback by default; a token is required on other addresses. See docs/web.md.
 - OmniSense-Bench (`bench/`, `omni-agent bench`): 238 task specifications (the evaluated Chinese questions,
   English translations, English truth files with the original Chinese answer labels kept separately), the input
   manifest, `fetch` / `verify` / `pack` for the input archive, runners for the presets and the native and Claude

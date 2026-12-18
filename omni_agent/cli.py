@@ -4,6 +4,7 @@
     omni-agent run "..." -i data_dir --preset sense --model gpt-5.5 --lang en
     omni-agent chat -i examples/data/sensor.csv          (several questions, one history)
     omni-agent open examples/data/tones.wav              (cards and overview images, no model call)
+    omni-agent web                                       (local web UI at http://127.0.0.1:3080)
     omni-agent doctor
     omni-agent mcp
     omni-agent presets
@@ -184,6 +185,20 @@ def cmd_mcp(a) -> int:
     return 0
 
 
+def cmd_web(a) -> int:
+    import os
+
+    from .web import serve
+    _env(a)
+    token = a.token or os.environ.get("OMNI_AGENT_WEB_TOKEN") or None
+    try:
+        serve(host=a.host, port=a.port, open_browser=not a.no_open, runs_dir=a.runs_dir, lang=a.lang, python=a.python,
+              experts_python=a.experts_python, token=token, max_upload_mb=a.max_upload_mb, verbose=a.verbose)
+    except OSError as e:
+        raise SystemExit(f"error: could not start the web server on {a.host}:{a.port} ({e})") from None
+    return 0
+
+
 def cmd_presets(a) -> int:
     from .app import list_presets, load_preset
     for name in list_presets():
@@ -263,6 +278,20 @@ def main(argv=None) -> int:
     mc.add_argument("--scope", default="user", choices=["user", "project", "local"],
                     help="Claude Code scope (default: user, every project)")
     mc.set_defaults(fn=cmd_mcp)
+
+    w = sub.add_parser("web", help="local web interface: upload files, open them with Sense, chat with the agent")
+    w.add_argument("--host", default="127.0.0.1", help="address to bind (default: 127.0.0.1; other addresses need a token)")
+    w.add_argument("--port", type=int, default=3080, help="port (default: 3080)")
+    w.add_argument("--no-open", action="store_true", help="do not open a browser")
+    w.add_argument("--token", help="access token (default: $OMNI_AGENT_WEB_TOKEN; generated on non-loopback addresses)")
+    w.add_argument("--runs-dir", default="runs", help="where conversations are saved (default: ./runs)")
+    w.add_argument("--lang", choices=["en", "zh"], help="default language of the interface and the prompts (default: en)")
+    w.add_argument("--python", help="interpreter for run_python and the Sense workers (default: this interpreter)")
+    w.add_argument("--experts-python", help="interpreter of the experts environment (default: $OMNI_AGENT_EXPERTS_PYTHON)")
+    w.add_argument("--max-upload-mb", type=int, default=1024, help="largest accepted file in MB (default: 1024)")
+    w.add_argument("--env", help=".env file to load (default: ./.env if present)")
+    w.add_argument("--verbose", action="store_true", help="log every HTTP request")
+    w.set_defaults(fn=cmd_web)
 
     ps = sub.add_parser("presets", help="list presets and their plugins")
     ps.set_defaults(fn=cmd_presets)
