@@ -55,7 +55,8 @@ Scoring has two steps, so that the language model never sees the truth:
 2. **Comparison** (Python, no model): `numeric` within `abs X` or `rel X` of the truth; `time` as seconds,
    time of day (`HH:MM:SS`), date or ISO 8601, with tolerances in s, min, h or d; `label` by exact match after
    lower-casing and collapsing spaces (ordered lists element by element; booleans as true/false);
-   `insufficient` is correct when the answer is not definitive. Only a definitive value counts, except for items
+   `insufficient` is correct when the answer is not definitive. A run that ends with an empty answer scores 0 on
+   every item. Only a definitive value counts, except for items
    with `accept_conditional`, where any value of a conditional answer within tolerance counts.
 
 `score` writes `items.csv` with one row per (run, item): task, part, origin, category, split, model, preset,

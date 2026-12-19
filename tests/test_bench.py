@@ -239,6 +239,34 @@ def _rows():
     return rows
 
 
+def test_empty_answer_scores_zero_and_bad_replies_are_retried(tmp_path):
+    from types import SimpleNamespace as NS
+
+    from omni_agent.bench import score as S
+    tasks = tmp_path / "tasks"
+    (tasks / "T1").mkdir(parents=True)
+    items = [{"key": "a", "type": "numeric", "value": 3, "layer": "S"}, {"key": "b", "type": "insufficient", "layer": "M"}]
+    (tasks / "T1" / "truth.json").write_text(json.dumps({"items": items}))
+    (tasks / "T1" / "question.zh.md").write_text("Q")
+    (tasks / "T1" / "question.en.md").write_text("Q")
+    replies = ['{"error": "file_not_found"}', '{"items": {"a": {"value": 3, "definitive": true}, "b": {"definitive": false}}}']
+    calls = []
+
+    def create(**kw):
+        calls.append(kw)
+        return NS(choices=[NS(message=NS(content=replies[len(calls) - 1]))])
+
+    client = NS(chat=NS(completions=NS(create=create)))
+    for r, answer in ((1, " \n"), (2, "a = 3; b cannot be determined")):
+        d = tmp_path / "runs" / "T1" / f"omni_en_m_r{r}"
+        d.mkdir(parents=True)
+        (d / "meta.json").write_text(json.dumps({"task": "T1", "preset": "omni", "model": "m", "lang": "en", "run": r, "status": "ok"}))
+        (d / "answer.md").write_text(answer)
+    assert S.extract_all(tmp_path / "runs", tasks, client=client, parallel=1, log=lambda *_: None) == 1 and len(calls) == 2
+    rows = S.score_runs(tmp_path / "runs", tasks)
+    assert {(r["run"], r["key"]): r["score"] for r in rows} == {(1, "a"): 0.0, (1, "b"): 0.0, (2, "a"): 1.0, (2, "b"): 1.0}
+
+
 def test_summary_metrics():
     s = report.summary(_rows())
     assert s["support"] == pytest.approx(1.0)
