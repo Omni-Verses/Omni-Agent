@@ -4,10 +4,10 @@
 
 ### Harnessing Agents for Any Modality
 
-Hao Fei<sup>1,†</sup>, Mingyang Hao<sup>2</sup>, Tianjie Ju<sup>2</sup>, Bobo Li<sup>2</sup>, Shengqiong Wu<sup>1,*</sup>
+Hao Fei<sup>1,†</sup>, Mingyang Hao<sup>2</sup>, Tianjie Ju<sup>2</sup>, Bobo Li<sup>2</sup>, Shengqiong Wu<sup>1,&ast;</sup>
 
 <sup>1</sup>University of Oxford, <sup>2</sup>National University of Singapore<br>
-<sup>†</sup>Contact, <sup>*</sup>Corresponding author
+<sup>†</sup>Contact, <sup>&ast;</sup>Corresponding author
 
 [Project page](https://omni-verses.github.io/Omni-Agent) · Paper (coming soon) · [OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) · [User guide](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md)
 
@@ -153,18 +153,20 @@ Accuracy (%) on the 150 test tasks of OmniSense-Bench. The hard tier requires co
 
 <p align="center"><img src="https://raw.githubusercontent.com/Omni-Verses/Omni-Agent/main/docs/assets/backbones.png" width="100%" alt="Omni-Agent improves perception, hard-tier perception and answer accuracy on ten backbones"></p>
 
-| Backbone | Size (active) | Perception: native | tools-only | Omni-Agent | Hard perception: native | tools-only | Omni-Agent | Answers: native | tools-only | Omni-Agent |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-5.4-mini |  | 17.0 | 65.8 | **84.0** | 13.5 | 45.1 | **67.7** | 5.7 | 29.4 | **64.6** |
-| GPT-5.5 |  | 32.6 | 92.6 | **95.9** | 23.3 | 76.4 | **88.5** | 18.3 | 85.6 | **90.6** |
-| GPT-6.2-sol |  | 31.0 | **98.1** | **98.1** | 21.9 | 94.8 | **96.9** | 20.2 | 93.5 | **95.4** |
-| DeepSeek-V4.1-Flash | 552B (16B) | 28.7 | 91.0 | **92.6** | 17.7 | 71.9 | **82.3** | 14.3 | 77.4 | **83.4** |
-| Qwen3.5-122B-A10B | 122B (10B) | 21.1 | 68.0 | **75.0** | 12.5 | 53.1 | **62.5** | 7.7 | 37.4 | **50.8** |
-| GLM-4.6V | 106B (12B) | 15.6 | 39.0 | **46.3** | 6.2 | 34.4 | **39.6** | 6.7 | 16.0 | **18.0** |
-| Qwen4-35B-A3B | 35B (3B) | 20.7 | 75.5 | **78.6** | 15.3 | 62.2 | **71.2** | 9.9 | 53.0 | **57.0** |
-| Gemma-4-31B | 31B | 13.0 | 64.9 | **72.1** | 7.6 | 47.9 | **56.9** | 5.4 | 32.9 | **44.9** |
-| GLM-4.6V-Flash | 9B | 12.7 | 19.7 | **31.1** | 7.3 | 24.7 | **37.5** | 5.3 | 4.2 | **10.3** |
-| Qwen3.5-9B | 9B | 16.7 | 51.1 | **52.9** | 12.8 | 39.2 | **47.6** | 5.8 | 18.1 | **20.7** |
+Each cell gives native LLM / tools-only agent / Omni-Agent.
+
+| Backbone | Size (active) | Perception | Hard perception | Answers |
+|---|---|:---:|:---:|:---:|
+| GPT-5.4-mini |  | 17.0 / 65.8 / **84.0** | 13.5 / 45.1 / **67.7** | 5.7 / 29.4 / **64.6** |
+| GPT-5.5 |  | 32.6 / 92.6 / **95.9** | 23.3 / 76.4 / **88.5** | 18.3 / 85.6 / **90.6** |
+| GPT-6.2-sol |  | 31.0 / **98.1** / **98.1** | 21.9 / 94.8 / **96.9** | 20.2 / 93.5 / **95.4** |
+| DeepSeek-V4.1-Flash | 552B (16B) | 28.7 / 91.0 / **92.6** | 17.7 / 71.9 / **82.3** | 14.3 / 77.4 / **83.4** |
+| Qwen3.5-122B-A10B | 122B (10B) | 21.1 / 68.0 / **75.0** | 12.5 / 53.1 / **62.5** | 7.7 / 37.4 / **50.8** |
+| GLM-4.6V | 106B (12B) | 15.6 / 39.0 / **46.3** | 6.2 / 34.4 / **39.6** | 6.7 / 16.0 / **18.0** |
+| Qwen4-35B-A3B | 35B (3B) | 20.7 / 75.5 / **78.6** | 15.3 / 62.2 / **71.2** | 9.9 / 53.0 / **57.0** |
+| Gemma-4-31B | 31B | 13.0 / 64.9 / **72.1** | 7.6 / 47.9 / **56.9** | 5.4 / 32.9 / **44.9** |
+| GLM-4.6V-Flash | 9B | 12.7 / 19.7 / **31.1** | 7.3 / 24.7 / **37.5** | 5.3 / 4.2 / **10.3** |
+| Qwen3.5-9B | 9B | 16.7 / 51.1 / **52.9** | 12.8 / 39.2 / **47.6** | 5.8 / 18.1 / **20.7** |
 
 With GPT-6.2-sol, Omni-Agent reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points in hard-tier perception (96.9% against 84.4%), with 147k input tokens per task against 420k. With GPT-5.4-mini, the Mind comparison and judge use GPT-5.5 (`--set mind.aux_model=gpt-5.5`). Results by modality and system are on the [project page](https://omni-verses.github.io/Omni-Agent/#results).
 
