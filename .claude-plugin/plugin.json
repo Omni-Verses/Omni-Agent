@@ -1,6 +1,6 @@
 {
   "name": "omni-agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Sense tools for files of any modality (signals, sensor logs, audio, video, 3D, medical volumes, scientific formats, scanned documents): format cards, overview images, a series engine and perception experts, served by the omni-agent MCP server. Needs the Python package: pip install \"omni-agent-harness[perception,mcp]\" (the command is omni-agent).",
   "author": {
     "name": "Omni-Verses",

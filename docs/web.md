@@ -50,7 +50,7 @@ the agent will see.
 the cards given to the model, and each step: the tool calls with their arguments, the Python code and its
 output, and the images the agent looked at. Stop ends the turn after the current step.
 
-![A run in progress: a look view of the audio and the Python code of the next step](assets/usage_3_run.png)
+![A run in progress: the overview image attached by Sense and the Python code of the running step](assets/usage_3_run.png)
 
 **4. Read the answer and continue.** The answer is rendered below the steps, followed by the images the agent
 made or viewed in that turn. Follow-up questions go to the same conversation: the agent keeps the history,
@@ -59,7 +59,7 @@ lists the steps, tool calls, tokens (input / output) and time of its turn.
 
 ![A follow-up question in the same conversation](assets/usage_4_followup.png)
 
-![Dark theme: the step list of a run on an audio file](assets/web_dark.png)
+![Dark theme: the answer of a run on an audio file, with the plot the agent made](assets/web_dark.png)
 
 The same steps from a terminal:
 

@@ -419,10 +419,12 @@ function turnBlock(c, turn, idx, group) {
   const mind = idx === 0 && c.preset === "omni" && (c.mind || []).length ?
     `<div class="mind-row">${c.mind.map((m) => `<span class="chip">${esc(t("mind"))} · ${esc(m.name)} · ${esc(t("mind_" + m.status))}</span>`).join("")}</div>` : "";
   const stepsFold = stepHtml ? fold(key + ":steps", `${esc(t("steps"))} (${steps.length})`, stepHtml, status === "running") : "";
-  const body = answer ? `<div class="answer">${md(answer)}</div>` : status === "running" ? "" : `<div class="answer muted">${esc(t("no_answer"))}</div>`;
-  const err = turn.error ? `<div class="err-box">${esc(turn.error)}</div>` : "";
   const viewed = steps.flatMap((s) => s.calls.flatMap((x) => (x.result && x.result.images) || []));
-  const figs = [...new Set([...(turn.written || []), ...viewed])].slice(-4);
+  const allFigs = [...new Set([...(turn.written || []), ...viewed])];
+  const [answerHtml, inlined] = answerWithFigures(answer || "", allFigs);
+  const body = answer ? `<div class="answer">${answerHtml}</div>` : status === "running" ? "" : `<div class="answer muted">${esc(t("no_answer"))}</div>`;
+  const err = turn.error ? `<div class="err-box">${esc(turn.error)}</div>` : "";
+  const figs = allFigs.filter((u) => !inlined.has(u)).slice(-4);
   const figHtml = answer && figs.length ? `<div class="figs"><div class="lbl">${esc(t("figures"))}</div>${imgGrid(figs)}</div>` : "";
   const stopping = status === "running" && S.stopping ? `<div class="note-box">${esc(t("stopping"))}</div>` : "";
   return `<div class="turn">
@@ -431,6 +433,24 @@ function turnBlock(c, turn, idx, group) {
       <div class="card-head"><span class="who">Omni-Agent</span>${badge(status)}${mind}<span class="stats">${stats}</span></div>
       ${stopping}${ov}${ctx}${stepsFold}${err}${body}${figHtml}
     </div></div>`;
+}
+
+function fileName(u) {
+  const n = String(u).split(/[?#]/)[0].split("/").pop();
+  try { return decodeURIComponent(n); } catch (e) { return n; }
+}
+
+/* An answer may reference its plots as ![alt](sandbox:/work/plot.png): show the figure of this turn there. */
+function answerWithFigures(src, figs) {
+  const used = new Set();
+  const parts = src.split(/^[ \t]*!\[([^\]\n]*)\]\(([^)\n]+)\)[ \t]*$/m);
+  let html = md(parts[0]);
+  for (let i = 1; i < parts.length; i += 3) {
+    const u = figs.find((x) => fileName(x) === fileName(parts[i + 1].trim()));
+    if (u && !used.has(u)) { used.add(u); html += imgGrid([u], parts[i]); } else if (!u && parts[i]) html += md(parts[i]);
+    html += md(parts[i + 2]);
+  }
+  return [html, used];
 }
 
 function heroBlock() {

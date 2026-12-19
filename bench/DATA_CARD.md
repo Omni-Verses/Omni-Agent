@@ -127,6 +127,13 @@ research-only. [LICENSES.md](LICENSES.md) lists every source, its terms and the 
 holders who want a file credited differently or removed can open an issue at
 https://github.com/Omni-Verses/Omni-Agent/issues.
 
+## Authors and contact
+
+Hao Fei<sup>1</sup>, Mingyang Hao<sup>2</sup>, Tianjie Ju<sup>2</sup>, Bobo Li<sup>2</sup>, Shengqiong Wu<sup>1</sup><br>
+<sup>1</sup>University of Oxford, <sup>2</sup>National University of Singapore
+
+Contact: [Hao Fei](https://haofei.vip/), [haofei7419@gmail.com](mailto:haofei7419@gmail.com)
+
 ## Citation
 
 ```bibtex

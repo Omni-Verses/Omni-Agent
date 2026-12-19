@@ -365,7 +365,8 @@ class WebConversation:
             turn = {"question": question, "started": time.time(), "status": "running"}
             self.turns.append(turn)
             if not self.title:
-                self.title = question.splitlines()[0][:80]
+                first = question.splitlines()[0].strip()
+                self.title = first if len(first) <= 80 else first[:79].rstrip() + "…"
             idx = len(self.turns) - 1
         threading.Thread(target=self._run, args=(turn, idx, preset), daemon=True, name=f"web-turn-{self.id}").start()
         return idx

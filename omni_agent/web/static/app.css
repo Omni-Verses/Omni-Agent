@@ -1,45 +1,45 @@
 :root {
-  --bg: #f6f7f9;
+  --bg: #fdf9f2;
   --panel: #ffffff;
-  --panel-2: #f2f4f7;
-  --border: #e3e6eb;
-  --text: #1d2129;
-  --muted: #667085;
-  --accent: #2f4fd0;
-  --accent-2: #4361e8;
-  --accent-soft: #eef1fd;
+  --panel-2: #f8f0e4;
+  --border: #ebe0d1;
+  --text: #231517;
+  --muted: #7a6764;
+  --accent: #8a2d3b;
+  --accent-2: #a63a4a;
+  --accent-soft: #f7e9e2;
   --on-accent: #ffffff;
-  --ok: #18794e;
-  --ok-soft: #e7f6ee;
-  --warn: #9a6700;
-  --warn-soft: #fff6dd;
-  --err: #c4321c;
+  --ok: #23706b;
+  --ok-soft: #e4f1ef;
+  --warn: #94600c;
+  --warn-soft: #fbefd6;
+  --err: #bf2f1c;
   --err-soft: #fdecea;
-  --code: #f4f5f7;
-  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 16px rgba(16, 24, 40, .06);
+  --code: #f9f2e7;
+  --shadow: 0 1px 2px rgba(70, 30, 20, .05), 0 4px 16px rgba(70, 30, 20, .06);
   --radius: 12px;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0e1015;
-  --panel: #161920;
-  --panel-2: #1c2029;
-  --border: #2a2f3b;
-  --text: #e5e7eb;
-  --muted: #98a2b3;
-  --accent: #7d93ff;
-  --accent-2: #93a6ff;
-  --accent-soft: #1d2442;
-  --on-accent: #0b1020;
-  --ok: #4ac487;
-  --ok-soft: #12291f;
+  --bg: #171012;
+  --panel: #21171a;
+  --panel-2: #2b1f22;
+  --border: #3b2c2f;
+  --text: #f5ece4;
+  --muted: #b3a29a;
+  --accent: #eeb45c;
+  --accent-2: #f5c67c;
+  --accent-soft: #3a2620;
+  --on-accent: #2a1114;
+  --ok: #63c0b4;
+  --ok-soft: #16302d;
   --warn: #e3b341;
   --warn-soft: #2c2410;
   --err: #ff7b6b;
   --err-soft: #361a17;
-  --code: #1d212b;
+  --code: #1b1315;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
   color-scheme: dark;
 }
@@ -55,7 +55,7 @@ a { color: var(--accent); }
 /* sidebar */
 .sidebar { display: flex; flex-direction: column; gap: 10px; padding: 16px 12px 12px; background: var(--panel); border-right: 1px solid var(--border); min-height: 0; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px 8px; }
-.logo { width: 30px; height: 30px; border-radius: 8px; }
+.logo { width: 34px; height: 34px; border-radius: 50%; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-weight: 650; font-size: 16px; letter-spacing: -.01em; }
 .brand-ver { font-size: 12px; color: var(--muted); }
@@ -166,6 +166,8 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 12.5p
 .figs .lbl { padding: 0 18px; font-size: 12px; color: var(--muted); }
 .figs .img-grid { display: flex; flex-wrap: wrap; padding: 8px 18px 14px; }
 .figs .img-grid img { width: auto; max-width: 100%; height: auto; max-height: 240px; }
+.answer .img-grid { display: flex; flex-wrap: wrap; padding: 4px 0 8px; }
+.answer .img-grid img { width: auto; max-width: 100%; height: auto; max-height: 260px; }
 .answer > :first-child { margin-top: 0; }
 .answer > :last-child { margin-bottom: 0; }
 .answer table { border-collapse: collapse; margin: 8px 0; font-size: 14px; display: block; overflow-x: auto; }
@@ -218,7 +220,7 @@ details.fold > summary:hover { color: var(--text); }
 .drop-overlay { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 12%, transparent); border: 3px dashed var(--accent); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: var(--accent); z-index: 20; pointer-events: none; }
 
 /* modal, lightbox, toasts */
-.modal-back { position: fixed; inset: 0; background: rgba(10, 12, 18, .45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-back { position: fixed; inset: 0; background: rgba(30, 10, 14, .45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
 .modal { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); }
 .modal h2 { margin: 0 0 14px; font-size: 18px; }
 .field { display: flex; flex-direction: column; gap: 5px; margin: 12px 0 0; font-size: 13.5px; font-weight: 600; }
@@ -226,9 +228,9 @@ details.fold > summary:hover { color: var(--text); }
 .field-note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 .check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; }
 .modal-actions { display: flex; gap: 8px; margin-top: 20px; }
-.lightbox { position: fixed; inset: 0; background: rgba(5, 6, 10, .86); z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: zoom-out; padding: 24px; }
+.lightbox { position: fixed; inset: 0; background: rgba(18, 6, 10, .88); z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: zoom-out; padding: 24px; }
 .lightbox img { max-width: 100%; max-height: calc(100% - 40px); object-fit: contain; background: #fff; border-radius: 6px; }
-.lightbox-cap { color: #d0d5dd; font: 12.5px var(--mono); }
+.lightbox-cap { color: #dccdb8; font: 12.5px var(--mono); }
 .toasts { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 70; }
 .toast { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 14px; max-width: 360px; }
 .toast.err { border-left-color: var(--err); }

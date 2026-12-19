@@ -1,6 +1,7 @@
 /* Interactive figures: farm example, flow of modalities to forms, formats, architecture with its demos, Mind. */
 (function () {
   "use strict";
+  var SHORT = { B: "Instru&shy;ments", C: "Symbols, records", D: "Biology, medicine", E: "Social behavior", F: "Earth, transport" };
   var A = window.ATLAS, OA = window.OA, U = window.UI, D = "assets/demo/";
   var $ = function (id) { return document.getElementById(id); };
   var FAM = {}, FORM = {};
@@ -121,7 +122,7 @@
     var ALL = A.forms.map(function (f) { return f.id; });
     var OPS = [["Structure cards", ALL, "var(--cards)"], ["Python sandbox", ALL, "#a06c4a"], ["Signal engine", ["F2", "F3"], "var(--rose)"], ["Perception tools", ["F2", "F4", "F5", "F6", "F7", "F10"], "#d07a3a"], ["Perception experts", ["F2", "F4", "F5"], "var(--teal)"]];
     box.innerHTML = '<div class="fl sk" id="sk"><svg aria-hidden="true"></svg>' +
-      '<div class="col"><div class="hd">9 families</div>' + A.families.map(function (f) { return '<button type="button" class="nd fam" data-n="' + f.id + '" style="background:' + f.color + '"><img src="assets/modalities/' + REP[f.id] + '.webp" alt="" width="34" height="34">' + f.name + "<b>" + nf[f.id] + "</b></button>"; }).join("") + "</div>" +
+      '<div class="col"><div class="hd">9 families</div>' + A.families.map(function (f) { return '<button type="button" class="nd fam" data-n="' + f.id + '" style="background:' + f.color + '"><img src="assets/modalities/' + REP[f.id] + '.webp" alt="" width="34" height="34"><span class="lg">' + f.name + '</span><span class="sm">' + (SHORT[f.id] || f.name) + "</span><b>" + nf[f.id] + "</b></button>"; }).join("") + "</div>" +
       '<div class="col"><div class="hd">11 forms</div>' + A.forms.map(function (f) { return '<button type="button" class="nd form" data-n="' + f.id + '">' + glyph(f.id) + f.name + "<b>" + nm[f.id] + "</b></button>"; }).join("") + "</div>" +
       '<div class="col"><div class="hd">Sense operators</div><div class="ophd">' + OPS.map(function (o) { return '<span style="color:' + o[2] + '">' + o[0] + "</span>"; }).join("") + '</div><div class="ops">' +
       OPS.map(function (o, i) { return '<div class="op" data-o="' + i + '" style="color:' + o[2] + '"></div>'; }).join("") + "</div></div></div>" +
@@ -169,7 +170,7 @@
   /* 03b: modality -> form -> format */
   (function () {
     var box = $("levels"); if (!box) return;
-    var MOD = [["ecg", "D14", "ECG", "cardiac potential"], ["seis", "F02", "Seismogram", "ground motion"], ["vid", "A03", "Video", "visible light"], ["rad", "B07", "Weather radar", "precipitation echo"], ["nwb", "D24", "Neurophysiology", "neural activity"]];
+    var MOD = [["ecg", "D14", "ECG", "cardiac potential"], ["seis", "F02", "Seismogram", "ground motion"], ["vid", "A03", "Video", "visible light"], ["rad", "B07", "Weather radar", "precipitation echo"], ["nwb", "D24", "Neuro&shy;physiology", "neural activity"]];
     var FRM = ["F2", "F5", "F11"];
     var FMT = [["ecg", "F2", "WFDB 212", "39 33 A2 39 33 A2"], ["ecg", "F2", "EDF+", "30 20 20 20 20 20"], ["ecg", "F2", "CSV", "6C 65 61 64 5F 49"], ["seis", "F2", "miniSEED", "30 30 30 30 30 31"], ["vid", "F5", "MP4", "66 74 79 70 69 73"], ["rad", "F5", "NEXRAD L2", "41 52 32 56 30 30"], ["rad", "F5", "ODIM / HDF5", "89 48 44 46 0D 0A"], ["nwb", "F11", "NWB / HDF5", "89 48 44 46 0D 0A"]];
     var form = { ecg: "F2", seis: "F2", vid: "F5", rad: "F5", nwb: "F11" }, col = {};

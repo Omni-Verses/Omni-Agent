@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 (2026-12-19)
+
+- Web interface in the warm Omni palette with the Omni mark, in light and dark; plots that an answer
+  refers to appear at their place in the text; long conversation titles end with an ellipsis.
+- Self-hosted models: `listen` and `transcribe` can use their own endpoints (`audio_base_url`,
+  `transcribe_base_url` and key variables), for example a local vLLM server; `max_images` caps the images per
+  request; a run that exceeds the context window ends with the status `context_limit`.
+- `omni-agent bench`: several processes can share one output directory (one lock file per run); the
+  `claude_code_plugin` preset runs Claude Code with the Omni-Agent plugin; `OMNI_AGENT_NATIVE_TIMEOUT_S` sets the
+  timeout of native requests; an empty answer scores 0 on every item, and extractor replies without items are
+  retried.
+- New project page: a 3D wall of modalities to drag, an explorable atlas, and figures and result charts drawn in
+  the browser. README and screenshots updated.
+
 ## 0.2.0 (2026-12-18)
 
 First release on PyPI, as `omni-agent-harness` (the command stays `omni-agent`, the import `omni_agent`).

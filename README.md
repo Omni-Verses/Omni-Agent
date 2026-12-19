@@ -2,7 +2,6 @@
 
 # Omni-Agent: Harnessing Agents for Any Modality
 
-
 [Project page](https://omni-verses.github.io/Omni-Agent) · Paper (coming soon) · [OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) · [User guide](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md)
 
 [![PyPI](https://img.shields.io/pypi/v/omni-agent-harness?color=8A2D3B)](https://pypi.org/project/omni-agent-harness/) ![python](https://img.shields.io/badge/python-3.10%2B-B04448) [![docker](https://img.shields.io/badge/docker-ghcr.io%2Fomni--verses%2Fomni--agent-8A2D3B)](https://github.com/Omni-Verses/Omni-Agent/pkgs/container/omni-agent) [![dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-OmniSense--Bench-E5A548)](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) ![license](https://img.shields.io/badge/license-MIT-2F7F7A)
@@ -210,6 +209,13 @@ ruff check .
 ```
 
 See [CONTRIBUTING.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/CONTRIBUTING.md).
+
+## Authors and contact
+
+Hao Fei<sup>1</sup>, Mingyang Hao<sup>2</sup>, Tianjie Ju<sup>2</sup>, Bobo Li<sup>2</sup>, Shengqiong Wu<sup>1</sup><br>
+<sup>1</sup>University of Oxford, <sup>2</sup>National University of Singapore
+
+Contact: [Hao Fei](https://haofei.vip/), [haofei7419@gmail.com](mailto:haofei7419@gmail.com)
 
 ## Citation
 
