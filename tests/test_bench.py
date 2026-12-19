@@ -294,6 +294,56 @@ def test_runner_helpers():
     assert run_tag("omni", "zh", "gpt-5.5", 2) == "omni_zh_gpt-5.5_r2"
 
 
+def test_runs_shared_by_processes_over_one_output_dir(tmp_path, monkeypatch):
+    import json as _json
+    import threading
+    import time as _time
+
+    from omni_agent.bench import runner as R
+    from omni_agent.bench.tasks import Task
+
+    tasks = []
+    for k in range(6):
+        d = tmp_path / "tasks" / f"T{k}"
+        (d / "inputs").mkdir(parents=True)
+        (d / "inputs" / "a.txt").write_text("x")
+        tasks.append(Task(f"T{k}", d))
+    calls, mu = [], threading.Lock()
+
+    def fake(task, preset, model, i, out, lang="zh", **kw):
+        with mu:
+            calls.append((task.id, i))
+        _time.sleep(0.05)
+        dst = out / task.id / run_tag(preset, lang, model, i)
+        dst.mkdir(parents=True, exist_ok=True)
+        meta = {"task": task.id, "run": i, "status": "ok"}
+        (dst / "meta.json").write_text(_json.dumps(meta))
+        return meta
+
+    monkeypatch.setattr(R, "run_agent_task", fake)
+    out = tmp_path / "out"
+    results = []
+    threads = [threading.Thread(target=lambda: results.append(R.run_all(tasks, "omni", "m", 2, out, parallel=3,
+                                                                       log=lambda *_: None))) for _ in range(3)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    assert sorted(calls) == sorted({(t.id, i) for t in tasks for i in (1, 2)})
+    assert sum(len(r) for r in results) == 12 and not list(out.rglob(".*.lock"))
+
+
+def test_claim_takes_over_stale_lock(tmp_path):
+    import socket
+
+    from omni_agent.bench.runner import claim
+    dst = tmp_path / "T1" / "omni_zh_m_r1"
+    lock = claim(dst)
+    assert lock is not None and claim(dst) is None
+    lock.write_text(f"{socket.gethostname()} 999999999")
+    assert claim(dst) == lock
+
+
 def test_cli_list(capsys):
     assert main(["bench", "list", "--split", "dev", "--part", "hard"]) == 0
     out = capsys.readouterr().out.strip().splitlines()

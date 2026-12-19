@@ -61,7 +61,9 @@ Scoring has two steps, so that the language model never sees the truth:
 `score` writes `items.csv` with one row per (run, item): task, part, origin, category, split, model, preset,
 lang, run, key, type, layer, sub, difficulty, score, definitive, cannot_open, value, status, steps, tool calls
 and tokens (`tok_in_all` adds the replicas and the adjudicator). Runs with status `infra_fail` are not scored;
-rerunning `bench run` with the same output directory retries them.
+rerunning `bench run` with the same output directory retries them. Several `bench run` processes can share one output directory on one
+machine, for example one per model server (`--set llm.base_url=...`): each run is taken with a lock file next to
+its directory, so no run is done twice.
 
 ## Running
 

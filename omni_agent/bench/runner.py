@@ -11,8 +11,10 @@ import concurrent.futures as cf
 import json
 import os
 import shutil
+import socket
 import subprocess
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -40,6 +42,44 @@ def run_tag(preset: str, lang: str, model: str, i: int) -> str:
 def is_done(dst: Path) -> bool:
     m = dst / "meta.json"
     return m.is_file() and json.loads(m.read_text(encoding="utf-8")).get("status") != "infra_fail"
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def claim(dst: Path) -> Path | None:
+    """Lock file for run ``dst`` (``.<tag>.lock`` next to it), so that several bench processes over one output
+    directory, e.g. one per model server, share the jobs. Returns the lock, or None if a live process on this host
+    holds it; a lock left by a process that no longer runs is taken over."""
+    lock = dst.parent / f".{dst.name}.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    host = socket.gethostname()
+    tmp = lock.with_name(f"{lock.name}.{os.getpid()}.{threading.get_ident()}")
+    tmp.write_text(f"{host} {os.getpid()}", encoding="utf-8")
+    try:
+        for _ in range(2):
+            try:
+                os.link(tmp, lock)  # atomic: fails if the lock exists
+                return lock
+            except FileExistsError:
+                try:
+                    h, pid = lock.read_text(encoding="utf-8").split()
+                    stale = h == host and not _alive(int(pid))
+                except (OSError, ValueError):
+                    stale = False
+                if not stale:
+                    return None
+                lock.unlink(missing_ok=True)
+        return None
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def _write_meta(dst: Path, meta: dict) -> None:
@@ -212,7 +252,9 @@ def run_all(tasks: list[Task], preset: str, model: str, runs: int, out: str | Pa
             parallel: int = 4, log=print, **kw) -> list[dict]:
     """Run ``runs`` repetitions of every task (missing or failed runs only). ``preset`` is an Omni-Agent preset,
     ``native`` (the native baseline), ``claude_code`` (Claude Code CLI) or ``claude_code_plugin`` (Claude Code CLI
-    with the Omni-Agent plugin); keyword arguments go to the runner."""
+    with the Omni-Agent plugin); keyword arguments go to the runner. Several processes can run over the same
+    ``out`` on one machine (e.g. one per model server): each run is taken with a lock file and skipped if it was
+    finished or taken meanwhile."""
     out = Path(out)
     missing = [t for t in tasks if not t.inputs.is_dir() or not any(t.inputs.iterdir())]
     if missing:
@@ -226,12 +268,21 @@ def run_all(tasks: list[Task], preset: str, model: str, runs: int, out: str | Pa
 
     def one(job):
         t, i = job
-        if preset == "native":
-            return run_native_task(t, model, i, out, lang)
-        if cc:
-            from .claude_code import run_claude_task
-            return run_claude_task(t, i, out, lang, model=model, plugin=preset == "claude_code_plugin", **kw)
-        return run_agent_task(t, preset, model, i, out, lang, **kw)
+        dst = out / t.id / run_tag(preset, lang, tag_model, i)
+        lock = None if is_done(dst) else claim(dst)
+        if lock is None:
+            return None  # finished or taken by another bench process over the same output directory
+        try:
+            if is_done(dst):
+                return None
+            if preset == "native":
+                return run_native_task(t, model, i, out, lang)
+            if cc:
+                from .claude_code import run_claude_task
+                return run_claude_task(t, i, out, lang, model=model, plugin=preset == "claude_code_plugin", **kw)
+            return run_agent_task(t, preset, model, i, out, lang, **kw)
+        finally:
+            lock.unlink(missing_ok=True)
 
     with cf.ThreadPoolExecutor(max(1, parallel)) as ex:
         futs = {ex.submit(one, j): j for j in jobs}
@@ -239,6 +290,8 @@ def run_all(tasks: list[Task], preset: str, model: str, runs: int, out: str | Pa
             t, i = futs[f]
             try:
                 m = f.result()
+                if m is None:
+                    continue
                 done.append(m)
                 log(f"{t.id} r{i} {m['status']} steps={m.get('steps')} tokens_in={m.get('tokens_in')}")
             except Exception as e:  # noqa: BLE001
