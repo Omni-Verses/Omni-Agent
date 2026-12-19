@@ -1,13 +1,7 @@
 <div align="center">
 
-# Omni-Agent
+# Omni-Agent: Harnessing Agents for Any Modality
 
-### Harnessing Agents for Any Modality
-
-Hao Fei<sup>1,†</sup>, Mingyang Hao<sup>2</sup>, Tianjie Ju<sup>2</sup>, Bobo Li<sup>2</sup>, Shengqiong Wu<sup>1,&ast;</sup>
-
-<sup>1</sup>University of Oxford, <sup>2</sup>National University of Singapore<br>
-<sup>†</sup>Contact, <sup>&ast;</sup>Corresponding author
 
 [Project page](https://omni-verses.github.io/Omni-Agent) · Paper (coming soon) · [OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) · [User guide](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md)
 
