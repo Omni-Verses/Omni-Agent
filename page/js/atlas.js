@@ -7,27 +7,12 @@
   var FAM = {}, FORM = {};
   A.families.forEach(function (f) { FAM[f.id] = f; });
   A.forms.forEach(function (f) { FORM[f.id] = f; });
-  var ICON = { A: "fam_senses", B: "fam_instrument", C: "fam_symbolic", D: "fam_biomed", E: "fam_social", F: "fam_earth",
-               G: "fam_motion", H: "fam_astro", I: "fam_materials" };
   var REPO = "https://github.com/Omni-Verses/Omni-Agent/tree/main/bench/tasks/";
 
   var INFO = {
-    family: { title: "Family", crit: "Families group the atlas by the nature of the signal, from human senses and instruments to biomedicine, earth observation, motion, astronomy and materials." },
-    form: { title: "Data form", crit: "The form states the axis structure of the data. Forms are a closed set of eleven, and the operators of Sense are attached to them." },
-    origin: { crit: "Can humans sense the information directly, does it need an instrument, or is it a record built by rules?",
-      req: "Instrument values carry physical units and need unit and plausibility checks; symbolic data are parsed and queried; human-perceivable data can be shown or played to the model." },
-    commonness: { crit: "How mature is the ecosystem of the main delivery format?",
-      req: "Common formats have generic readers; professional formats need a dedicated reader and its metadata; long-tail formats need a reader written at run time and checked against the data." },
-    media: { crit: "Can generic players and viewers display the content?",
-      req: "Only multimedia reaches a native omni-modal model directly; the rest must be converted or measured by tools." },
-    time: { crit: "Does the data unfold in time, and is the sampling regular?",
-      req: "Regular series need windows, spectra and resampling; events need alignment by timestamp and aggregation." },
-    order: { crit: "Is there a total order over the elements?",
-      req: "Coarse-to-fine access by intervals, by regions and resolution levels, or by subsets and queries." },
-    structure: { crit: "Can fields be queried and computed on without interpretation?",
-      req: "Structured data are computed on; unstructured data are rendered and inspected or passed to an expert; semi-structured data are parsed before computing." },
-    discipline: { crit: "Which discipline produces and interprets the data?",
-      req: "Domain conventions, such as units, reference frames and plausible ranges, decide whether a reading is sensible." }
+    family: { title: "Family", crit: "nature of the signal" }, form: { title: "Data form", crit: "axis structure" }, origin: { crit: "sensed, measured or defined by rules" },
+    commonness: { crit: "ecosystem of the main format" }, media: { crit: "generic players can show it" }, time: { crit: "unfolds in time, regular or not" },
+    order: { crit: "total order over the elements" }, structure: { crit: "fields can be queried directly" }, discipline: { crit: "who produces and reads it" }
   };
   var COLOR_KEYS = ["family", "form", "origin", "commonness", "media", "time", "order", "structure", "discipline"];
   var SHORT = { family: "Family", form: "Form", origin: "Origin", commonness: "Maturity", media: "Media", time: "Time",
@@ -144,20 +129,19 @@
       return '<button type="button" class="chip" aria-pressed="' + on + '" data-c="' + esc(g.join("|")) + '"><span class="sw" style="background:' +
         P.color[g[0]] + '"></span>' + esc(label) + ' <span class="ct">' + n + "</span></button>";
     }).join("");
-    legendEl.innerHTML = '<div class="crit"><b>' + esc(title) + ".</b> " + esc(info.crit || "") + "</div>" +
+    legendEl.innerHTML = '<div class="crit"><b>' + esc(title) + "</b> · " + esc(info.crit || "") + "</div>" +
       '<div class="dist" aria-hidden="true">' + dist + "</div>" +
-      '<div class="chips' + (state.cats.size ? " filtering" : "") + '">' + chips + "</div>" +
-      (info.req ? '<div class="req"><b>What it asks of an agent:</b> ' + esc(info.req) + "</div>" : "");
+      '<div class="chips' + (state.cats.size ? " filtering" : "") + '">' + chips + "</div>";
   }
 
   function groups() {
     if (state.group === "family") {
       return A.families.map(function (f) {
-        return { key: f.id, title: f.name, icon: ICON[f.id], sw: f.color, mods: A.mods.filter(function (m) { return m.fam === f.id; }) };
+        return { key: f.id, title: f.name, sw: f.color, mods: A.mods.filter(function (m) { return m.fam === f.id; }) };
       });
     }
     var gs = A.forms.map(function (f) {
-      return { key: f.id, title: f.id + " " + f.name, sw: null, mods: A.mods.filter(function (m) { return m.form === f.id && !m.oos; }) };
+      return { key: f.id, title: f.name, sw: null, glyph: f.id, mods: A.mods.filter(function (m) { return m.form === f.id && !m.oos; }) };
     });
     var oos = A.mods.filter(function (m) { return m.oos; });
     if (oos.length) gs.push({ key: "-", title: "Out of scope (output)", sw: null, mods: oos });
@@ -167,10 +151,8 @@
   function renderGrid(P) {
     var shown = 0, shownBench = 0;
     gridEl.innerHTML = groups().map(function (g) {
-      var nb = g.mods.filter(function (m) { return m.bench; }).length;
-      var head = '<h4>' + (g.icon ? '<img src="assets/icons/' + g.icon + '.webp" alt="" width="22" height="22">' : "") +
-        (g.sw ? '<span class="gsw" style="background:' + g.sw + '"></span>' : "") + esc(g.title) +
-        ' <span class="cnt">' + g.mods.length + " · " + nb + " in the evaluation</span></h4>";
+      var head = '<h4>' + (g.glyph && window.UI && window.UI.glyph ? window.UI.glyph(g.glyph) : "") + (g.sw ? '<span class="gsw" style="background:' + g.sw + '"></span>' : "") + esc(g.title) +
+        ' <span class="cnt">' + g.mods.length + "</span></h4>";
       var tiles = g.mods.map(function (m) {
         var ok = matches(m);
         if (ok) { shown++; if (m.bench) shownBench++; }
@@ -180,11 +162,11 @@
         return '<button type="button" class="tile' + (m.bench ? " on" : "") + (ok ? "" : " dim") + (m.oos ? " oos" : "") +
           '" data-id="' + m.id + '" aria-pressed="' + (state.sel === m.id) + '" style="--col:' + c + ";--tint:" + tint + '" title="' + esc(m.name) +
           '"><img class="th" src="assets/modalities/' + m.id + '.webp" alt="" width="320" height="320" loading="lazy"><span class="nm">' + esc(m.name) + '</span><span class="meta"><span class="cov" aria-hidden="true"></span>' + esc(tag) +
-          (m.mm ? '<span class="mm" title="multimedia">MM</span>' : "") + '<span class="sr">' + (m.bench ? ", exercised by OmniSense-Bench" : ", not yet in OmniSense-Bench") + "</span></span></button>";
+          (m.mm ? '<span class="mm" title="multimedia">MM</span>' : "") + '<span class="sr">' + (m.bench ? ", in the benchmark" : "") + "</span></span></button>";
       }).join("");
       return '<div class="group"><div>' + head + '</div><div class="tiles">' + tiles + "</div></div>";
     }).join("");
-    countEl.textContent = "Showing " + shown + " of " + A.mods.length + " · " + shownBench + " exercised by OmniSense-Bench";
+    countEl.textContent = shown + " of " + A.mods.length + " shown · " + shownBench + " in the benchmark";
   }
 
   function renderDetail() {
@@ -192,15 +174,9 @@
     var m = id && A.mods.filter(function (x) { return x.id === id; })[0];
     if (!m) {
       var nb = A.mods.filter(function (x) { return x.bench; }).length;
-      var nt = A.mods.filter(function (x) { return x.test; }).length;
       var nm = A.mods.filter(function (x) { return x.mm; }).length;
-      detailEl.innerHTML = '<div class="det-id">ATLAS</div><div class="det-name">126 modalities</div>' +
-        '<p class="det-empty">Select a tile to see its form, typical formats, its category in each of the seven facets, and the evaluation tasks that exercise it.</p>' +
-        '<div class="det-block"><div class="lbl">Coverage</div><div class="val">' + nb + " exercised by OmniSense-Bench (" + nt + " in the test split)<br>" +
-        nm + " multimedia, " + (A.mods.length - nm) + " beyond multimedia</div></div>" +
-        '<div class="det-block"><div class="lbl">Families</div><div class="val">' + A.families.map(function (f) {
-          return '<span class="det-fam" style="margin-right:10px"><span class="sw" style="background:' + f.color + '"></span>' + esc(f.name) + "</span>";
-        }).join("<br>") + "</div></div>";
+detailEl.innerHTML = '<div class="det-id">ATLAS</div><div class="det-name">126 modalities</div><div class="det-block"><div class="val">' + nb + " in the benchmark<br>" + nm + " are native LLM input</div></div>" +
+        '<div class="det-block"><div class="val">' + A.families.map(function (f) { return '<span class="det-fam"><span class="sw" style="background:' + f.color + '"></span>' + esc(f.name) + "</span>"; }).join("<br>") + "</div></div>";
       return;
     }
     var fam = FAM[m.fam];
@@ -208,13 +184,13 @@
       return "<dt>" + esc(A.views[k].title) + "</dt><dd>" + esc(m.v[k]) + "</dd>";
     }).join("");
     var bench;
-    if (m.oos) bench = '<div class="det-bench">Kept as one entry and marked out of scope: the agent only reads, while recorded trajectories and control logs remain in scope.</div>';
+    if (m.oos) bench = '<div class="det-bench">Output modality, out of scope</div>';
     else if (m.bench) {
       var shown = m.tasks.slice(0, 14);
-      bench = '<div class="det-bench yes">Exercised by <b>' + m.bench + "</b> task" + (m.bench > 1 ? "s" : "") + " (" + m.test + " in the test split)." +
+      bench = '<div class="det-bench yes"><b>' + m.bench + "</b> task" + (m.bench > 1 ? "s" : "") + ", " + m.test + " in the test split" +
         '<div class="tasks">' + shown.map(function (t) { return '<a href="' + REPO + t + '">' + t + "</a>"; }).join("") +
         (m.tasks.length > shown.length ? '<span class="muted" style="font-size:12px">+' + (m.tasks.length - shown.length) + " more</span>" : "") + "</div></div>";
-    } else bench = '<div class="det-bench">Not yet exercised by OmniSense-Bench.</div>';
+    } else bench = '<div class="det-bench">No task yet</div>';
     detailEl.innerHTML = (state.sel === m.id ? '<button type="button" class="det-close" aria-label="Close details">&#215;</button>' : "") +
       '<div class="det-id">' + m.id + (m.mm ? " · MULTIMEDIA" : "") + '</div><img class="det-img" src="assets/modalities/' + m.id + '.webp" alt="Typical view of ' + esc(m.name) + '" width="320" height="320"><div class="det-name">' + esc(m.name) + "</div>" +
       '<span class="det-fam"><span class="sw" style="background:' + fam.color + '"></span>' + esc(fam.name) + "</span>" +
@@ -251,6 +227,12 @@
     var t = e.target.closest(".tile"); if (t) { state.hover = t.getAttribute("data-id"); renderDetail(); }
   });
   if (canHover) gridEl.addEventListener("focusout", function () { state.hover = null; renderDetail(); });
+
+  document.addEventListener("atlas:select", function (e) {
+    state.sel = e.detail; state.hover = null; state.cats.clear(); state.q = search.value = ""; ["bench", "mm", "nonmm"].forEach(function (k) { state[k] = document.getElementById("ctl-" + k).checked = false; });
+    render(); syncSel(); root.scrollIntoView({ block: "start" });
+    var t = gridEl.querySelector('.tile[data-id="' + e.detail + '"]'); if (t) gridEl.scrollTop = t.offsetTop - gridEl.offsetTop - 120;
+  });
 
   function render() {
     var P = palette(state.color);
