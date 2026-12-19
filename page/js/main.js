@@ -124,29 +124,47 @@
     rev.forEach(function (el) { io.observe(el); });
   } else { rev.forEach(function (el) { el.classList.add("in"); }); }
 
-  /* results table (numbers as in the README) */
+  /* results table: Table 4 and the full open-weight table of the paper; columns Native, Tools, Sense, Sense+Mind */
   var RES = [
-    { cls: "r-native", name: "Native LLM", sub: "no tools", all: [17.0, 32.6, 31.0], hard: [13.5, 23.3, 21.9] },
-    { cls: "r-tools", name: "Tools-only agent", sub: "--preset tools", all: [65.8, 92.6, 98.1], hard: [45.1, 76.4, 94.8] },
-    { cls: "r-sense", name: "Omni-Agent, Sense", sub: "--preset sense", all: [67.0, 94.9, 98.1], hard: [49.0, 85.1, 96.2] },
-    { cls: "r-omni", name: "Omni-Agent, Sense+Mind", sub: "--preset omni", all: [84.0, 95.9, 98.1], hard: [67.7, 88.5, 96.9] }
+    {"name": "GPT-5.4-mini", "size": "", "all": [17.0, 65.8, 67.0, 84.0], "hard": [13.5, 45.1, 49.0, 67.7], "ans": [5.7, 29.4, 33.5, 64.6], "hans": [5.2, 15.6, 24.0, 58.3]},
+    {"name": "GPT-5.5", "size": "", "all": [32.6, 92.6, 94.9, 95.9], "hard": [23.3, 76.4, 85.1, 88.5], "ans": [18.3, 85.6, 89.4, 90.6], "hans": [18.8, 66.7, 85.4, 87.5]},
+    {"name": "GPT-6.2-sol", "size": "", "all": [31.0, 98.1, 98.1, 98.1], "hard": [21.9, 94.8, 96.2, 96.9], "ans": [20.2, 93.5, 94.9, 95.4], "hans": [14.6, 87.5, 94.8, 94.8]},
+    {"name": "DeepSeek-V4.1-Flash", "size": "552B (16B)", "all": [28.7, 91.0, 92.8, 92.6], "hard": [17.7, 71.9, 79.2, 82.3], "ans": [14.3, 77.4, 84.1, 83.4], "hans": [6.2, 53.1, 71.9, 78.1]},
+    {"name": "Qwen3.5-122B-A10B", "size": "122B (10B)", "all": [21.1, 68.0, 69.2, 75.0], "hard": [12.5, 53.1, 55.2, 62.5], "ans": [7.7, 37.4, 40.1, 50.8], "hans": [6.2, 28.1, 28.1, 46.9]},
+    {"name": "GLM-4.6V", "size": "106B (12B)", "all": [15.6, 39.0, 41.6, 46.3], "hard": [6.2, 34.4, 31.2, 39.6], "ans": [6.7, 16.0, 11.8, 18.0], "hans": [6.2, 3.1, 9.4, 18.8]},
+    {"name": "Qwen4-35B-A3B", "size": "35B (3B)", "all": [20.7, 75.5, 77.8, 78.6], "hard": [15.3, 62.2, 66.3, 71.2], "ans": [9.9, 53.0, 50.2, 57.0], "hans": [5.2, 54.2, 49.0, 50.0]},
+    {"name": "Gemma-4-31B", "size": "31B", "all": [13.0, 64.9, 69.1, 72.1], "hard": [7.6, 47.9, 55.2, 56.9], "ans": [5.4, 32.9, 38.1, 44.9], "hans": [7.3, 24.0, 32.3, 35.4]},
+    {"name": "GLM-4.6V-Flash", "size": "9B", "all": [12.7, 19.7, 31.0, 31.1], "hard": [7.3, 24.7, 37.5, 37.5], "ans": [5.3, 4.2, 7.7, 10.3], "hans": [2.1, 3.1, 10.4, 9.4]},
+    {"name": "Qwen3.5-9B", "size": "9B", "all": [16.7, 51.1, 50.7, 52.9], "hard": [12.8, 39.2, 43.7, 47.6], "ans": [5.8, 18.1, 18.9, 20.7], "hans": [7.3, 11.5, 11.5, 17.7]}
   ];
+  var METRIC = {
+    hard: ["Perception, hard tier", "Omni-Agent raises hard-tier perception on every backbone, by 10.1 points on average."],
+    all: ["Perception, all tasks", "Overall perception rises by 6.1 points on average, and GPT-6.2-sol reaches 98.1%."],
+    hans: ["Answers, hard tier", "Hard-tier answer accuracy rises by 15.0 points on average; with GPT-5.4-mini it rises from 15.6% to 58.3%."],
+    ans: ["Answers, all tasks", "Overall answer accuracy rises on every backbone, by 8.8 points on average."]
+  };
   var tbody = document.querySelector("#res-table tbody");
-  var resTitle = document.getElementById("res-title");
+  var resTitle = document.getElementById("res-title"), resNote = document.getElementById("res-note");
   function renderRes(key) {
     if (!tbody) return;
-    var best = [0, 1, 2].map(function (j) { return Math.max.apply(null, RES.map(function (r) { return r[key][j]; })); });
-    tbody.innerHTML = RES.map(function (r) {
-      return '<tr class="' + r.cls + '"><td class="sys">' + r.name + "<small>" + r.sub + "</small></td>" +
-        r[key].map(function (v, j) {
-          return '<td><div class="cell' + (v === best[j] ? " best" : "") + '"><span class="num">' + v.toFixed(1) +
-            '</span><div class="bar" aria-hidden="true"><i style="width:0%" data-w="' + v + '"></i></div></div></td>';
-        }).join("") + "</tr>";
-    }).join("");
-    requestAnimationFrame(function () {
-      tbody.querySelectorAll(".bar i").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; });
+    var html = "";
+    RES.forEach(function (b, n) {
+      if (n === 0 || n === 3) html += '<tr class="grp"><td colspan="8">' + (n ? "Open-weight backbones" : "GPT backbones") + "</td></tr>";
+      var v = b[key], best = Math.max.apply(null, v), gain = v[3] - v[1];
+      html += '<tr><td class="sys">' + b.name + (b.size ? "<small>" + b.size + "</small>" : "") + '</td><td class="size">' + (b.size || "") + "</td>" + v.map(function (x, j) {
+        return '<td class="num' + (j === 3 ? " omni" : "") + (x === best ? " best" : "") + '">' + x.toFixed(1) + "</td>";
+      }).join("") + '<td class="bars"><div class="track" aria-hidden="true"><i class="t" data-w="' + v[1] + '"></i><i class="g" data-l="' + v[1] +
+        '" data-w="' + Math.max(gain, 0) + '"></i></div></td><td class="gain">' + (gain > 0.04 ? "+" : "") + gain.toFixed(1) + "</td></tr>";
     });
-    if (resTitle) resTitle.textContent = key === "all" ? "Perception accuracy, all 150 test tasks" : "Perception accuracy, hard tier (32 test tasks)";
+    tbody.innerHTML = html;
+    requestAnimationFrame(function () {
+      tbody.querySelectorAll(".track i").forEach(function (i) {
+        i.style.width = i.getAttribute("data-w") + "%";
+        if (i.hasAttribute("data-l")) i.style.left = i.getAttribute("data-l") + "%";
+      });
+    });
+    if (resTitle) resTitle.textContent = METRIC[key][0];
+    if (resNote) resNote.textContent = METRIC[key][1];
   }
   var resBtns = document.querySelectorAll("#res-toggle button");
   resBtns.forEach(function (b) {
@@ -155,7 +173,7 @@
       renderRes(b.getAttribute("data-v"));
     });
   });
-  renderRes("all");
+  renderRes("hard");
 
   /* hero ribbons: one signal shape per atlas family */
   var svg = document.getElementById("ribbons");
@@ -164,7 +182,7 @@
     if (!svg) return;
     var W = 1400, H = 520, N = 420, lanes = 9;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var cols = ["#2a6fdb", "#0f9d8a", "#7b61c9", "#d94f70", "#e08a2e", "#3d9a4a", "#8c6d46", "#1f3f7a", "#5f7385"];
+    var cols = ["#C8862B", "#2F7F7A", "#6E5591", "#A63A44", "#D46A3C", "#5F8A45", "#8A5A3C", "#3A4A78", "#66717C"];
     var r = rng(7);
     var gen = [
       function (x) { var env = 0.35 + 0.65 * Math.abs(Math.sin(x * 9.0)); return env * (r() * 2 - 1); },                     // audio

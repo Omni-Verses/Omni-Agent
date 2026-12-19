@@ -131,8 +131,8 @@ https://github.com/Omni-Verses/Omni-Agent/issues.
 
 ```bibtex
 @article{omniagent2026,
-  title   = {Omni-Agent: Scaling LLM Agents to Any Modality},
-  author  = {Wu, Shengqiong and Hao, Mingyang and Fei, Hao},
+  title   = {Omni-Agent: Harnessing Agents for Any Modality},
+  author  = {Fei, Hao and Hao, Mingyang and Ju, Tianjie and Li, Bobo and Wu, Shengqiong},
   journal = {arXiv preprint},
   year    = {2026}
 }

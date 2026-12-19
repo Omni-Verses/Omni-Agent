@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omni-Agent: Scaling LLM Agents to Any Modality</title>
-<meta name="description" content="Omni-Agent is an open-source agent harness that lets any OpenAI-compatible LLM open and perceive files of any modality (Sense) and cross-check its answers on the files (Mind). With OmniSense-Bench, 238 any-modality tasks.">
+<title>Omni-Agent: Harnessing Agents for Any Modality</title>
+<meta name="description" content="Omni-Agent is an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. Sense reads files of any modality; Mind verifies the answer on the files.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Omni-Agent: Scaling LLM Agents to Any Modality">
-<meta property="og:description" content="Sense and Mind for any OpenAI-compatible LLM: structure cards, a signal engine, look and listen tools, perception experts and a cross-check on the files. 126-modality atlas and OmniSense-Bench.">
+<meta property="og:title" content="Omni-Agent: Harnessing Agents for Any Modality">
+<meta property="og:description" content="126 modalities, one agent. An open-source harness that lets any LLM perceive, understand and reason over arbitrary modalities without training.">
 <meta property="og:url" content="https://omni-verses.github.io/Omni-Agent/">
 <meta property="og:image" content="https://omni-verses.github.io/Omni-Agent/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
@@ -23,7 +25,7 @@
 <header class="nav" id="top-nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Omni-Agent home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="5"><path d="M16.34 4.51A11.5 11.5 0 0 1 21.70 6.01" stroke="#2a6fdb"/><path d="M22.29 6.37A11.5 11.5 0 0 1 25.84 21.95" stroke="#0f9d8a"/><path d="M25.47 22.53A11.5 11.5 0 0 1 16.34 27.49" stroke="#7b61c9"/><path d="M15.66 27.49A11.5 11.5 0 0 1 4.51 15.48" stroke="#d94f70"/><path d="M4.56 14.80A11.5 11.5 0 0 1 4.84 13.22" stroke="#e08a2e"/><path d="M5.03 12.55A11.5 11.5 0 0 1 7.53 8.22" stroke="#3d9a4a"/><path d="M8.01 7.73A11.5 11.5 0 0 1 9.71 6.37" stroke="#8c6d46"/><path d="M10.30 6.01A11.5 11.5 0 0 1 13.38 4.80" stroke="#1f3f7a"/><path d="M14.06 4.66A11.5 11.5 0 0 1 15.66 4.51" stroke="#5f7385"/></g><circle cx="16" cy="16" r="4.3" fill="currentColor"/></svg>
+      <img src="assets/logo.svg" width="30" height="30" alt="">
       Omni-Agent
     </a>
     <nav class="nav-links" aria-label="Sections">
@@ -32,7 +34,7 @@
       <a href="#atlas">Atlas</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
-      <a href="#bench">Benchmark</a>
+      <a href="#bench">Evaluation data</a>
       <a href="#cite">Cite</a>
     </nav>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -47,23 +49,25 @@
 <section class="hero" aria-labelledby="title">
   <div class="ribbons" aria-hidden="true"><svg id="ribbons" preserveAspectRatio="none"></svg></div>
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Open source · Technical report 2026</span>
+    <a class="lockup" href="https://omni-verses.github.io/" aria-label="Omni-Verses"><img src="assets/brand.webp" width="720" height="202" alt="Omni-Verses"></a>
     <h1 class="title" id="title">
       <span class="name">Omni-Agent</span>
-      <span class="sub">Scaling LLM Agents to Any Modality</span>
+      <span class="sub">Harnessing Agents for Any Modality</span>
     </h1>
     <div class="authors">
-      <span class="au">Shengqiong Wu<sup>1</sup></span>
-      <span class="au">Mingyang Hao<sup>2</sup></span>
       <span class="au">Hao Fei<sup>1,&#8224;</sup></span>
+      <span class="au">Mingyang Hao<sup>2</sup></span>
+      <span class="au">Tianjie Ju<sup>2</sup></span>
+      <span class="au">Bobo Li<sup>2</sup></span>
+      <span class="au">Shengqiong Wu<sup>1,*</sup></span>
     </div>
     <div class="affil"><span><sup>1</sup>University of Oxford</span><span><sup>2</sup>National University of Singapore</span></div>
-    <div class="affil-note"><sup>&#8224;</sup>Project lead and corresponding author</div>
+    <div class="affil-note"><sup>&#8224;</sup>Contact &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding author</div>
 
     <div class="buttons">
-      <span class="btn soon" title="The technical report will be linked here">
+      <span class="btn soon" title="The paper will be linked here">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-        Technical report <span class="badge">soon</span>
+        Paper <span class="badge">soon</span>
       </span>
       <a class="btn primary" href="https://github.com/Omni-Verses/Omni-Agent">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -93,21 +97,23 @@
 <!-- ======================= OVERVIEW ======================= -->
 <section id="overview" style="padding-top: 26px">
   <div class="wrap">
-    <figure class="figure reveal">
-      <img src="assets/fig/cover.webp" width="1800" height="668" alt="Omni-Agent at a glance: (a) the omni-modality atlas of 126 modalities in nine families; (b) Omni-Agent wraps an unmodified LLM with Sense and Mind; (c) perception accuracy of native LLMs, tools-only agents and Omni-Agent on three GPT backbones." loading="eager">
-      <figcaption><b>Omni-Agent at a glance.</b> (a) The 126 modalities of our atlas in nine families; outer segments are dark when OmniSense-Bench exercises the modality, and black marks the 15 multimedia modalities that omni-modal LLMs ingest. (b) Omni-Agent wraps an unmodified LLM with Sense and Mind. (c) Perception accuracy on the OmniSense-Bench test split.</figcaption>
+    <figure class="figure poster reveal">
+      <img src="assets/fig/hero.webp" width="2560" height="1247" alt="126 modalities, one agent: a curved wall of 126 modality images around Omni-Agent on any LLM, with three tasks: perceive (where is the storm's eye in a satellite infrared image), understand (which part of a bearing has failed, from its vibration) and reason (how fast is the train in a video)." loading="eager" fetchpriority="high">
+      <figcaption><b>Omni-Agent brings omni-modality to any LLM.</b> The wall shows the 126 modalities of our atlas. Omni-Agent perceives, understands and reasons over them; the three questions are tasks from our evaluation.</figcaption>
     </figure>
 
     <div class="tldr">
       <div class="text reveal">
-        <h3>TL;DR</h3>
-        <p>LLMs are increasingly asked to work with the files people actually hold: videos, field recordings, 3D scans, medical volumes, physiological and seismic signals, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in our atlas, and coding agents open almost any file yet often misread its content. <strong>Omni-Agent</strong> is an open-source harness that lets any OpenAI-compatible LLM perceive arbitrary modalities. Its <em>Sense</em> layer combines structure cards, a signal engine, look and listen tools, and perception experts; its <em>Mind</em> layer cross-checks answers with two blind replicas and a fresh-context judge. On <strong>OmniSense-Bench</strong> (238 tasks), it raises perception accuracy from 17–33% for the native model to 84–98% across three GPT backbones.</p>
+        <h3>Abstract</h3>
+        <p>The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present <strong>Omni-Agent</strong>, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its <em>Sense</em> layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its <em>Mind</em> layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.</p>
       </div>
       <div class="stats reveal">
-        <div class="stat"><div class="v">126</div><div class="k">modalities in the atlas, in 9 families and 11 data forms</div></div>
-        <div class="stat"><div class="v">15</div><div class="k">of them are multimedia that omni-modal LLMs ingest natively</div></div>
-        <div class="stat hl"><div class="v">84–98<small>%</small></div><div class="k">perception accuracy with Omni-Agent (native: 17–33%)</div></div>
-        <div class="stat hl"><div class="v">+22.6</div><div class="k">points on the hard tier over a tools-only agent (GPT-5.4-mini)</div></div>
+        <div class="stat"><div class="v">126</div><div class="k">modalities in nine families, carried by eleven data forms</div></div>
+        <div class="stat"><div class="v">10</div><div class="k">backbones, GPT and open-weight from 9B to 552B, with gains on every one</div></div>
+        <div class="stat hl"><div class="v">+10.1</div><div class="k">points in hard-tier perception over a tools-only agent, on average</div></div>
+        <div class="stat hl"><div class="v">+15.0</div><div class="k">points in hard-tier answers over a tools-only agent, on average</div></div>
+        <div class="stat hl"><div class="v">98.1<small>%</small></div><div class="k">perception accuracy with GPT-6.2-sol</div></div>
+        <div class="stat hl"><div class="v">+12.5</div><div class="k">points over Claude Code with Claude Opus 5 in hard-tier perception</div></div>
       </div>
     </div>
   </div>
@@ -278,11 +284,11 @@ print(r.answer, r.run_dir)
     <div class="sec-head">
       <span class="sec-num">02 · Problem</span>
       <h2>Opening a file is only the first step</h2>
-      <p class="lede">Coding agents open almost any file, yet opening a file and perceiving its content are different abilities.</p>
+      <p class="lede">A native model receives only what its API accepts. Coding agents open almost any file, yet opening a file and perceiving its content are different abilities.</p>
     </div>
     <figure class="figure reveal">
-      <img src="assets/fig/example.webp" width="1800" height="580" alt="A two-minute farm recording with four sub-questions, answered by a native LLM, a tools-only agent and Omni-Agent, all on GPT-5.5" loading="lazy">
-      <figcaption><b>A typical case.</b> A two-minute stereo farm recording from OmniSense-Bench with four sub-questions, answered by three systems on GPT-5.5. The native LLM cannot read the audio; a tools-only agent reads the header and the energy envelope, answers the structural question, and then mistakes the most frequent caller for a cow; Omni-Agent identifies the sheep from an audio-event timeline, confirms candidate segments by listening, and answers all four sub-questions within tolerance.</figcaption>
+      <img src="assets/fig/example.webp" width="1939" height="610" alt="A two-minute farm recording with four sub-questions, answered by a native LLM, a tools-only agent and Omni-Agent, all on GPT-5.5, with a bar chart of support, perception and hard-tier perception" loading="lazy">
+      <figcaption><b>Opening a file is only the first step.</b> Left: a two-minute stereo farm recording with four sub-questions. Middle: answers from three systems built on GPT-5.5. The native LLM cannot read the audio; a tools-only agent reads the header and the energy envelope, answers the structural question, and then mistakes the most frequent caller for a cow; Omni-Agent identifies the sheep from an audio-event timeline, confirms candidate segments by listening, and answers all four sub-questions within tolerance. Right: support, perception accuracy and hard-tier perception accuracy on the 150 test tasks with GPT-5.5.</figcaption>
     </figure>
     <div class="points">
       <div class="point reveal"><div class="n">01</div><h4>Formats are long-tailed</h4><p>Reading a binary layout, a time base or a unit correctly requires format-specific knowledge, and a wrong guess still yields plausible numbers.</p></div>
@@ -298,7 +304,7 @@ print(r.answer, r.run_dir)
     <div class="sec-head">
       <span class="sec-num">03 · Omni-modality</span>
       <h2>An atlas of 126 modalities</h2>
-      <p class="lede">To make "any modality" concrete, we describe data at three levels: the <em>modality</em> (what is measured), the <em>form</em> (its axis structure) and the <em>format</em> (how the bytes are stored). The atlas lists 126 modalities in nine families and classifies each one along seven views. Explore it below.</p>
+      <p class="lede">To make "any modality" concrete, we define modality, form and format as separate levels of description and compile an atlas of 126 modalities in nine families, classified along seven facets. Select a tile to see a typical view, its formats and its facets.</p>
     </div>
 
     <div class="atlas reveal" id="atlas-app">
@@ -315,8 +321,8 @@ print(r.answer, r.run_dir)
           </div>
         </div>
         <div class="ctl-row">
-          <span class="ctl-label">Colour by</span>
-          <div class="seg" id="ctl-color" role="group" aria-label="Colour by"></div>
+          <span class="ctl-label">Color by</span>
+          <div class="seg" id="ctl-color" role="group" aria-label="Color by"></div>
         </div>
         <div class="ctl-row">
           <span class="ctl-label">Show</span>
@@ -336,19 +342,32 @@ print(r.answer, r.run_dir)
         <span class="key"><span class="k-mm">MM</span> multimedia</span>
         <span class="count" id="atlas-count"></span>
       </div>
-      <noscript><p style="padding: 16px">The interactive atlas needs JavaScript. The full list is in the technical report (Fig. 4).</p></noscript>
+      <noscript><p style="padding: 16px">The interactive atlas needs JavaScript. The full map is shown below.</p></noscript>
     </div>
 
-    <div class="grid-2" style="margin-top: 30px">
-      <figure class="figure reveal">
-        <img src="assets/fig/levels.webp" width="1800" height="627" alt="Three levels of describing data: modality, form and format" loading="lazy">
-        <figcaption><b>Three levels of describing data.</b> One modality can be stored in several formats (ECG in WFDB, EDF+ or CSV), and one container format can hold different modalities (weather radar volumes and neural recordings both use HDF5).</figcaption>
-      </figure>
+    <div class="grid-2 atlas-more" style="margin-top: 30px">
+    <figure class="figure reveal">
+      <img src="assets/fig/atlas.webp" width="1997" height="2524" alt="Hexagon map of the 126 modalities in nine colored regions, each cell with a typical view and its data form" loading="lazy">
+      <figcaption><b>The omni-modality atlas.</b> Each cell is one of the 126 modalities, shown with its data form and a typical view, either rendered from an OmniSense-Bench recording or illustrative; each contiguous region is one of the nine families. Gold outlines mark the 15 multimedia modalities that omni-modal LLMs ingest natively, and gold dots the 86 modalities exercised in OmniSense-Bench.</figcaption>
+    </figure>
+      <div class="stack">
+    <figure class="figure reveal">
+      <img src="assets/fig/levels.webp" width="1998" height="857" alt="Modality, form and format: five modalities flow into three forms and eight formats with their leading bytes" loading="lazy">
+      <figcaption><b>Three levels of description.</b> A modality is defined by what is measured, on which object and by which principle; a form by the axis structure of the data; a format by the byte layout. One modality is stored in several formats, and one format carries several modalities, so the container signature alone does not identify the signal.</figcaption>
+    </figure>
       <div class="prose reveal">
-        <p>Modalities number in the hundreds and keep growing, formats number in the thousands, and <strong>forms are a closed set of eleven</strong>. We count at the modality level: two signals are different modalities when they measure a different quantity, record a different object, or rely on a different acquisition principle.</p>
-        <p>Three views characterize the difficulty. <strong>80 of the 126 modalities (63%)</strong> come from instruments, and their values carry physical units. <strong>84 (67%)</strong> are professional, each with its own reader and metadata, and another 25 are long-tail. Only <strong>15 (12%)</strong> are multimedia that generic players and viewers can display.</p>
-        <p>OmniSense-Bench exercises <strong>86 of the 126 modalities</strong> (71 in the test split), across all nine families and all eleven forms. The atlas is open: a new modality enters it with a form, a list of formats and its critical metadata.</p>
+        <p><strong>Modalities are open, forms are closed.</strong> Every new instrument adds a modality, whereas the axis structures that carry the data reduce to eleven forms. Omni-Agent attaches its operators to forms, so a finite operator set serves an open set of modalities.</p>
+        <p><strong>Training does not scale to the atlas.</strong> Frontier LLMs accept text, images, audio and video, which amount to 15 multimedia entries, and every further modality requires another round of training.</p>
+        <p><strong>Correct reading depends on critical metadata.</strong> Professional and long-tail modalities account for 109 of the 126 entries (87%). Generic code opens many of them, yet the result is correct only under the right sampling rate, unit, byte order or orientation.</p>
       </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 26px">
+    <figure class="figure reveal">
+      <img src="assets/fig/sankey.webp" width="1996" height="1313" alt="Nine families flow into eleven data forms, and five groups of Sense operators act on each form" loading="lazy">
+      <figcaption><b>From families to forms to operators.</b> Left to middle: the 126 modalities flow from nine families into eleven forms, with ribbon widths proportional to the number of modalities. Right: the Sense operators that act on each form. Open markers: operators that act on the parts of a container.</figcaption>
+    </figure>
     </div>
   </div>
 </section>
@@ -358,51 +377,54 @@ print(r.answer, r.run_dir)
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">04 · Method</span>
-      <h2>Sense to read the data, Mind to check the answer</h2>
-      <p class="lede">Omni-Agent adds two layers to an unmodified, OpenAI-compatible LLM. Everything is a plugin on a small kernel, selected by a YAML preset.</p>
-    </div>
-
-    <div class="layers">
-      <div class="layer reveal">
-        <h3>Sense <span>open and perceive any modality</span></h3>
-        <p>Built at the level of the eleven forms, so one component serves every family that shares a form.</p>
-        <div class="comps">
-          <div class="comp"><img src="assets/icons/card.webp" alt="" width="44" height="44"><div><h4>Structure cards</h4><p>Report each file's format and metadata at the start of a turn: sampling rate, units, orientation, byte order, layout.</p></div></div>
-          <div class="comp"><img src="assets/icons/engine.webp" alt="" width="44" height="44"><div><h4>Signal engine</h4><p>Handles long numeric series: overview, spectrum, peaks, onsets and consistency checks.</p></div></div>
-          <div class="comp"><img src="assets/icons/look.webp" alt="" width="44" height="44"><div><h4>Look and listen</h4><p>Perception cards and overview images at step one; the model looks at a time, region, slice or view and listens to segments.</p></div></div>
-          <div class="comp"><img src="assets/icons/expert.webp" alt="" width="44" height="44"><div><h4>Perception experts</h4><p>Sound events, speakers, text and object tracks, returned as evidence the model can verify.</p></div></div>
-        </div>
-      </div>
-      <div class="layer reveal">
-        <h3>Mind <span>cross-check the answer</span></h3>
-        <p>Targets answer correctness, with a new measurement on the data when answers disagree.</p>
-        <div class="comps one">
-          <div class="comp"><img src="assets/icons/crosscheck.webp" alt="" width="44" height="44"><div><h4>Two blind replicas</h4><p>Solve the task independently, without seeing the main agent's answer.</p></div></div>
-          <div class="comp"><img src="assets/icons/judge.webp" alt="" width="44" height="44"><div><h4>Fresh-context judge</h4><p>When the replicas disagree with the main agent, re-checks the disputed items on the files; the main agent revises once.</p></div></div>
-        </div>
-      </div>
+      <h2>Sense perceives any modality, Mind verifies the answer</h2>
+      <p class="lede">Omni-Agent adds two layers to an unmodified, OpenAI-compatible LLM. Both are plugins on the hook bus of a small kernel, selected by a YAML preset.</p>
     </div>
 
     <figure class="figure reveal">
-      <img src="assets/fig/arch.webp" width="1800" height="638" alt="Architecture of Omni-Agent: a kernel runs the agent loop of a backbone LLM with generic tools, Sense and Mind plugins" loading="lazy">
-      <figcaption><b>Architecture.</b> A small kernel runs the agent loop of a backbone LLM with generic tools; Sense and Mind are plugins assembled from YAML presets. The same harness is used from the command line, from Python, from the web app, or as an MCP server inside coding agents.</figcaption>
+      <img src="assets/fig/arch.webp" width="2000" height="1103" alt="Architecture: files of any form enter Sense with four groups of operators, an unmodified LLM queries them in a loop, Mind compares three trajectories and a judge re-measures disputed items; a kernel with seven hooks runs below" loading="lazy">
+      <figcaption><b>Architecture of Omni-Agent.</b> Sense converts files of any modality into bounded, verified measurements through four groups of form-level operators, and the unmodified LLM queries them in a loop. Mind solves the task along independent trajectories, isolates the sub-questions on which they disagree, and has a fresh-context judge re-measure these on the files.</figcaption>
     </figure>
 
-    <div class="grid-2" style="margin-top: 26px">
-      <figure class="figure reveal">
-        <img src="assets/fig/forms.webp" width="1800" height="572" alt="Eleven data forms and the Sense components that act on them" loading="lazy">
-        <figcaption><b>Eleven data forms and the Sense components that act on them.</b> Cards and the sandbox apply to every form; the engine, the perception tools and the experts each cover the forms they are built for.</figcaption>
-      </figure>
-      <div class="reveal">
+    <div class="mech">
+      <div class="mech-head reveal">
+        <h3>Sense <span>turns raw bytes into measurements</span></h3>
+        <div class="comps four">
+          <div class="comp"><img src="assets/icons/card.webp" alt="" width="44" height="44"><div><h4>Verified decoding</h4><p>A structure card reports the sampling rate, units, shapes and orientation a file declares. When the layout is undeclared, Sense decodes under every candidate and tests the result on the bytes.</p></div></div>
+          <div class="comp"><img src="assets/icons/engine.webp" alt="" width="44" height="44"><div><h4>Signal engine</h4><p>Long series stay behind handles outside the context. The model queries windows, spectra, peaks and onsets.</p></div></div>
+          <div class="comp"><img src="assets/icons/look.webp" alt="" width="44" height="44"><div><h4>Coarse-to-fine perception</h4><p>The model starts from an overview, then looks at a region, slice, frame or view at full resolution and listens to clips.</p></div></div>
+          <div class="comp"><img src="assets/icons/expert.webp" alt="" width="44" height="44"><div><h4>Perception experts</h4><p>Detectors for sound events, speakers, text and object tracks return evidence that the model verifies.</p></div></div>
+        </div>
+      </div>
+    <figure class="figure reveal">
+      <img src="assets/fig/sense.webp" width="1997" height="762" alt="Left: a headerless elevation tile decoded under five candidate layouts, ranked by roughness. Right: a 52-megapixel map read from overview to two regions at full resolution" loading="lazy">
+      <figcaption><b>Two mechanisms of Sense on OmniSense-Bench files.</b> (a) A headerless elevation tile is decoded under every candidate layout. The correct layout has a roughness &rho; that is 19.8 times lower than that of the runner-up, so the decoding passes verification, and the highest decoded sample falls on Mount Everest. (b) An elevation question on a 52-megapixel map scan. The model locates two regions on the overview and reads both labels at full resolution.</figcaption>
+    </figure>
+    </div>
+
+    <div class="mech">
+      <div class="mech-head reveal">
+        <h3>Mind <span>turns disagreement into new evidence</span></h3>
+        <div class="comps">
+          <div class="comp"><img src="assets/icons/crosscheck.webp" alt="" width="44" height="44"><div><h4>Independent trajectories</h4><p>Two replicas solve the task without seeing the answer of the main agent. A comparison isolates the sub-questions on which they disagree.</p></div></div>
+          <div class="comp"><img src="assets/icons/judge.webp" alt="" width="44" height="44"><div><h4>Re-measurement</h4><p>A judge in a fresh context measures the disputed items again on the files, and the main agent revises once. Agreed items stay unchanged.</p></div></div>
+        </div>
+      </div>
+    <figure class="figure reveal">
+      <img src="assets/fig/mindcase.webp" width="1998" height="795" alt="A chest CT question answered by three trajectories; comparison isolates tumor side and extent; the judge re-measures them in the file and reaches the verified answer" loading="lazy">
+      <figcaption><b>A recorded run of Mind (GPT-5.5, chest CT).</b> Three trajectories answer independently; dots are their operator calls, grouped by type. Comparison isolates two disputed sub-questions. The judge reorients the volume to patient space, locates the tumor in the left lung against a two-to-one majority, and settles the extent at about 15&nbsp;mm. Both values agree with the expert annotation.</figcaption>
+    </figure>
+    </div>
+
+    <div class="reveal" style="margin-top: 22px">
         <table class="presets" aria-label="Presets">
           <thead><tr><th>Preset</th><th>What it runs</th><th>When to use it</th></tr></thead>
           <tbody>
             <tr><td><code>tools</code></td><td>Generic tools: files, Python, images, plan</td><td>Baseline</td></tr>
-            <tr><td><code>sense</code></td><td><code>tools</code> + cards, engine, perception, experts</td><td>Strong backbones</td></tr>
-            <tr><td><code>omni</code></td><td><code>sense</code> + Mind (2 replicas, judge)</td><td>Weaker backbones, or when errors are costly; about 3 to 8 times the tokens of <code>sense</code></td></tr>
+            <tr><td><code>sense</code></td><td><code>tools</code> + cards, engine, perception, experts</td><td>Default for strong backbones</td></tr>
+            <tr><td><code>omni</code></td><td><code>sense</code> + Mind (2 replicas, judge)</td><td>Smaller backbones, or when errors are costly; about 3 to 8 times the tokens of <code>sense</code></td></tr>
           </tbody>
         </table>
-      </div>
     </div>
   </div>
 </section>
@@ -412,44 +434,66 @@ print(r.answer, r.run_dir)
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">05 · Results</span>
-      <h2>Reading the data correctly</h2>
-      <p class="lede">OmniSense-Bench test split, 150 tasks, mean of three runs. Perception accuracy (%) on all tasks and on the hard tier, which requires content perception that metadata or a few lines of code cannot provide.</p>
+      <h2>One harness, ten backbones, gains on every one</h2>
+      <p class="lede">Accuracy (%) on the 150 test tasks of OmniSense-Bench. The hard tier requires content perception beyond metadata and simple code. All systems in a row share the same backbone.</p>
     </div>
 
     <div class="res-card reveal">
       <div class="res-top">
-        <h3 id="res-title">Perception accuracy, all 150 test tasks</h3>
-        <div class="seg" id="res-toggle" role="group" aria-label="Task subset">
-          <button type="button" data-v="all" aria-pressed="true">All tasks</button>
-          <button type="button" data-v="hard" aria-pressed="false">Hard tier</button>
+        <h3 id="res-title">Perception, hard tier</h3>
+        <div class="seg" id="res-toggle" role="group" aria-label="Metric">
+          <button type="button" data-v="hard" aria-pressed="true">Hard perception</button>
+          <button type="button" data-v="all" aria-pressed="false">Perception</button>
+          <button type="button" data-v="hans" aria-pressed="false">Hard answers</button>
+          <button type="button" data-v="ans" aria-pressed="false">Answers</button>
         </div>
       </div>
       <div class="scroll-x">
         <table class="res-table" id="res-table">
-          <thead><tr><th>System</th><th><span class="gpt">GPT-</span>5.4-mini</th><th><span class="gpt">GPT-</span>5.5</th><th><span class="gpt">GPT-</span>6.2-sol</th></tr></thead>
+          <thead><tr><th>Backbone</th><th>Size</th><th>Native LLM</th><th>Tools-only</th><th>Sense</th><th>Sense<wbr>+Mind</th><th class="bars">Tools-only to Omni-Agent</th><th>Gain</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
       <div class="res-notes">
-        <p>For reference, a single Claude Code run on Claude Opus 5 reaches 96.2 overall and 84.4 on the hard tier. With GPT-5.4-mini, the Mind comparison and judge used GPT-5.5.</p>
-        <p class="muted">Sense+Mind costs about three to eight times the tokens of Sense; we recommend <code>sense</code> for strong backbones and <code>omni</code> for weaker backbones or when errors are costly.</p>
+        <p id="res-note"></p>
+        <p class="muted">Size: total parameters, with active parameters of mixture-of-experts models in parentheses. Gain: Sense+Mind over the tools-only agent, in points. With GPT-5.4-mini, the Mind comparison and judge use GPT-5.5.</p>
       </div>
     </div>
 
     <div class="gallery">
-      <figure class="figure reveal">
-        <img src="assets/fig/modality.webp" width="1800" height="791" alt="Perception accuracy by modality group on the test split" loading="lazy">
-        <figcaption><b>Perception accuracy by modality group</b> on the test split (%, mean over tasks and three runs; Claude Code: one run). Row labels give the number of test tasks per group. S+M: Omni-Agent with Sense and Mind.</figcaption>
-      </figure>
+    <figure class="figure reveal">
+      <img src="assets/fig/backbones.webp" width="2000" height="902" alt="Dot plots of perception, hard-tier perception and answer accuracy of the native LLM, the tools-only agent and Omni-Agent on ten backbones" loading="lazy">
+      <figcaption><b>Omni-Agent improves all ten backbones.</b> Accuracy of the native LLM, the tools-only agent and Omni-Agent (Sense+Mind) with three GPT and seven open-weight backbones; sizes in red give the total parameters of the open-weight models. Numbers at the right of each panel are gains over the tools-only agent in points.</figcaption>
+    </figure>
+      <div class="res-card reveal">
+        <div class="res-top"><h3>Omni-Agent and Claude Code</h3></div>
+        <div class="scroll-x">
+        <table class="cc-table">
+          <thead><tr><th>System</th><th>Backbone</th><th>Perception</th><th>Hard perception</th><th>Answers</th><th>Hard answers</th><th>Tokens per task</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td>Claude Opus 5</td><td>96.2</td><td>84.4</td><td>94.0</td><td>81.2</td><td>420k</td></tr>
+            <tr><td>Omni-Agent, Sense</td><td>GPT-5.5</td><td>94.9</td><td>85.1</td><td>89.4</td><td>85.4</td><td>94k</td></tr>
+            <tr><td>Omni-Agent, Sense+Mind</td><td>GPT-5.5</td><td>95.9</td><td>88.5</td><td>90.6</td><td>87.5</td><td>333k</td></tr>
+            <tr><td>Omni-Agent, Sense</td><td>GPT-6.2-sol</td><td><b>98.1</b></td><td>96.2</td><td>94.9</td><td><b>94.8</b></td><td>48k</td></tr>
+            <tr class="best"><td>Omni-Agent, Sense+Mind</td><td>GPT-6.2-sol</td><td><b>98.1</b></td><td><b>96.9</b></td><td><b>95.4</b></td><td><b>94.8</b></td><td>147k</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="res-notes"><p>With GPT-6.2-sol, Omni-Agent leads Claude Code with Claude Opus 5 by 12.5 points in hard-tier perception and 13.5 points in hard-tier answers, at about a third of the input tokens. With GPT-5.5, Sense alone matches it in hard-tier perception.</p></div>
+      </div>
+    <figure class="figure reveal">
+      <img src="assets/fig/modality.webp" width="1997" height="932" alt="Heat map of perception accuracy by modality group for nine backbones" loading="lazy">
+      <figcaption><b>Perception accuracy by modality group</b> on the test split (%) for the tools-only agent (Tools), Omni-Agent with Sense, and Omni-Agent with Sense and Mind (S+M). Row labels give the number of test tasks; red labels give the total parameters of open-weight models. Omni-Agent gains most where content must be seen or heard: video, audio and multi-modal combinations improve on all nine backbones of the figure.</figcaption>
+    </figure>
       <div class="grid-2">
-        <figure class="figure reveal">
-          <img src="assets/fig/hard.webp" width="1800" height="634" alt="Hard tier: accuracy against tokens, and accuracy on content and alignment items" loading="lazy">
-          <figcaption><b>Hard tier.</b> (a) Perception accuracy against the median number of input tokens per task (log scale; including replicas and judge). (b) Accuracy on content items (S3) and cross-modal alignment items (S4).</figcaption>
-        </figure>
-        <figure class="figure reveal">
-          <img src="assets/fig/mind.webp" width="1800" height="507" alt="Effect of Mind on the test split" loading="lazy">
-          <figcaption><b>Effect of Mind.</b> (a) Share of runs in which the replicas disagreed and the judge was called. (b) Accuracy of those runs before and after the cross-check. (c) Items corrected and broken by the cross-check. With GPT-5.4-mini the judge uses GPT-5.5.</figcaption>
-        </figure>
+    <figure class="figure reveal">
+      <img src="assets/fig/hard.webp" width="2000" height="699" alt="Hard tier: accuracy against tokens, and accuracy on content and alignment items" loading="lazy">
+      <figcaption><b>Hard tier.</b> (a) Perception accuracy against the median number of input tokens per task (log scale; including replicas and judge). (b) Accuracy on content items (S3) and cross-modal alignment items (S4) of the hard tier.</figcaption>
+    </figure>
+    <figure class="figure reveal">
+      <img src="assets/fig/mind.webp" width="2000" height="563" alt="Effect of Mind: judge call rate, accuracy before and after the cross-check, items corrected and broken" loading="lazy">
+      <figcaption><b>Effect of Mind.</b> (a) How often the replicas disagreed with the main agent and the judge was called. (b) Accuracy in those cases before and after the cross-check. (c) Scored items corrected and broken by the cross-check. With GPT-5.4-mini the judge uses GPT-5.5.</figcaption>
+    </figure>
       </div>
     </div>
   </div>
@@ -459,56 +503,24 @@ print(r.answer, r.run_dir)
 <section id="bench">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-num">06 · OmniSense-Bench</span>
-      <h2>A benchmark that scores perception separately from answering</h2>
-      <p class="lede">238 tasks over 17 categories and more than 100 file extensions, from video, audio and 3D to medical volumes, physiological and seismic signals, satellite imagery, industrial logs and multi-file combinations.</p>
+      <span class="sec-num">06 · Evaluation data</span>
+      <h2>OmniSense-Bench</h2>
+      <p class="lede">The evaluation scores the perception of a signal separately from the reasoning built on it. It contains 238 tasks with 999 scored items over 17 categories and 106 file extensions.</p>
     </div>
 
-    <div class="bench-stats">
-      <div class="stat reveal"><div class="v">238</div><div class="k">tasks: 88 dev, 150 test</div></div>
-      <div class="stat reveal"><div class="v">999</div><div class="k">scored items</div></div>
-      <div class="stat reveal"><div class="v">17</div><div class="k">categories</div></div>
-      <div class="stat reveal"><div class="v">100<small>+</small></div><div class="k">file extensions</div></div>
-      <div class="stat reveal"><div class="v">86</div><div class="k">atlas modalities exercised</div></div>
-      <div class="stat reveal"><div class="v">32</div><div class="k">hard test tasks that demand content perception</div></div>
-    </div>
-
-    <div class="layers-def">
-      <div class="ldef reveal">
-        <h4>Perception items: the signal itself</h4>
-        <ul>
-          <li><b>S1</b><span>Structure and metadata: sampling rate, duration, channels, voxel spacing, coordinate reference</span></li>
-          <li><b>S2</b><span>Decoded values</span></li>
-          <li><b>S3</b><span>Content: what is seen or heard, how many, where and when</span></li>
-          <li><b>S4</b><span>Alignment across modalities</span></li>
-        </ul>
-      </div>
-      <div class="ldef reveal">
-        <h4>Answer items: reasoning built on it</h4>
-        <ul>
-          <li><b>M1</b><span>Single-step computation</span></li>
-          <li><b>M2</b><span>Multi-step or cross-modal reasoning</span></li>
-          <li><b>M3</b><span>Domain judgment</span></li>
-          <li><b>M4</b><span>Recognizing that the inputs do not determine the answer</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="cats reveal" aria-label="Task categories">
-      <span>Geoscience<b>28</b></span><span>Medical<b>27</b></span><span>Industrial<b>25</b></span><span>Physiological<b>25</b></span>
-      <span>Audio<b>21</b></span><span>Video<b>21</b></span><span>Multi-file combinations<b>20</b></span><span>Laboratory<b>17</b></span>
-      <span>3D<b>12</b></span><span>Image<b>12</b></span><span>Document<b>6</b></span><span>Weather<b>6</b></span><span>Network<b>5</b></span>
-      <span>Weather and ocean<b>4</b></span><span>Astronomy<b>4</b></span><span>Remote sensing<b>3</b></span><span>Other<b>2</b></span>
-    </div>
+    <figure class="figure reveal">
+      <img src="assets/fig/bench.webp" width="1994" height="944" alt="Composition of OmniSense-Bench: tasks by category and tier, 106 file extensions, scored items by layer, type and difficulty" loading="lazy">
+      <figcaption><b>Composition of OmniSense-Bench.</b> Left: tasks by category and tier. Middle: the 106 file extensions of the inputs. Right: scored items by layer, type and difficulty, and the distribution of input sizes on a logarithmic scale.</figcaption>
+    </figure>
 
     <div class="grid-2" style="margin-top: 26px">
       <div class="prose reveal">
-        <p>About half of the test tasks use real recordings from public datasets, re-annotated with new questions. A GPT-5.5 extractor reads each free-form answer, and Python compares the value with the reference under a stated tolerance. The questions were written and evaluated in Chinese; English translations are provided for convenience.</p>
-        <p>The inputs of all 238 tasks are on <a href="https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench">Hugging Face</a>. The archive is released for non-commercial research use (CC BY-NC 4.0), the task specifications and synthetic inputs under CC BY 4.0, and third-party files keep the terms of their sources.</p>
+        <p><strong>Perception items</strong> ask about the signal itself: structure and metadata (S1), decoded values (S2), content (S3) and alignment across modalities (S4). <strong>Answer items</strong> cover single-step computation (M1), multi-step or cross-modal reasoning (M2), domain judgment (M3) and recognizing that the inputs do not determine the answer (M4).</p>
+        <p>The inputs of all 238 tasks are on <a href="https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench">Hugging Face</a> for non-commercial research use (CC BY-NC 4.0). The task specifications and synthetic inputs are under CC BY 4.0, and third-party files keep the terms of their sources. Questions are in Chinese, the language of the evaluation, with English translations.</p>
       </div>
       <div class="reveal">
         <div class="code"><pre><code>omni-agent bench fetch     <span class="c"># inputs, ~690 MB</span>
-omni-agent bench run --split test --preset omni --model gpt-5.5 --runs 3
+omni-agent bench run --split test --preset omni --model gpt-5.5
 omni-agent bench score bench_runs/test_zh
 omni-agent bench report bench_runs/test_zh/items.csv</code></pre><button class="copy" type="button">Copy</button></div>
       </div>
@@ -524,8 +536,8 @@ omni-agent bench report bench_runs/test_zh/items.csv</code></pre><button class="
       <h2>BibTeX</h2>
     </div>
     <div class="code reveal"><pre><code id="bibtex">@article{omniagent2026,
-  title   = {Omni-Agent: Scaling LLM Agents to Any Modality},
-  author  = {Wu, Shengqiong and Hao, Mingyang and Fei, Hao},
+  title   = {Omni-Agent: Harnessing Agents for Any Modality},
+  author  = {Fei, Hao and Hao, Mingyang and Ju, Tianjie and Li, Bobo and Wu, Shengqiong},
   journal = {arXiv preprint},
   year    = {2026}
 }</code></pre><button class="copy" type="button">Copy</button></div>

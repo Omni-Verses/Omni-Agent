@@ -13,7 +13,7 @@
 
   var INFO = {
     family: { title: "Family", crit: "Families group the atlas by the nature of the signal, from human senses and instruments to biomedicine, earth observation, motion, astronomy and materials." },
-    form: { title: "Data form", crit: "The form states the axis structure of the data. Forms are a closed set of eleven, and Sense is built at the level of forms." },
+    form: { title: "Data form", crit: "The form states the axis structure of the data. Forms are a closed set of eleven, and the operators of Sense are attached to them." },
     origin: { crit: "Can humans sense the information directly, does it need an instrument, or is it a record built by rules?",
       req: "Instrument values carry physical units and need unit and plausibility checks; symbolic data are parsed and queried; human-perceivable data can be shown or played to the model." },
     commonness: { crit: "How mature is the ecosystem of the main delivery format?",
@@ -170,7 +170,7 @@
       var nb = g.mods.filter(function (m) { return m.bench; }).length;
       var head = '<h4>' + (g.icon ? '<img src="assets/icons/' + g.icon + '.webp" alt="" width="22" height="22">' : "") +
         (g.sw ? '<span class="gsw" style="background:' + g.sw + '"></span>' : "") + esc(g.title) +
-        ' <span class="cnt">' + g.mods.length + " · " + nb + " in benchmark</span></h4>";
+        ' <span class="cnt">' + g.mods.length + " · " + nb + " in the evaluation</span></h4>";
       var tiles = g.mods.map(function (m) {
         var ok = matches(m);
         if (ok) { shown++; if (m.bench) shownBench++; }
@@ -179,7 +179,7 @@
         var tag = state.group === "family" ? (m.oos ? m.id : m.id + " · " + m.form) : m.id;
         return '<button type="button" class="tile' + (m.bench ? " on" : "") + (ok ? "" : " dim") + (m.oos ? " oos" : "") +
           '" data-id="' + m.id + '" aria-pressed="' + (state.sel === m.id) + '" style="--col:' + c + ";--tint:" + tint + '" title="' + esc(m.name) +
-          '"><span class="nm">' + esc(m.name) + '</span><span class="meta"><span class="cov" aria-hidden="true"></span>' + esc(tag) +
+          '"><img class="th" src="assets/modalities/' + m.id + '.webp" alt="" width="320" height="320" loading="lazy"><span class="nm">' + esc(m.name) + '</span><span class="meta"><span class="cov" aria-hidden="true"></span>' + esc(tag) +
           (m.mm ? '<span class="mm" title="multimedia">MM</span>' : "") + '<span class="sr">' + (m.bench ? ", exercised by OmniSense-Bench" : ", not yet in OmniSense-Bench") + "</span></span></button>";
       }).join("");
       return '<div class="group"><div>' + head + '</div><div class="tiles">' + tiles + "</div></div>";
@@ -195,7 +195,7 @@
       var nt = A.mods.filter(function (x) { return x.test; }).length;
       var nm = A.mods.filter(function (x) { return x.mm; }).length;
       detailEl.innerHTML = '<div class="det-id">ATLAS</div><div class="det-name">126 modalities</div>' +
-        '<p class="det-empty">Select a tile to see its form, typical formats, its category in each of the seven views, and the OmniSense-Bench tasks that exercise it.</p>' +
+        '<p class="det-empty">Select a tile to see its form, typical formats, its category in each of the seven facets, and the evaluation tasks that exercise it.</p>' +
         '<div class="det-block"><div class="lbl">Coverage</div><div class="val">' + nb + " exercised by OmniSense-Bench (" + nt + " in the test split)<br>" +
         nm + " multimedia, " + (A.mods.length - nm) + " beyond multimedia</div></div>" +
         '<div class="det-block"><div class="lbl">Families</div><div class="val">' + A.families.map(function (f) {
@@ -216,11 +216,11 @@
         (m.tasks.length > shown.length ? '<span class="muted" style="font-size:12px">+' + (m.tasks.length - shown.length) + " more</span>" : "") + "</div></div>";
     } else bench = '<div class="det-bench">Not yet exercised by OmniSense-Bench.</div>';
     detailEl.innerHTML = (state.sel === m.id ? '<button type="button" class="det-close" aria-label="Close details">&#215;</button>' : "") +
-      '<div class="det-id">' + m.id + (m.mm ? " · MULTIMEDIA" : "") + '</div><div class="det-name">' + esc(m.name) + "</div>" +
+      '<div class="det-id">' + m.id + (m.mm ? " · MULTIMEDIA" : "") + '</div><img class="det-img" src="assets/modalities/' + m.id + '.webp" alt="Typical view of ' + esc(m.name) + '" width="320" height="320"><div class="det-name">' + esc(m.name) + "</div>" +
       '<span class="det-fam"><span class="sw" style="background:' + fam.color + '"></span>' + esc(fam.name) + "</span>" +
       (m.oos ? "" : '<div class="det-block"><div class="lbl">Form</div><div class="val">' + m.form + " · " + esc(FORM[m.form].name) + "</div></div>") +
       (m.formats && m.formats !== "-" ? '<div class="det-block"><div class="lbl">Typical formats</div><div class="val">' + esc(m.formats) + "</div></div>" : "") +
-      '<div class="det-block"><div class="lbl">Seven views</div><dl class="det-views">' + views + "</dl></div>" +
+      '<div class="det-block"><div class="lbl">Seven facets</div><dl class="det-views">' + views + "</dl></div>" +
       '<div class="det-block"><div class="lbl">OmniSense-Bench</div>' + bench + "</div>";
   }
 

@@ -2,19 +2,30 @@
 
 # Omni-Agent
 
-**Scaling LLM agents to any modality**
+### Harnessing Agents for Any Modality
 
-[Project page](https://omni-verses.github.io/Omni-Agent) · Technical report (coming soon) · [OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) · [User guide](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md)
+Hao Fei<sup>1,†</sup>, Mingyang Hao<sup>2</sup>, Tianjie Ju<sup>2</sup>, Bobo Li<sup>2</sup>, Shengqiong Wu<sup>1,*</sup>
 
-[![PyPI](https://img.shields.io/pypi/v/omni-agent-harness?color=1757AC)](https://pypi.org/project/omni-agent-harness/) ![python](https://img.shields.io/badge/python-3.10%2B-blue) [![docker](https://img.shields.io/badge/docker-ghcr.io%2Fomni--verses%2Fomni--agent-1757AC)](https://github.com/Omni-Verses/Omni-Agent/pkgs/container/omni-agent) [![dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-OmniSense--Bench-yellow)](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) ![license](https://img.shields.io/badge/license-MIT-green)
+<sup>1</sup>University of Oxford, <sup>2</sup>National University of Singapore<br>
+<sup>†</sup>Contact, <sup>*</sup>Corresponding author
+
+[Project page](https://omni-verses.github.io/Omni-Agent) · Paper (coming soon) · [OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) · [User guide](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md)
+
+[![PyPI](https://img.shields.io/pypi/v/omni-agent-harness?color=8A2D3B)](https://pypi.org/project/omni-agent-harness/) ![python](https://img.shields.io/badge/python-3.10%2B-B04448) [![docker](https://img.shields.io/badge/docker-ghcr.io%2Fomni--verses%2Fomni--agent-8A2D3B)](https://github.com/Omni-Verses/Omni-Agent/pkgs/container/omni-agent) [![dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-OmniSense--Bench-E5A548)](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) ![license](https://img.shields.io/badge/license-MIT-2F7F7A)
 
 </div>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Omni-Verses/Omni-Agent/main/docs/assets/teaser.png" width="100%" alt="Omni-Agent at a glance"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Omni-Verses/Omni-Agent/main/docs/assets/teaser.png" width="100%" alt="126 modalities, one agent: Omni-Agent brings omni-modality to any LLM"></p>
 
-People hand LLMs the files they actually hold: a phone video of a lab procedure, a stereo field recording, a stack of DICOM slices, an overnight EEG in EDF, a LiDAR scan, a seismogram in miniSEED. Omni-modal models ingest only text, images, audio and video, which is 15 of the 126 modalities in our atlas. Coding agents open almost any file, but opening a file is not the same as reading it correctly: a wrong time base, unit or byte layout still yields plausible numbers, and nothing tells the agent.
+The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in our atlas, and coding agents open almost any file yet often misread its content: a wrong time base, unit or byte layout still yields plausible numbers.
 
-**Omni-Agent** wraps any OpenAI-compatible LLM with a perception layer (**Sense**) and a cross-checking layer (**Mind**), so the model reads files of any modality correctly before it reasons about them. Use it as a web app, from the command line, from Python, or inside Claude Code, Codex and Cursor.
+**Omni-Agent** is an open-source agent harness that lets any OpenAI-compatible LLM perceive, understand and reason over arbitrary modalities without training.
+
+- **Sense** perceives any modality. Modalities form an open set, whereas the data forms that carry them are closed, so Sense attaches its operators to eleven forms.
+- **Mind** verifies the answer. Independent trajectories solve the question, and wherever they disagree, the files are measured again.
+- **Gains on all ten backbones** we evaluate, GPT and open-weight from 9B to 552B parameters: +10.1 points in hard-tier perception and +8.8 points in overall answer accuracy on average over a tools-only agent.
+
+Use it as a web app, from the command line, from Python, or inside Claude Code, Codex and Cursor.
 
 ## Quick start
 
@@ -121,31 +132,41 @@ The Sense tools (`sense_open`, `look`, `listen`, `transcribe`, `series_*`, the e
 
 ## How it works
 
-- **Sense** opens and perceives the inputs. *Structure cards* report each file's format and metadata, read from the bytes, before the model starts. A *signal engine* queries long numeric series without loading them into the context. *Perception tools* let the model look at frames, slices and views and listen to segments. *Perception experts* detect sound events, count speakers, read text and track objects. The components are organized by eleven data forms, so they apply across modalities.
-- **Mind** cross-checks the answer. Two blind replicas solve the task independently; when they disagree with the main agent, a judge in a fresh context re-checks the disputed items on the files, and the main agent revises once.
+<p align="center"><img src="https://raw.githubusercontent.com/Omni-Verses/Omni-Agent/main/docs/assets/architecture.png" width="100%" alt="Architecture: Sense turns files of any form into measurements, an unmodified LLM queries them, and Mind verifies the answer"></p>
+
+- **Sense** converts files of any modality into bounded, verified measurements through four groups of operators. *Structure cards and verified decoding* report each file's format and metadata and test an undeclared layout on the bytes. The *signal engine* keeps long series behind handles that the model queries. *Coarse-to-fine perception* starts from an overview and then looks at regions, slices, frames and views at full resolution and listens to segments. *Perception experts* return evidence on sound events, speakers, text and object tracks.
+- **Mind** turns disagreement into new evidence. Two replicas solve the task independently; when they disagree with the main agent, a judge in a fresh context measures the disputed items again on the files, and the main agent revises once.
 
 Everything is a plugin on a small kernel, selected by a YAML preset, so new formats, experts or checks are added without changing the core ([docs/extending.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/extending.md)).
 
 | preset | what it adds | use |
 |---|---|---|
-| `tools` | a plain tool-using agent: `run_python`, `read_text`, `list_files`, `view_image`, `todo`, sandbox | the baseline in the report |
-| `sense` | `tools` + structure cards, signal engine, perception tools and experts | the default for strong models |
-| `omni` | `sense` + Mind (2 replicas and a judge), about 3 to 8 times the tokens of `sense` | weaker models, or when errors are costly |
+| `tools` | a plain tool-using agent: `run_python`, `read_text`, `list_files`, `view_image`, `todo`, sandbox | the baseline |
+| `sense` | `tools` + structure cards, signal engine, perception tools and experts | the default for strong backbones |
+| `omni` | `sense` + Mind (2 replicas and a judge), about 3 to 8 times the tokens of `sense` | smaller backbones, or when errors are costly |
 
 Each run writes a directory with the inputs, the work files, `events.jsonl` (every message, tool call and hook change) and `result.json` (answer, status, token and step counts).
 
 ## Results
 
-OmniSense-Bench test split, 150 tasks, mean of three runs. Perception accuracy (%) on all tasks and on the hard tier, which requires content perception that metadata or a few lines of code cannot provide.
+Accuracy (%) on the 150 test tasks of OmniSense-Bench. The hard tier requires content perception beyond metadata and simple code. Omni-Agent: `--preset omni` (Sense+Mind).
 
-| System | GPT-5.4-mini | GPT-5.5 | GPT-6.2-sol | hard: 5.4-mini | hard: 5.5 | hard: 6.2-sol |
-|---|---:|---:|---:|---:|---:|---:|
-| Native LLM (no tools) | 17.0 | 32.6 | 31.0 | 13.5 | 23.3 | 21.9 |
-| Tools-only agent (`--preset tools`) | 65.8 | 92.6 | **98.1** | 45.1 | 76.4 | 94.8 |
-| Omni-Agent, Sense (`--preset sense`) | 67.0 | 94.9 | **98.1** | 49.0 | 85.1 | 96.2 |
-| Omni-Agent, Sense+Mind (`--preset omni`) | **84.0** | **95.9** | **98.1** | **67.7** | **88.5** | **96.9** |
+<p align="center"><img src="https://raw.githubusercontent.com/Omni-Verses/Omni-Agent/main/docs/assets/backbones.png" width="100%" alt="Omni-Agent improves perception, hard-tier perception and answer accuracy on ten backbones"></p>
 
-For reference, a single Claude Code run on Claude Opus 5 reaches 96.2 overall and 84.4 on the hard tier. With GPT-5.4-mini, the Mind comparison and judge used GPT-5.5 (`--set mind.aux_model=gpt-5.5`). Full tables, per-modality results and the cost analysis are in the technical report.
+| Backbone | Size (active) | Perception: native | tools-only | Omni-Agent | Hard perception: native | tools-only | Omni-Agent | Answers: native | tools-only | Omni-Agent |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GPT-5.4-mini |  | 17.0 | 65.8 | **84.0** | 13.5 | 45.1 | **67.7** | 5.7 | 29.4 | **64.6** |
+| GPT-5.5 |  | 32.6 | 92.6 | **95.9** | 23.3 | 76.4 | **88.5** | 18.3 | 85.6 | **90.6** |
+| GPT-6.2-sol |  | 31.0 | **98.1** | **98.1** | 21.9 | 94.8 | **96.9** | 20.2 | 93.5 | **95.4** |
+| DeepSeek-V4.1-Flash | 552B (16B) | 28.7 | 91.0 | **92.6** | 17.7 | 71.9 | **82.3** | 14.3 | 77.4 | **83.4** |
+| Qwen3.5-122B-A10B | 122B (10B) | 21.1 | 68.0 | **75.0** | 12.5 | 53.1 | **62.5** | 7.7 | 37.4 | **50.8** |
+| GLM-4.6V | 106B (12B) | 15.6 | 39.0 | **46.3** | 6.2 | 34.4 | **39.6** | 6.7 | 16.0 | **18.0** |
+| Qwen4-35B-A3B | 35B (3B) | 20.7 | 75.5 | **78.6** | 15.3 | 62.2 | **71.2** | 9.9 | 53.0 | **57.0** |
+| Gemma-4-31B | 31B | 13.0 | 64.9 | **72.1** | 7.6 | 47.9 | **56.9** | 5.4 | 32.9 | **44.9** |
+| GLM-4.6V-Flash | 9B | 12.7 | 19.7 | **31.1** | 7.3 | 24.7 | **37.5** | 5.3 | 4.2 | **10.3** |
+| Qwen3.5-9B | 9B | 16.7 | 51.1 | **52.9** | 12.8 | 39.2 | **47.6** | 5.8 | 18.1 | **20.7** |
+
+With GPT-6.2-sol, Omni-Agent reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points in hard-tier perception (96.9% against 84.4%), with 147k input tokens per task against 420k. With GPT-5.4-mini, the Mind comparison and judge use GPT-5.5 (`--set mind.aux_model=gpt-5.5`). Results by modality and system are on the [project page](https://omni-verses.github.io/Omni-Agent/#results).
 
 ## Model backend
 
@@ -153,24 +174,24 @@ For reference, a single Claude Code run on Claude Opus 5 reaches 96.2 overall an
 
 ## The omni-modality atlas
 
-<p align="center"><img src="https://raw.githubusercontent.com/Omni-Verses/Omni-Agent/main/docs/assets/atlas.png" width="100%" alt="126 modalities in nine families"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Omni-Verses/Omni-Agent/main/docs/assets/atlas.png" width="80%" alt="The omni-modality atlas: 126 modalities in nine families"></p>
 
-We describe data at three levels: the *modality* (what is measured), the *form* (its axis structure) and the *format* (how the bytes are stored). The atlas lists 126 modalities in nine families, from human senses and instruments to biomedicine, earth observation, motion, astronomy and materials. Every modality maps to one of eleven forms or to a container of them, and Sense is built at the level of forms. Saturated tiles are exercised by OmniSense-Bench. An interactive version is on the [project page](https://omni-verses.github.io/Omni-Agent).
+We define *modality* (what is measured, on which object, by which principle), *form* (the axis structure of the data) and *format* (the byte layout) as separate levels of description. The atlas lists 126 modalities in nine families, from human senses and instruments to biomedicine, earth observation, motion, astronomy and materials, and each one maps to one of eleven forms. Each cell shows a typical view, either rendered from an OmniSense-Bench recording or illustrative. Gold outlines mark the 15 multimedia modalities that omni-modal LLMs ingest natively, and gold dots the 86 modalities exercised in the evaluation. An interactive version is on the [project page](https://omni-verses.github.io/Omni-Agent/#atlas).
 
 ## OmniSense-Bench
 
-OmniSense-Bench is the benchmark behind the results above: 238 tasks (88 dev, 150 test) over 17 categories and more than 100 file extensions, from video, audio and 3D to medical volumes, physiological and seismic signals, satellite imagery, industrial logs and multi-file combinations. About half of the test tasks use real recordings from public datasets, and a hard tier of 32 test tasks demands content perception. Each task is split into scored items: perception items (S1 structure, S2 values, S3 content, S4 cross-modal alignment) and answer items (M1–M3, plus M4 for questions the data cannot answer). A GPT-5.5 extractor reads the final answer and Python compares it with the truth under a stated tolerance.
+The results above are measured on OmniSense-Bench: 238 tasks (88 dev, 150 test) with 999 scored items over 17 categories and 106 file extensions. It scores the perception of a signal (S1 structure, S2 values, S3 content, S4 cross-modal alignment) separately from the reasoning built on it (M1 to M3, plus M4 for questions the data cannot answer). A GPT-5.5 extractor reads the final answer and Python compares it with the truth under a stated tolerance.
 
 The benchmark commands run from a source checkout (`git clone` and `pip install -e ".[perception]"`):
 
 ```bash
 omni-agent bench fetch                                                    # all inputs from Hugging Face (~690 MB), sha256-checked
-omni-agent bench run --split test --preset omni --model gpt-5.5 --runs 3   # also: tools, sense, native
+omni-agent bench run --split test --preset omni --model gpt-5.5            # also: tools, sense, native
 omni-agent bench score bench_runs/test_zh                                 # GPT-5.5 extracts, Python compares
 omni-agent bench report bench_runs/test_zh/items.csv
 ```
 
-The questions were written and evaluated in Chinese (`question.zh.md`); English translations (`question.en.md`, `--lang en`) are provided for convenience and were not used for the reported numbers. We checked the released runner, scorer and report against the runs behind the technical report: they reproduce every number of its main table. See [docs/bench.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/bench.md) for the task format, metrics and paper settings, and [bench/DATA_CARD.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/bench/DATA_CARD.md) and [bench/LICENSES.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/bench/LICENSES.md) for provenance and licenses. The inputs of all 238 tasks are on Hugging Face at [Omni-Verses/OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench), released for non-commercial research use (CC BY-NC 4.0); third-party files keep the terms of their sources.
+The evaluation uses the Chinese questions (`question.zh.md`); English translations are in `question.en.md` (`--lang en`). The released runner, scorer and report reproduce the numbers of the main table of the paper. See [docs/bench.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/bench.md) for the task format, metrics and paper settings, and [bench/DATA_CARD.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/bench/DATA_CARD.md) and [bench/LICENSES.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/bench/LICENSES.md) for provenance and licenses. The inputs of all 238 tasks are on Hugging Face at [Omni-Verses/OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench), released for non-commercial research use (CC BY-NC 4.0); third-party files keep the terms of their sources.
 
 ## Documentation
 
@@ -198,8 +219,8 @@ See [CONTRIBUTING.md](https://github.com/Omni-Verses/Omni-Agent/blob/main/CONTRI
 
 ```bibtex
 @article{omniagent2026,
-  title   = {Omni-Agent: Scaling LLM Agents to Any Modality},
-  author  = {Wu, Shengqiong and Hao, Mingyang and Fei, Hao},
+  title   = {Omni-Agent: Harnessing Agents for Any Modality},
+  author  = {Fei, Hao and Hao, Mingyang and Ju, Tianjie and Li, Bobo and Wu, Shengqiong},
   journal = {arXiv preprint},
   year    = {2026}
 }

@@ -104,7 +104,7 @@ omni-agent run "..." -i FILE --preset sense --set perceive.auto=false --set imag
 ```
 
 The agent then works from the cards and the text outputs of the tools. This configuration was not evaluated in
-the technical report.
+the paper.
 
 **Audio models.** `listen` and `transcribe` call `gpt-audio` and `whisper-1` on the same endpoint. Change them
 with `--set perceive.audio_model=...` and `--set perceive.transcribe_model=...`; on a backend without audio
@@ -190,7 +190,7 @@ Code (plugin or `claude mcp add`), Codex and Cursor.
 
 ### `omni-agent bench`: OmniSense-Bench
 
-`list`, `fetch`, `verify`, `run`, `score`, `report` and `pack` reproduce the benchmark of the technical report.
+`list`, `fetch`, `verify`, `run`, `score`, `report` and `pack` reproduce the benchmark of the paper.
 They need the `bench/` directory of a checkout (or `$OMNI_BENCH_DIR`). See [OmniSense-Bench](bench.md).
 
 ## 5. Presets and cost
@@ -203,7 +203,7 @@ They need the `bench/` directory of a checkout (or `$OMNI_BENCH_DIR`). See [Omni
 
 `run` uses `omni` by default; `chat` and the MCP tool `omni_ask` use `sense`.
 
-On the OmniSense-Bench test split (mean of three runs), perception accuracy with GPT-5.5 is 92.6 for `tools`,
+On the OmniSense-Bench test split, perception accuracy with GPT-5.5 is 92.6 for `tools`,
 94.9 for `sense` and 95.9 for `omni`; with GPT-5.4-mini it is 65.8, 67.0 and 84.0 (the Mind comparison and
 judge used GPT-5.5). Sense+Mind costs about three to eight times the tokens of Sense. We recommend `sense` for
 strong models and `omni` for weaker models or when errors are costly. With a weaker main model, a stronger
