@@ -64,6 +64,15 @@ def test_image_budget_keeps_newest(tmp_path, monkeypatch):
     assert out[1]["content"][0]["type"] == "image_url" and out[2]["content"][0]["type"] == "image_url"
 
 
+def test_image_count_limit_keeps_newest(tmp_path):
+    for i in range(3):
+        _png(tmp_path / f"p{i}.png")
+    msgs = [{"role": "user", "content": [{"type": "image_path", "path": f"p{i}.png"}]} for i in range(3)]
+    out = _to_wire(msgs, tmp_path, max_images=2)
+    assert [m["content"][0]["type"] for m in out] == ["text", "image_url", "image_url"]
+    assert all(m["content"][0]["type"] == "image_url" for m in _to_wire(msgs, tmp_path))
+
+
 def test_resolve_api():
     assert resolve_api("auto", "gpt-5.5") == "chat"
     assert resolve_api("auto", "gpt-6") == "responses" and resolve_api("auto", "gpt-5.6-mini") == "responses"
@@ -96,3 +105,16 @@ def test_load_dotenv_does_not_override(tmp_path, monkeypatch):
     assert os.environ["OMNI_TEST_A"] == "keep" and os.environ["OMNI_TEST_B"] == "quoted"
     monkeypatch.delenv("OMNI_TEST_B")
     assert not load_dotenv(tmp_path / "missing.env")
+
+
+def test_context_overflow_classified():
+    import openai
+
+    def bad(msg):  # a BadRequestError without an HTTP response object
+        e = openai.BadRequestError.__new__(openai.BadRequestError)
+        Exception.__init__(e, msg)
+        e.status_code = 400
+        return e
+    assert L._classify(bad("This model's maximum context length is 131072 tokens. However, you requested 140000"
+                           )).kind == "context"
+    assert L._classify(bad("Invalid value for tool_choice")).kind == "bad_request"

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -142,6 +143,13 @@ class PerceivePlugin(Plugin):
         "max_auto_images": (8, "maximum overview images attached to the first message"),
         "audio_model": ("gpt-audio", "model used by listen (chat completions with audio input)"),
         "transcribe_model": ("whisper-1", "model used by transcribe (whisper-1 returns segment and word timestamps)"),
+        "audio_base_url": (None, "endpoint for listen (default: the backbone's endpoint), e.g. a vLLM server "
+                                 "running an open audio-language model"),
+        "audio_api_key_env": (None, "environment variable with the key for audio_base_url (default: OPENAI_API_KEY; "
+                                    "a local server without a key needs none)"),
+        "transcribe_base_url": (None, "endpoint for transcribe (default: the backbone's endpoint), e.g. a vLLM "
+                                      "server running whisper-large-v3"),
+        "transcribe_api_key_env": (None, "environment variable with the key for transcribe_base_url"),
         "timeout_s": (240, "time limit for one worker call"),
     }
 
@@ -156,6 +164,9 @@ class PerceivePlugin(Plugin):
         self.max_images = int(c["max_auto_images"])
         self.audio_model = c["audio_model"]
         self.transcribe_model = c["transcribe_model"]
+        self.endpoints = {"listen": (c["audio_base_url"], c["audio_api_key_env"]),
+                          "transcribe": (c["transcribe_base_url"], c["transcribe_api_key_env"])}
+        self._clients: dict[str, object] = {}
         self.timeout_s = float(c["timeout_s"])
         self.auto_images: list[str] = []
         self.turn_images: dict[int, list[str]] = {}
@@ -287,7 +298,15 @@ class PerceivePlugin(Plugin):
             raise ToolError(T(self.lang, "seg_fail", err=r.stderr[-300:]))
         return out
 
-    def _client(self):
+    def _client(self, kind: str = "listen"):
+        """Client for ``listen`` or ``transcribe``: its own endpoint when configured, else the backbone's."""
+        url, key_env = self.endpoints.get(kind, (None, None))
+        if url:
+            if kind not in self._clients:
+                import openai
+                key = os.environ.get(key_env or "OPENAI_API_KEY") or "EMPTY"
+                self._clients[kind] = openai.OpenAI(base_url=url, api_key=key, timeout=300, max_retries=2)
+            return self._clients[kind]
         if not self.ctx.has("llm"):
             raise ToolError(T(self.lang, "no_backend"))
         return self.ctx.get("llm").client
@@ -301,7 +320,7 @@ class PerceivePlugin(Plugin):
             raise ToolError(T(self.lang, "too_long"))
         q = args.get("question") or LISTEN_DEFAULT_Q
         b = base64.b64encode(seg.read_bytes()).decode()
-        client = self._client()
+        client = self._client("listen")
         try:
             r = client.chat.completions.create(model=self.audio_model, modalities=["text"], messages=[
                 {"role": "system", "content": LISTEN_SYSTEM},
@@ -318,9 +337,11 @@ class PerceivePlugin(Plugin):
         src = self._path(ctx, args["path"])
         seg = self._segment(src, args.get("start"), args.get("end"))
         off = float(args.get("start") or 0)
-        client = self._client()
+        client = self._client("transcribe")
         try:
-            kw = {"response_format": "verbose_json", "timestamp_granularities": ["segment", "word"]} if self.transcribe_model == "whisper-1" else {}
+            kw = ({"response_format": "verbose_json", "timestamp_granularities": ["segment", "word"]}
+                  if self.transcribe_model == "whisper-1"
+                  else {"response_format": "verbose_json"} if "whisper" in self.transcribe_model.lower() else {})
             with open(seg, "rb") as f:
                 r = client.audio.transcriptions.create(model=self.transcribe_model, file=f, **kw,
                                                        **({"language": args["language"]} if args.get("language") else {}))

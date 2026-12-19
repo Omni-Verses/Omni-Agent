@@ -200,3 +200,11 @@ def test_zh_language_reaches_model_texts(tmp_path):
     assert SESSION_T("zh", "note", text="")[:8] in fake.seen[2][0][-1]["content"]
     descs = {t["function"]["name"]: t["function"]["description"] for t in fake.seen[0][1]}
     assert descs["list_files"] == BASE_T("zh", "d_list_files")
+
+
+def test_context_window_full_ends_turn_as_context_limit(tmp_path):
+    k, fake = make(tmp_path, [call(("c1", "run_python", {"code": "print(1)"})),
+                              LLMError("context", "This model's maximum context length is 131072 tokens")])
+    r = k.get("loop").run_turn("q")
+    assert r.status == "context_limit" and r.answer == "" and len(fake.seen) == 2
+    assert "context window" in r.error

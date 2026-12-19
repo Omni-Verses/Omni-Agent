@@ -19,7 +19,7 @@ const I18N = {
     hint_omni: "Two blind replicas check the first answer, a judge settles disagreements. About 3 to 8 times the tokens of Sense.",
     preset_locked: "The preset is fixed after the first question.",
     s_running: "Working", s_ok: "Done", s_stopped: "Stopped", s_error: "Error", s_budget_stop: "Budget reached",
-    s_infra_fail: "Model request failed", s_interrupted: "Interrupted",
+    s_infra_fail: "Model request failed", s_context_limit: "Context window full", s_interrupted: "Interrupted",
     steps: "Steps", step_n: "Step {n}", n_step: "1 step", n_steps: "{n} steps", n_call: "1 tool call", n_calls: "{n} tool calls", context: "Cards and notes given to the model",
     overview: "Overview images attached by Sense", answer: "Answer", tokens: "tokens", draft: "Draft answer",
     no_answer: "(no answer)", harness_note: "Harness note", forced: "Written after the step budget ran out",
@@ -57,7 +57,7 @@ const I18N = {
     hint_omni: "两个盲复核副本检查第一个回答，有分歧时由裁判决定。token 约为 Sense 的 3 到 8 倍。",
     preset_locked: "第一个问题之后预设不能再改。",
     s_running: "进行中", s_ok: "完成", s_stopped: "已停止", s_error: "出错", s_budget_stop: "达到预算",
-    s_infra_fail: "模型请求失败", s_interrupted: "已中断",
+    s_infra_fail: "模型请求失败", s_context_limit: "超出上下文窗口", s_interrupted: "已中断",
     steps: "步骤", step_n: "第 {n} 步", n_step: "1 步", n_steps: "{n} 步", n_call: "1 次工具调用", n_calls: "{n} 次工具调用", context: "随问题给模型的卡片和提示",
     overview: "Sense 附上的概览图", answer: "回答", tokens: "token", draft: "草稿回答",
     no_answer: "（没有回答）", harness_note: "Harness 提示", forced: "步数预算用完后写出",
@@ -295,7 +295,7 @@ function stopPolling() { if (S.timer) clearTimeout(S.timer); S.timer = null; }
 /* ---------------------------------------------------------------- rendering */
 
 function badge(status) {
-  const cls = { running: "run", ok: "ok", stopped: "warn", budget_stop: "warn", interrupted: "warn" }[status] || "err";
+  const cls = { running: "run", ok: "ok", stopped: "warn", budget_stop: "warn", context_limit: "warn", interrupted: "warn" }[status] || "err";
   const icon = status === "running" ? '<span class="spin"></span>' : '<span class="dot"></span>';
   return `<span class="badge ${cls}">${icon}${esc(t("s_" + status))}</span>`;
 }

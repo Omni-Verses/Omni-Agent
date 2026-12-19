@@ -21,9 +21,9 @@ from collections import defaultdict
 import numpy as np
 
 PART_ORDER = [("synthetic", "Synthetic"), ("real", "Real"), ("hard", "Hard perception"), (None, "All")]
-SYSTEM_ORDER = ["native", "claude_code", "tools", "sense", "omni"]
-SYSTEM_NAME = {"native": "A0 native", "claude_code": "A1 Claude Code", "tools": "A2 tools", "sense": "B sense",
-               "omni": "C omni"}
+SYSTEM_ORDER = ["native", "claude_code", "claude_code_plugin", "tools", "sense", "omni"]
+SYSTEM_NAME = {"native": "A0 native", "claude_code": "A1 Claude Code", "claude_code_plugin": "A1 + Omni-Agent plugin",
+               "tools": "A2 tools", "sense": "B sense", "omni": "C omni"}
 RESEARCH_PRESETS = {"bare_hint": "tools", "sense_v51": "sense", "omni_v11": "omni"}
 BACKBONE_ORDER = ["gpt-5.4-mini", "gpt-5.5", "gpt-6.2-sol", "claude-opus-5"]
 B = 2000
@@ -115,7 +115,7 @@ def fmt(m, lo, hi):
 
 
 def system_key(r) -> tuple[str, str, str]:
-    bb = "claude-opus-5" if r["preset"] == "claude_code" and r["model"] in ("default", "opus") else r["model"]
+    bb = "claude-opus-5" if r["preset"] in ("claude_code", "claude_code_plugin") and r["model"] in ("default", "opus") else r["model"]
     return r["preset"], bb, r["lang"]
 
 

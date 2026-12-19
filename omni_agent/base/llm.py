@@ -26,6 +26,8 @@ PROVIDERS = {
 }
 RESPONSES_PREFIXES = ("gpt-6", "gpt-5.6")
 _QUOTA_MARKERS = ("quota", "insufficient")
+_CONTEXT_MARKERS = ("maximum context length", "context length", "context_length_exceeded", "prompt is too long",
+                    "input is too long", "too many tokens")
 _QUOTA_MARKERS_ZH = ("\u4f59\u989d", "\u989d\u5ea6")  # "balance", "quota" in Chinese error messages
 
 T = Text({
@@ -42,7 +44,8 @@ T = Text({
 
 class LLMError(Exception):
     """``kind`` decides handling: rate_limit / server / timeout / network are retryable; quota, auth,
-    bad_request and other abort the turn (recorded as an infrastructure failure)."""
+    bad_request and other abort the turn (recorded as an infrastructure failure); context (the request is
+    longer than the model's context window) ends the turn with status ``context_limit``."""
 
     def __init__(self, kind: str, message: str, status: int | None = None):
         super().__init__(f"[{kind}] {message}")
@@ -116,14 +119,15 @@ def _image_to_data_url(path: str) -> str | None:
 _IMG_BUDGET = 35 * 2 ** 20
 
 
-def _to_wire(messages: list[dict], base_dir: Path, lang: str = "en") -> list[dict]:
+def _to_wire(messages: list[dict], base_dir: Path, lang: str = "en", max_images: int = 0) -> list[dict]:
     """Replace internal ``image_path`` parts with ``image_url`` data URLs.
 
-    Images are limited to 35 MB of data URLs per request (endpoints reject requests of about 50 MB): counting
-    from the newest image backwards, images beyond the budget are replaced by a short text placeholder, as are
+    Images are limited to 35 MB of data URLs per request (endpoints reject requests of about 50 MB) and, when
+    ``max_images`` is set, to that many images (self-hosted servers cap images per prompt): counting from the
+    newest image backwards, images beyond either limit are replaced by a short text placeholder, as are
     unreadable images.
     """
-    urls, used = {}, 0
+    urls, used, kept = {}, 0, 0
     for i in range(len(messages) - 1, -1, -1):
         c = messages[i].get("content")
         if not isinstance(c, list):
@@ -135,10 +139,11 @@ def _to_wire(messages: list[dict], base_dir: Path, lang: str = "en") -> list[dic
             url = _image_to_data_url(str(base_dir / p["path"]))
             if url is None:
                 urls[(i, j)] = {"type": "text", "text": T(lang, "unreadable", path=p["path"])}
-            elif used + len(url) > _IMG_BUDGET:
+            elif used + len(url) > _IMG_BUDGET or (max_images and kept >= max_images):
                 urls[(i, j)] = {"type": "text", "text": T(lang, "over_budget", path=p["path"])}
             else:
                 used += len(url)
+                kept += 1
                 urls[(i, j)] = {"type": "image_url", "image_url": {"url": url}}
     out = []
     for i, m in enumerate(messages):
@@ -165,6 +170,8 @@ def _classify(e: Exception) -> LLMError:
     if isinstance(e, openai.AuthenticationError):
         return LLMError("auth", text, status)
     if isinstance(e, openai.BadRequestError):
+        if any(m in low for m in _CONTEXT_MARKERS):
+            return LLMError("context", text, status)
         return LLMError("bad_request", text, status)
     if status and status >= 500:
         return LLMError("server", text, status)
@@ -250,7 +257,7 @@ class OpenAIChat:
     def __init__(self, model: str, provider: str = "openai", base_url: str | None = None, api_key: str | None = None,
                  api_key_env: str | None = None, timeout_s: float = 300, base_dir: str | Path = ".",
                  extra_body: dict | None = None, api: str = "auto", reasoning_effort: str | None = None,
-                 lang: str = "en"):
+                 lang: str = "en", max_images: int = 0):
         import openai
         if provider not in PROVIDERS:
             raise ValueError(f"unknown provider {provider!r}; choose one of {sorted(PROVIDERS)} "
@@ -268,9 +275,10 @@ class OpenAIChat:
         self.base_dir = Path(base_dir)
         self.extra_body = extra_body or {}
         self.lang = lang
+        self.max_images = int(max_images or 0)
         self.settings = {"provider": provider, "base_url": base_url, "api_key": api_key, "api_key_env": api_key_env,
                          "timeout_s": timeout_s, "extra_body": dict(self.extra_body), "api": api, "model": model,
-                         "reasoning_effort": reasoning_effort}
+                         "reasoning_effort": reasoning_effort, "max_images": self.max_images}
         self.client = openai.OpenAI(base_url=url, api_key=key, timeout=timeout_s, max_retries=0)
 
     def with_model(self, model: str | None) -> OpenAIChat:
@@ -286,7 +294,7 @@ class OpenAIChat:
         return a
 
     def complete(self, messages: list[dict], tools: list[dict] | None = None) -> tuple[LLMResponse, int]:
-        wire = _to_wire(messages, self.base_dir, self.lang)
+        wire = _to_wire(messages, self.base_dir, self.lang, self.max_images)
         t0 = time.monotonic()
         try:
             if self.api == "responses":
@@ -330,6 +338,7 @@ class LLMPlugin(Plugin):
         "reasoning_effort": (None, "reasoning effort passed to the API (auto mode uses medium with responses)"),
         "timeout_s": (300, "request timeout in seconds"),
         "extra_body": ({}, "extra JSON fields sent with every request"),
+        "max_images": (0, "most images sent per request, newest first (0: no limit; vLLM's --limit-mm-per-prompt)"),
     }
 
     def setup(self, ctx):
@@ -339,4 +348,5 @@ class LLMPlugin(Plugin):
         ctx.provide("llm", OpenAIChat(model=c["model"], provider=c["provider"], base_url=c["base_url"],
                                       api_key=c["api_key"], api_key_env=c["api_key_env"], timeout_s=c["timeout_s"],
                                       base_dir=c["run_dir"], extra_body=dict(c["extra_body"] or {}), api=c["api"],
-                                      reasoning_effort=c["reasoning_effort"], lang=c.get("lang", "en")))
+                                      reasoning_effort=c["reasoning_effort"], lang=c.get("lang", "en"),
+                                      max_images=c["max_images"]))

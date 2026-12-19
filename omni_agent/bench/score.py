@@ -78,7 +78,9 @@ def extract(run_dir: str | Path, tasks_dir: str | Path, client, model: str = DEF
         try:
             r = client.chat.completions.create(model=model, messages=msgs, response_format={"type": "json_object"})
             j = json.loads(r.choices[0].message.content)
-            break
+            if isinstance(j, dict) and isinstance(j.get("items"), dict):
+                break
+            j = {"error": f"no items object in the extractor reply: {str(j)[:150]}"}
         except Exception as e:  # noqa: BLE001
             j = {"error": str(e)[:200]}
     (run_dir / "extract.json").write_text(json.dumps(j, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -172,8 +174,15 @@ def _meta(d: Path) -> dict:
     return json.loads((d / "meta.json").read_text(encoding="utf-8"))
 
 
+def empty_answer(d: Path) -> bool:
+    """The run ended without an answer. It states nothing, so no item is correct, M4 included, and the extractor is
+    not called (asked about an empty text it may invent values)."""
+    f = d / "answer.md"
+    return f.is_file() and not f.read_text(encoding="utf-8").strip()
+
+
 def needs_extract(d: Path, redo: bool = False) -> bool:
-    if _meta(d).get("status") == "infra_fail":
+    if _meta(d).get("status") == "infra_fail" or empty_answer(d):
         return False
     f = d / "extract.json"
     return redo or not f.is_file() or "error" in json.loads(f.read_text(encoding="utf-8"))
@@ -194,9 +203,14 @@ def extract_all(runs_dir: str | Path, tasks_dir: str | Path, model: str = DEFAUL
 def item_rows(d: Path, tasks_dir: str | Path) -> list[dict]:
     """Rows of one run directory; [] for infrastructure failures and missing or failed extractions."""
     m = _meta(d)
-    if m.get("status") == "infra_fail" or not (d / "extract.json").is_file():
+    if m.get("status") == "infra_fail":
         return []
-    j = json.loads((d / "extract.json").read_text(encoding="utf-8"))
+    if empty_answer(d):
+        j = {"items": {}}
+    elif (d / "extract.json").is_file():
+        j = json.loads((d / "extract.json").read_text(encoding="utf-8"))
+    else:
+        return []
     if "error" in j:
         return []
     lang = m.get("lang", "zh")

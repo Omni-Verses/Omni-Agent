@@ -55,13 +55,16 @@ Scoring has two steps, so that the language model never sees the truth:
 2. **Comparison** (Python, no model): `numeric` within `abs X` or `rel X` of the truth; `time` as seconds,
    time of day (`HH:MM:SS`), date or ISO 8601, with tolerances in s, min, h or d; `label` by exact match after
    lower-casing and collapsing spaces (ordered lists element by element; booleans as true/false);
-   `insufficient` is correct when the answer is not definitive. Only a definitive value counts, except for items
+   `insufficient` is correct when the answer is not definitive. A run that ends with an empty answer scores 0 on
+   every item. Only a definitive value counts, except for items
    with `accept_conditional`, where any value of a conditional answer within tolerance counts.
 
 `score` writes `items.csv` with one row per (run, item): task, part, origin, category, split, model, preset,
 lang, run, key, type, layer, sub, difficulty, score, definitive, cannot_open, value, status, steps, tool calls
 and tokens (`tok_in_all` adds the replicas and the adjudicator). Runs with status `infra_fail` are not scored;
-rerunning `bench run` with the same output directory retries them.
+rerunning `bench run` with the same output directory retries them. Several `bench run` processes can share one output directory on one
+machine, for example one per model server (`--set llm.base_url=...`): each run is taken with a lock file next to
+its directory, so no run is done twice.
 
 ## Running
 
@@ -76,6 +79,7 @@ directory) that is deleted afterwards (`--keep-work` keeps it).
 |---|---|---|
 | `native` | A0 | one request, no tools (see below) |
 | `claude_code` | A1 | Claude Code in headless mode with its own tools (optional, needs the `claude` CLI) |
+| `claude_code_plugin` | A1 + plugin | the same, with the Omni-Agent Claude Code plugin (MCP server and `omni-sense` skill) |
 | `tools` | A2 | tool-using agent with a disclosure prompt, no perception layer |
 | `sense` | B | `tools` + Sense |
 | `omni` | C | `sense` + Mind crosscheck |
@@ -103,7 +107,8 @@ in the working directory, or `--env FILE`).
 are inlined (at most 300k characters per file and 600k in total), PNG/JPEG/GIF/WEBP images up to 20 MB are
 attached, every other file is listed by name and size only. Audio files are attached only when the model name
 contains `audio` (other containers are converted to WAV with ffmpeg). When a request exceeds the context, it is
-retried with half the text budget and the status `input_too_large`.
+retried with half the text budget and the status `input_too_large`. The request timeout is 600 s; set `OMNI_AGENT_NATIVE_TIMEOUT_S`
+for slower self-hosted servers.
 
 **Claude Code baseline** (`--preset claude_code`, optional): each run copies the inputs to a fresh directory and
 calls `claude -p` with the question and a short hint (files are in `inputs/`, no network, state assumptions,
@@ -113,6 +118,13 @@ used. `--model` is passed to the CLI, `--python` is put first on PATH, `--timeou
 with status `budget_stop`. The paper ran it once per task with Claude Opus 5 (1M context; Claude Code also
 used Claude Haiku 4.5 for its own side requests). The environment variables starting with `CLAUDE` or
 `ANTHROPIC` are removed for the run; `--api-key-file` passes an API key, otherwise the CLI's own login is used.
+
+**Claude Code with the plugin** (`--preset claude_code_plugin`, optional): the same runs, plus what the Omni-Agent
+plugin provides: the `omni-agent` MCP server of this installation (with the run's `--lang`, `--python` and
+`--experts-python`) and the `omni-sense` skill in the run directory's `.claude/skills/`. The MCP tools and the Skill
+tool are allowed; `omni_ask` is disallowed, so no other agent answers for Claude. listen and transcribe call an
+OpenAI-compatible endpoint: `--plugin-env FILE` names a .env file that the MCP server loads itself, so the key is
+not written into the run configuration. Needs a checkout of the repository (for the skill file).
 
 ### Reproducing the paper
 

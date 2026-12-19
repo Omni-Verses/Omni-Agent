@@ -239,6 +239,34 @@ def _rows():
     return rows
 
 
+def test_empty_answer_scores_zero_and_bad_replies_are_retried(tmp_path):
+    from types import SimpleNamespace as NS
+
+    from omni_agent.bench import score as S
+    tasks = tmp_path / "tasks"
+    (tasks / "T1").mkdir(parents=True)
+    items = [{"key": "a", "type": "numeric", "value": 3, "layer": "S"}, {"key": "b", "type": "insufficient", "layer": "M"}]
+    (tasks / "T1" / "truth.json").write_text(json.dumps({"items": items}))
+    (tasks / "T1" / "question.zh.md").write_text("Q")
+    (tasks / "T1" / "question.en.md").write_text("Q")
+    replies = ['{"error": "file_not_found"}', '{"items": {"a": {"value": 3, "definitive": true}, "b": {"definitive": false}}}']
+    calls = []
+
+    def create(**kw):
+        calls.append(kw)
+        return NS(choices=[NS(message=NS(content=replies[len(calls) - 1]))])
+
+    client = NS(chat=NS(completions=NS(create=create)))
+    for r, answer in ((1, " \n"), (2, "a = 3; b cannot be determined")):
+        d = tmp_path / "runs" / "T1" / f"omni_en_m_r{r}"
+        d.mkdir(parents=True)
+        (d / "meta.json").write_text(json.dumps({"task": "T1", "preset": "omni", "model": "m", "lang": "en", "run": r, "status": "ok"}))
+        (d / "answer.md").write_text(answer)
+    assert S.extract_all(tmp_path / "runs", tasks, client=client, parallel=1, log=lambda *_: None) == 1 and len(calls) == 2
+    rows = S.score_runs(tmp_path / "runs", tasks)
+    assert {(r["run"], r["key"]): r["score"] for r in rows} == {(1, "a"): 0.0, (1, "b"): 0.0, (2, "a"): 1.0, (2, "b"): 1.0}
+
+
 def test_summary_metrics():
     s = report.summary(_rows())
     assert s["support"] == pytest.approx(1.0)
@@ -292,6 +320,56 @@ def test_native_content(tmp_path):
 def test_runner_helpers():
     assert paper_aux_model("gpt-5.4-mini") == "gpt-5.5" and paper_aux_model("gpt-5.5") is None
     assert run_tag("omni", "zh", "gpt-5.5", 2) == "omni_zh_gpt-5.5_r2"
+
+
+def test_runs_shared_by_processes_over_one_output_dir(tmp_path, monkeypatch):
+    import json as _json
+    import threading
+    import time as _time
+
+    from omni_agent.bench import runner as R
+    from omni_agent.bench.tasks import Task
+
+    tasks = []
+    for k in range(6):
+        d = tmp_path / "tasks" / f"T{k}"
+        (d / "inputs").mkdir(parents=True)
+        (d / "inputs" / "a.txt").write_text("x")
+        tasks.append(Task(f"T{k}", d))
+    calls, mu = [], threading.Lock()
+
+    def fake(task, preset, model, i, out, lang="zh", **kw):
+        with mu:
+            calls.append((task.id, i))
+        _time.sleep(0.05)
+        dst = out / task.id / run_tag(preset, lang, model, i)
+        dst.mkdir(parents=True, exist_ok=True)
+        meta = {"task": task.id, "run": i, "status": "ok"}
+        (dst / "meta.json").write_text(_json.dumps(meta))
+        return meta
+
+    monkeypatch.setattr(R, "run_agent_task", fake)
+    out = tmp_path / "out"
+    results = []
+    threads = [threading.Thread(target=lambda: results.append(R.run_all(tasks, "omni", "m", 2, out, parallel=3,
+                                                                       log=lambda *_: None))) for _ in range(3)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    assert sorted(calls) == sorted({(t.id, i) for t in tasks for i in (1, 2)})
+    assert sum(len(r) for r in results) == 12 and not list(out.rglob(".*.lock"))
+
+
+def test_claim_takes_over_stale_lock(tmp_path):
+    import socket
+
+    from omni_agent.bench.runner import claim
+    dst = tmp_path / "T1" / "omni_zh_m_r1"
+    lock = claim(dst)
+    assert lock is not None and claim(dst) is None
+    lock.write_text(f"{socket.gethostname()} 999999999")
+    assert claim(dst) == lock
 
 
 def test_cli_list(capsys):
