@@ -57,6 +57,42 @@
     });
   });
 
+  /* each way of using it opens its own tab in step 3 */
+  document.querySelectorAll("[data-tab]").forEach(function (a) {
+    a.addEventListener("click", function () { var t = document.getElementById(a.getAttribute("data-tab")); if (t) t.click(); });
+  });
+
+  /* film: a silent preview runs while it is on screen, the film itself loads on click */
+  var film = document.getElementById("film");
+  if (film) (function () {
+    var pre = film.querySelector(".pre"), full = film.querySelector(".full"), box = film.querySelector(".film-frame"), glow = film.querySelector(".glow"), g = glow.getContext("2d");
+    var still = reduce || (navigator.connection && navigator.connection.saveData), seen = false, open = false, last = 0;
+    var poster = new Image(); poster.onload = function () { g.drawImage(poster, 0, 0, 32, 18); }; poster.src = pre.poster;
+    function preview() { if (!seen || open || still) pre.pause(); else { var p = pre.play(); if (p) p.catch(function () {}); } }
+    function light(t) {
+      if (!seen) return;
+      var v = open ? full : pre;
+      if (t - last > 70 && v.readyState > 1 && !v.paused) { last = t; g.drawImage(v, 0, 0, 32, 18); }
+      requestAnimationFrame(light);
+    }
+    function start(e) {
+      if (e) e.preventDefault();
+      if (open) return;
+      open = true; film.classList.add("open"); preview();
+      if (!full.src) full.src = full.getAttribute("data-src");
+      full.hidden = false; full.focus({ preventScroll: true });
+      var p = full.play(); if (p) p.catch(function () {});
+    }
+    film.querySelector(".film-btn").addEventListener("click", start);
+    box.addEventListener("click", function () { if (!open) start(); });
+    full.addEventListener("ended", function () {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      open = false; full.hidden = true; film.classList.remove("open"); preview();
+    });
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { var was = seen; seen = es[es.length - 1].isIntersecting; preview(); if (seen && !was) requestAnimationFrame(light); }, { threshold: .12 }).observe(box);
+  })();
+
   /* copy buttons */
   function copyText(text, btn) {
     function done() {
