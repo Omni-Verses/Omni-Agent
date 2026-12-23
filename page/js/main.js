@@ -79,7 +79,7 @@
       if (e) e.preventDefault();
       if (open) return;
       open = true; film.classList.add("open"); preview();
-      if (!full.src) full.src = full.getAttribute("data-src");
+      if (!full.src) { full.poster = pre.poster; full.src = full.getAttribute("data-src"); }
       full.hidden = false; full.focus({ preventScroll: true });
       var p = full.play(); if (p) p.catch(function () {});
     }
