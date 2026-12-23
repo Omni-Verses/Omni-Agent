@@ -75,6 +75,7 @@ omni-agent = "omni_agent.cli:main"
 [project.urls]
 Homepage = "https://github.com/Omni-Verses/Omni-Agent"
 Documentation = "https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md"
+Paper = "https://arxiv.org/abs/2612.35524"
 Issues = "https://github.com/Omni-Verses/Omni-Agent/issues"
 Changelog = "https://github.com/Omni-Verses/Omni-Agent/blob/main/CHANGELOG.md"
 Benchmark = "https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench"

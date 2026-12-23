@@ -2,9 +2,9 @@
 
 # Omni-Agent: Harnessing Agents for Any Modality
 
-[Project page](https://omni-verses.github.io/Omni-Agent) · Paper (coming soon) · [OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) · [User guide](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md)
+[Project page](https://omni-verses.github.io/Omni-Agent) · [Paper](https://arxiv.org/abs/2612.35524) · [OmniSense-Bench](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) · [User guide](https://github.com/Omni-Verses/Omni-Agent/blob/main/docs/guide.md)
 
-[![PyPI](https://img.shields.io/pypi/v/omni-agent-harness?color=8A2D3B)](https://pypi.org/project/omni-agent-harness/) ![python](https://img.shields.io/badge/python-3.10%2B-B04448) [![docker](https://img.shields.io/badge/docker-ghcr.io%2Fomni--verses%2Fomni--agent-8A2D3B)](https://github.com/Omni-Verses/Omni-Agent/pkgs/container/omni-agent) [![dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-OmniSense--Bench-E5A548)](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) ![license](https://img.shields.io/badge/license-MIT-2F7F7A)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.35524-B04448)](https://arxiv.org/abs/2612.35524) [![PyPI](https://img.shields.io/pypi/v/omni-agent-harness?color=8A2D3B)](https://pypi.org/project/omni-agent-harness/) ![python](https://img.shields.io/badge/python-3.10%2B-B04448) [![docker](https://img.shields.io/badge/docker-ghcr.io%2Fomni--verses%2Fomni--agent-8A2D3B)](https://github.com/Omni-Verses/Omni-Agent/pkgs/container/omni-agent) [![dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-OmniSense--Bench-E5A548)](https://huggingface.co/datasets/Omni-Verses/OmniSense-Bench) ![license](https://img.shields.io/badge/license-MIT-2F7F7A)
 
 </div>
 
@@ -223,7 +223,7 @@ Contact: [Hao Fei](https://haofei.vip/), [haofei7419@gmail.com](mailto:haofei741
 @article{omniagent2026,
   title   = {Omni-Agent: Harnessing Agents for Any Modality},
   author  = {Fei, Hao and Hao, Mingyang and Ju, Tianjie and Li, Bobo and Wu, Shengqiong},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.35524},
   year    = {2026}
 }
 ```

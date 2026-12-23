@@ -97,9 +97,6 @@ button { font: inherit; color: inherit; }
 .btn svg { width: 17px; height: 17px; flex: none; }
 .btn.primary { background: #ffcf7a; border-color: #ffcf7a; color: #2a0f14; }
 .btn.primary:hover { background: #ffdd9d; }
-.btn.soon { opacity: .75; cursor: default; }
-.btn.soon:hover { background: rgba(38, 14, 19, .74); border-color: rgba(255, 226, 180, .26); }
-.badge { font: 600 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border-radius: 99px; background: rgba(255, 226, 180, .16); }
 .asks { position: absolute; left: 0; right: 0; bottom: 74px; display: flex; justify-content: center; gap: 12px; padding: 0 20px; pointer-events: none; }
 .ask { pointer-events: auto; display: grid; grid-template-columns: 76px 1fr; gap: 12px; width: 296px; text-align: left; align-items: center; padding: 7px; border-radius: 14px; border: 1px solid rgba(229, 165, 72, .5); background: rgba(30, 10, 14, .78); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer; transition: transform .2s, border-color .2s, background .2s; }
 .ask:hover, .ask.on { transform: translateY(-4px); border-color: #ffcf7a; background: rgba(58, 20, 27, .92); }

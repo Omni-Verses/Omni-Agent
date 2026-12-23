@@ -140,7 +140,7 @@ Contact: [Hao Fei](https://haofei.vip/), [haofei7419@gmail.com](mailto:haofei741
 @article{omniagent2026,
   title   = {Omni-Agent: Harnessing Agents for Any Modality},
   author  = {Fei, Hao and Hao, Mingyang and Ju, Tianjie and Li, Bobo and Wu, Shengqiong},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.35524},
   year    = {2026}
 }
 ```
